@@ -1,0 +1,57 @@
+{
+  "main": [
+    {
+      "name": "All Pages",
+      "url": "",
+       "hasChildren": true,
+      "children": [
+        {
+          "name": "Pricing",
+          "url": "/pricing"
+        },
+        {
+          "name": "Services",
+          "url": "/services"
+        },
+        {
+          "name": "Reviews",
+          "url": "/reviews"
+        },
+        {
+          "name": "Categories",
+          "url": "/categories"
+        },
+        {
+          "name": "Tags",
+          "url": "/tags"
+        },
+        {
+          "name": "404 Page",
+          "url": "/404"
+        }
+      ]
+    },
+    {
+      "name": "Pricing",
+      "url": "/pricing"
+    },
+    {
+      "name": "Services",
+      "url": "/services"
+    },
+    {
+      "name": "Reviews",
+      "url": "/reviews"
+    }
+  ],
+  "footer": [
+    {
+      "name": "Elements",
+      "url": "/elements"
+    },
+    {
+      "name": "Privacy Policy",
+      "url": "/privacy-policy"
+    }
+  ]
+}
