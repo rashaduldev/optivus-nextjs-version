@@ -167,3 +167,17 @@
   @apply prose-tr:border-border;
   @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px];
 }
+
+/* container */
+@keyframes zoomInOut {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05); 
+  }
+}
+
+.animate-zoom-slow {
+  animation: zoomInOut 15s ease-in-out infinite;
+}

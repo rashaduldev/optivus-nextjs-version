@@ -1,8 +1,13 @@
 import ImageFallback from "@/helpers/ImageFallback";
 import { getListPage } from "@/lib/contentParser";
 import { markdownify } from "@/lib/utils/textConverter";
+import AboutMe from "@/partials/AboutMe";
+import BrandSection from "@/partials/BrandSection";
 import CallToAction from "@/partials/CallToAction";
+import Industry from "@/partials/Industry";
 import SeoMeta from "@/partials/SeoMeta";
+import SmarterManagement from "@/partials/SmarterManagement";
+import IndustryCards from "@/partials/TechnologiesSection";
 import Testimonials from "@/partials/Testimonials";
 import { Button, Feature } from "@/types";
 import Image from "next/image";
@@ -27,7 +32,7 @@ const Home = () => {
       <SeoMeta />
       <section className="md:pt-35 relative overflow-hidden">
          <div
-          className="absolute top-0 inset-0 w-full h-[70%] bg-cover bg-center animate-horizontal-expand origin-center -z-10 bg-[url(/public/images/banner.svg)]"></div>
+          className="absolute top-0 inset-0 w-full h-[100%] bg-cover bg-center animate-horizontal-expand origin-center animate-zoom-slow -z-10 bg-[url(/images/banner.svg)]"></div>
         <div className="container">
            <aside className="py-3 px-4 bg-dark/70 border-border border-[1px] gap-5 flex flex-row items-center rounded-lg max-w-[250px] mx-auto mb-6 z-30">
             <figure className="flex items-center gap-5 m-0">
@@ -72,8 +77,14 @@ const Home = () => {
               )}
             </div>
           </div>
+          <AboutMe/>
         </div>
       </section>
+      <BrandSection/>
+      <SmarterManagement/>
+      <Industry/>
+      <IndustryCards/>
+      
 
       {features.map((feature, index: number) => (
         <section

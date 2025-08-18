@@ -35,7 +35,7 @@ const Header = () => {
 
   return (
     <header
-      className={`header z-30 ${settings.sticky_header && "absolute w-full top-0"}`}
+      className={`header ${settings.sticky_header && "absolute w-full top-0"}`}
     >
       <nav className="navbar container">
         <div className="flex items-center gap-[70px]">
