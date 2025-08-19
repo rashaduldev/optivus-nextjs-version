@@ -4,7 +4,7 @@
 
 /* navbar items */
 .navbar {
-  @apply relative flex flex-wrap items-center justify-between;
+  @apply flex flex-wrap items-center justify-between;
 }
 
 .navbar-brand {
@@ -19,7 +19,7 @@
 }
 
 .nav-link {
-  @apply bg-dark border-border/70 border-[1px] antialiased rounded-[8px] relative cursor-pointer block text-white no-underline whitespace-nowrap text-center px-3 py-1 hover:text-primary opacity-[1] !text-[16px];
+  @apply bg-dark border border-border/70 antialiased rounded-lg relative cursor-pointer block text-text-light text-center px-3 py-1 hover:text-primary;
 }
 
 .nav-dropdown {

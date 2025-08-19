@@ -1,11 +1,10 @@
 'use client';
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 const AboutMe: React.FC = () => {
-  const scanLightRef = useRef<HTMLDivElement>(null);
-
-  // ========== Scan Animation ==========
+  const scanLightRef = useRef<HTMLDivElement>(null);  
   useEffect(() => {
     const scanLight = scanLightRef.current;
     if (!scanLight) return;
@@ -35,51 +34,57 @@ const AboutMe: React.FC = () => {
       aria-label="About Me Section"
       data-aos="fade-up"
       data-aos-duration="1000"
-      className="cards-wrapper flex flex-wrap lg:flex-nowrap gap-5 mx-auto max-w-full"
+      className="cards-wrapper flex flex-wrap lg:flex-nowrap gap-5 mx-auto max-w-full mt-10 md:mt-20"
     >
       {/* Chart Card */}
       <article className="border border-border/75 bg-dark rounded-3xl flex flex-col justify-between gap-2.5 pt-4 lg:min-w-[320px] lg:max-w-[320px] flex-grow flex-shrink lg:h-[467px] overflow-visible">
         <div className="w-full px-8 pt-3 mx-auto">
-          <p className="text-text-light sm:tracking-normal opacity-60">
+          <p className="text-text-light opacity-60 text-sm">
             Real-time analytics
           </p>
-          <p className="h5">
+          <p className="h6 text-text-light text-2xl font-medium tracking-[-0.5]">
             AI market is expected to grow by{" "}
             <span className="counter text-primary" data-target={59}>0</span>
             <span className="text-primary">%</span> in 2025
           </p>
         </div>
         <figure className="w-full overflow-visible">
-          <img
+          <Image
+          height={350}
+          width={100}
             src="/images/30B.svg"
             alt="AI market chart"
-            className="w-full md:h-[350px] object-cover object-center rounded-none"
+            className="w-full md:h-full object-cover object-center rounded-none"
           />
         </figure>
       </article>
 
       {/* Face Scan Card */}
-      <article className="relative overflow-hidden rounded-3xl border border-border shadow h-[478px] lg:h-[467px] lg:min-w-[320px] lg:max-w-[320px] flex-grow flex-shrink -z-10">
+      <article className="relative overflow-hidden rounded-3xl border border-border shadow h-[478px] lg:h-[467px] lg:min-w-[320px] lg:max-w-[320px] flex-grow flex-shrink z-10">
         <figure>
-          <img
+          <Image
+          height={478}
+          width={100}
             src="/images/ai-face.avif"
             alt="AI Face"
             className="w-full h-[478px] object-cover"
           />
-          <figcaption className="absolute top-1 left-1/2 -translate-x-1/2 max-w-[260px] z-20">
+          <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-[260px] z-20">
             <div className="flex items-center gap-2">
               <h4 className="text-[28px] font-extrabold tracking-[-1px] text-text-dark">
                 <span className="counter" data-target={100}>0</span>
                 <span className="italic">%</span>
               </h4>
-              <p className="text-xs text-text-dark opacity-60 leading-[14px]">
+              <p className="text-xs text-text-dark opacity-60 leading-[14px] leading-">
                 Face has been Matched
               </p>
             </div>
           </figcaption>
         </figure>
 
-        <img
+        <Image
+        height={300}
+        width={260}
           src="/images/ai-face-dot.svg"
           alt="Face Dots"
           className="absolute top-[70px] left-1/2 -translate-x-1/2 z-10"
@@ -88,33 +93,33 @@ const AboutMe: React.FC = () => {
         <div
           ref={scanLightRef}
           id="scan-light"
-          className="absolute bottom-28 left-1/2 -translate-x-1/2 w-[260px] bg-primary blur-xl z-20 pointer-events-none"
+          className="absolute bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl z-20 pointer-events-none"
         ></div>
 
-        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient"></div>
-        <div className="absolute bottom-0 pb-4 left-0 w-full h-[158px] bg-gradient flex justify-center items-end">
+        <div className="absolute bottom-0 left-0 w-full h-24"></div>
+        <div className="absolute bottom-3 pb-4 left-0 w-full h-[158px] flex justify-center items-end">
           <div className="w-[240px] ml-14 text-left">
-            <h5 className="text-text-dark">AI Face Detection</h5>
-            <p className="sm text-text-dark opacity-60">Identity Verification</p>
+            <h5 className="text-text-dark text-2xl leading-[34px] font-medium">AI Face Detection</h5>
+            <p className="text-sm text-text-dark opacity-60">Identity Verification</p>
           </div>
         </div>
       </article>
 
       {/* Success Rate Card */}
       <article className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-[39px] pb-10 lg:min-w-[150px] lg:max-w-[592px] w-full md:w-full lg:w-auto flex-shrink min-w-0">
-        <h5 className="w-full lg:max-w-[541px]">
+        <h5 className="w-full lg:max-w-[541px] font-medium tracking-[-0.5] text-2xl leading-[34px]">
           With a <span className="counter text-primary" data-target={75}>0</span>
           <span className="text-primary">%</span> project success rate, Optivus redefining the possibilities of AI in every industry.
         </h5>
 
         <div className="mt-8">
-          <p className="font-semibold mb-7 h6">Our Success Rate</p>
+          <p className="font-semibold mb-7 h6 text-text-light">Our Success Rate</p>
           <div className="flex w-full gap-1">
             {/* Succeed */}
-            <div className="flex flex-col gap-6.5 px-1 font-bold relative border-l border-default/30 border-dashed w-1/2">
+            <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/2">
               <div>
-                <span className="sm text-default">Succeed</span><br />
-                <h4><span className="counter" data-target={63}>0</span>%</h4>
+                <span className="text-sm">Succeed</span><br />
+                <h4 className="font-medium"><span className="counter" data-target={63}>0</span>%</h4>
               </div>
               <div className="relative">
                 <div className="w-full h-10 bg-tertiary rounded-xl mt-2"></div>
@@ -123,10 +128,10 @@ const AboutMe: React.FC = () => {
             </div>
 
             {/* In Progress */}
-            <div className="flex flex-col gap-6.5 px-1 font-bold relative border-l border-default/30 border-dashed w-1/3">
+            <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/3">
               <div>
-                <span className="sm text-default">In Progress</span><br />
-                <h4><span className="counter" data-target={24}>0</span>%</h4>
+                <span className="text-sm">In Progress</span><br />
+                <h4 className="font-medium"><span className="counter" data-target={24}>0</span>%</h4>
               </div>
               <div className="relative">
                 <div className="w-full h-10 bg-secondary rounded-xl mt-2"></div>
@@ -135,13 +140,13 @@ const AboutMe: React.FC = () => {
             </div>
 
             {/* Failed */}
-            <div className="flex flex-col gap-6.5 px-1 font-bold relative border-l border-default/30 border-dashed w-1/5">
+            <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/5">
               <div>
-                <span className="sm text-default">Failed</span><br />
-                <h4><span className="counter" data-target={13}>0</span>%</h4>
+                <span className="text-sm">Failed</span><br />
+                <h4 className="font-medium"><span className="counter" data-target={13}>0</span>%</h4>
               </div>
               <div className="relative">
-                <div className="w-full h-10 bg-default rounded-xl mt-2"></div>
+                <div className="w-full h-10 bg-text rounded-xl mt-2"></div>
                 <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[10px]"></div>
               </div>
             </div>

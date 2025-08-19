@@ -1,4 +1,3 @@
-import SearchModal from "@/components/SearchModal";
 import config from "@/config/config.json";
 import theme from "@/config/theme.json";
 import TwSizeIndicator from "@/helpers/TwSizeIndicator";
@@ -17,7 +16,7 @@ export default function RootLayout({
   const pf = theme.fonts.font_family.primary;
 
   return (
-    <html suppressHydrationWarning={true} lang="en">
+    <html suppressHydrationWarning={true} lang="en" className="scroll-smooth">
       {/* google tag manager */}
       {config.google_tag_manager.enable && (
         <GoogleTagManager gtmId={config.google_tag_manager.gtm_id} />
@@ -63,8 +62,11 @@ export default function RootLayout({
       <body suppressHydrationWarning={true}>
         <TwSizeIndicator />
         <Providers>
-          <Header />
-          <SearchModal />
+          <div className="relative">
+            <Header />
+          <div
+          className="absolute top-0  w-full h-[100%] bg-cover bg-center animate-horizontal-expand origin-center animate-zoom-slow z-10 bg-[url(/images/banner.svg)]"></div>
+          </div>
           <main>{children}</main>
           <Footer />
         </Providers>

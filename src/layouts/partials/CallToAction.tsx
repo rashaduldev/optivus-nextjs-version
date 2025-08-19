@@ -44,7 +44,7 @@ const CallToAction = ({ data }: { data: PageData }) => {
                       className="btn btn-primary"
                       href={data.frontmatter.button.link}
                     >
-                      {data.frontmatter.button.label}
+                      {data.frontmatter.button.btn1}
                     </Link>
                   )}
                 </div>

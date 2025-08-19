@@ -43,23 +43,25 @@ const industries: IndustryCard[] = [
 
 const Industry: React.FC = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <section className='section-sm'>
+      <div className='container'>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
       {industries.map((industry, index) => (
         <article
           key={index}
-          className="rounded-4xl flex flex-col gap-6 border border-border p-8 shadow-md bg-tertiary"
+          className="rounded-4xl flex flex-col gap-6 border border-border p-8 shadow-md bg-dark"
         >
           <div>
             <Image
-            width={100}
-            height={100}
+            width={60}
+            height={60}
               src={industry.icon}
               alt={industry.alt}
               className="w-[3.125vw] h-[3.125vw]"
             />
           </div>
           <div className="flex flex-col gap-4">
-            <h5>{industry.title}</h5>
+            <h6 className='text-2xl leading-[34px] font-medium tracking-[-0.5px]'>{industry.title}</h6>
             <span className="md:max-w-sm md:mx-auto text-default">
               {industry.description}
             </span>
@@ -67,6 +69,8 @@ const Industry: React.FC = () => {
         </article>
       ))}
     </div>
+      </div>
+    </section>
   );
 };
 

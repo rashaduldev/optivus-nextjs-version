@@ -13,13 +13,7 @@ const BrandSection: React.FC = () => {
   ];
 
   return (
-    <section
-      className="@@padding-t @@padding-b px-[30px]"
-      data-aos="fade-right"
-      data-aos-offset="300"
-      data-aos-easing="ease-in-sine"
-      aria-label="Brands Section"
-    >
+    <section>
       <div className="container mx-auto">
         <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-[27px]">
           {brands.map((brand, index) => (

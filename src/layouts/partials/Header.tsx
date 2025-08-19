@@ -5,7 +5,8 @@ import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useEffect } from "react";
+import React from "react";
+// import React, { useEffect } from "react";
 
 //  child navigation link interface
 export interface IChildNavigationLink {
@@ -29,16 +30,16 @@ const Header = () => {
   const pathname = usePathname();
 
   // scroll to top on route change
-  useEffect(() => {
-    window.scroll(0, 0);
-  }, [pathname]);
+  // useEffect(() => {
+  //   window.scroll(0, 0);
+  // }, [pathname]);
 
   return (
     <header
-      className={`header ${settings.sticky_header && "absolute w-full top-0"}`}
+      className={`header z-20 ${settings.sticky_header && "absolute w-full top-0"}`}
     >
       <nav className="navbar container">
-        <div className="flex items-center gap-[70px]">
+        <div className="flex flex-row items-center gap-[70px]">
           {/* logo */}
         <div className="order-0">
           <Logo />

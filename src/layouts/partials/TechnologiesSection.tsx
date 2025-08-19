@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 export default function IndustryCards() {
-  const cardsCount = 4; // number of cards
+  const cardsCount = 4;
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function IndustryCards() {
       card.classList.add("h-[353px]");
     };
 
-    const cards = [...cardRefs.current]; // copy for cleanup
+    const cards = [...cardRefs.current];
 
     cards.forEach((card, index) => {
       if (!card) return;
@@ -77,7 +77,9 @@ export default function IndustryCards() {
   }, []);
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 overflow-hidden">
+    <section className="section-sm">
+      <div className="container">
+        <div className="flex flex-col lg:flex-row gap-6 overflow-hidden">
       {Array.from({ length: cardsCount }).map((_, index) => (
         <div
           key={index}
@@ -88,8 +90,8 @@ export default function IndustryCards() {
           data-card
         >
           <Image
-          height={100}
-            width={100}
+          height={650}
+            width={178}
             src={`/images/technologies/technologies${index + 1}.avif`}
             alt={`Card ${index + 1}`}
             className="w-full h-full object-cover"
@@ -111,11 +113,13 @@ export default function IndustryCards() {
             </div>
             <div className="relative z-10 flex flex-col gap-2">
               <h4 className="font-medium">Card {index + 1} Title</h4>
-              <p className="text-text-dark sm opacity-[0.36]">Subtitle here</p>
+              <p className="text-text-dark sm opacity-[0.36]">Subtitle </p>
             </div>
           </div>
         </div>
       ))}
     </div>
+      </div>
+    </section>
   );
 }
