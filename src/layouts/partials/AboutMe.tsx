@@ -1,5 +1,6 @@
 'use client';
 
+import AnimatedCounter from "@/components/AnimatedCounter";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
@@ -44,7 +45,7 @@ const AboutMe: React.FC = () => {
           </p>
           <p className="h6 text-text-light text-2xl font-medium tracking-[-0.5]">
             AI market is expected to grow by{" "}
-            <span className="counter text-primary" data-target={59}>0</span>
+            <AnimatedCounter target={59} className="counter text-primary" />
             <span className="text-primary">%</span> in 2025
           </p>
         </div>
@@ -69,7 +70,7 @@ const AboutMe: React.FC = () => {
             alt="AI Face"
             className="w-full h-[478px] object-cover"
           />
-          <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-[260px] z-20">
+          <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-[260px] z-0">
             <div className="flex items-center gap-2">
               <h4 className="text-[28px] font-extrabold tracking-[-1px] text-text-dark">
                 <span className="counter" data-target={100}>0</span>
@@ -93,7 +94,7 @@ const AboutMe: React.FC = () => {
         <div
           ref={scanLightRef}
           id="scan-light"
-          className="absolute bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl z-20 pointer-events-none"
+          className="absolute bg-primary bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl z-20 pointer-events-none"
         ></div>
 
         <div className="absolute bottom-0 left-0 w-full h-24"></div>

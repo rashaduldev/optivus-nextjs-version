@@ -62,12 +62,11 @@ export default function RootLayout({
       <body suppressHydrationWarning={true}>
         <TwSizeIndicator />
         <Providers>
+          <Header />
           <div className="relative">
-            <Header />
-          <div
-          className="absolute top-0  w-full h-[100%] bg-cover bg-center animate-horizontal-expand origin-center animate-zoom-slow z-10 bg-[url(/images/banner.svg)]"></div>
+            <main>{children}</main>
+          <div className="absolute top-0 left-0 w-full h-screen bg-cover bg-center z-0 bg-[url('/images/banner.svg')]"></div>
           </div>
-          <main>{children}</main>
           <Footer />
         </Providers>
       </body>

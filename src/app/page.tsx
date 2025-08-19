@@ -2,6 +2,7 @@
 import { markdownify } from "@/lib/utils/textConverter";
 import AboutMe from "@/partials/AboutMe";
 import BrandSection from "@/partials/BrandSection";
+import FAQv1 from "@/partials/FAQv1";
 import Industry from "@/partials/Industry";
 import SeoMeta from "@/partials/SeoMeta";
 import SmarterManagement from "@/partials/SmarterManagement";
@@ -75,6 +76,7 @@ const Home = () => {
       <SmarterManagement/>
       <Industry/>
       <IndustryCards/>
+      <FAQv1/>
     </>
   );
 };

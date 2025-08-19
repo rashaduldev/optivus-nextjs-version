@@ -1,44 +1,151 @@
 "use client";
-
-import Logo from "@/components/Logo";
-import Social from "@/components/Social";
-import config from "@/config/config.json";
-import menu from "@/config/menu.json";
-import social from "@/config/social.json";
-import { markdownify } from "@/lib/utils/textConverter";
+import React, { useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
-const Footer = () => {
-  const { copyright } = config.params;
+export default function Footer() {
+  useEffect(() => {
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear().toString();
+    }
+  }, []);
 
   return (
-    <footer className="bg-light ">
-      <div className="container">
-        <div className="row items-center py-10">
-          <div className="mb-8 text-center lg:col-3 lg:mb-0 lg:text-left">
-            <Logo />
+    <footer className="py-5 md:py-10 xl:py-20 px-[30px] text-center md:text-left">
+      <div className="flex flex-col gap-10 md:gap-20 lg:gap-[120px] max-w-[1280px] mx-auto">
+        {/* Top Section */}
+        <div className="flex flex-col xl:flex-row gap-10 xl:gap-0 justify-between">
+          {/* Left */}
+          <div className="w-full md:max-w-[520px] flex flex-col gap-15">
+            {/* Logo + Text */}
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center max-w-[328px] mx-auto md:mx-0">
+                <Image
+                  src="/images/h-logo.svg"
+                  alt="Themeplate Logo"
+                  width={328}
+                  height={82}
+                  className="md:w-[328px] md:h-[82px] px-4"
+                />
+              </div>
+              <p className="text-default">
+                AI-driven optimization tools allow teams to conserve energy without sacrificing productivity.
+              </p>
+            </div>
+
+            {/* Social icons */}
+            <div className="flex gap-8 mx-auto md:mx-0">
+              <Link href="#">
+                <Image src="/images/footer/twitter.svg" alt="Twitter" width={24} height={24} className="transition hover:opacity-80" />
+              </Link>
+              <Link href="#">
+                <Image src="/images/footer/facebook.svg" alt="Facebook" width={24} height={24} className="transition hover:opacity-80" />
+              </Link>
+              <Link href="#">
+                <Image src="/images/footer/insta.svg" alt="Instagram" width={24} height={24} className="transition hover:opacity-80" />
+              </Link>
+              <Link href="#">
+                <Image src="/images/footer/linkdln.svg" alt="LinkedIn" width={24} height={24} className="transition hover:opacity-80" />
+              </Link>
+            </div>
           </div>
-          <div className="mb-8 text-center lg:col-6 lg:mb-0">
-            <ul>
-              {menu.footer.map((menu) => (
-                <li className="m-3 inline-block" key={menu.name}>
-                  <Link href={menu.url}>{menu.name}</Link>
+
+          {/* Right */}
+          <div className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
+            {/* Quick Links */}
+            <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
+              <h6 className="font-semibold">Quick Links</h6>
+              <ul className="flex flex-col gap-4">
+                <li>
+                  <Link href="/" className="p text-default hover:text-quaternary">
+                    Home
+                  </Link>
                 </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mb-8 text-center lg:col-3 lg:mb-0 lg:mt-0 lg:text-right">
-            <Social source={social.main} className="social-icons" />
+                <li>
+                  <Link href="/pricing" className="p text-default hover:text-quaternary">
+                    Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about-us-v1" className="p text-default hover:text-quaternary">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/404" className="p text-default hover:text-quaternary">
+                    404 Page
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Support */}
+            <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
+              <h6 className="font-semibold">Support</h6>
+              <ul className="flex flex-col gap-4">
+                <li>
+                  <Link href="/contact" className="p text-default hover:text-quaternary">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/reviews" className="p text-default hover:text-quaternary">
+                    Testimonials
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/team" className="p text-default hover:text-quaternary">
+                    Team
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/how-it-works" className="p text-default hover:text-quaternary">
+                    Works
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Address */}
+            <div className="w-full lg:min-w-[150px] flex flex-col gap-5 lg:max-w-[218px]">
+              <h6 className="font-semibold">Address</h6>
+              <ul className="flex flex-col gap-[30px]">
+                <li className="max-w-[250px] mx-auto">
+                  <span className="p text-default">
+                    123 Innovation Drive, Tech City, CA 94016, USA
+                  </span>
+                </li>
+                <li>
+                  <a href="tel:+180055556" className="p text-default hover:underline">
+                    Phone: +1 (800) 555-56
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="border-t border-border py-7 ">
-        <div className="container text-center text-text-light ">
-          <p dangerouslySetInnerHTML={markdownify(copyright)} />
+
+        {/* Bottom */}
+        <div className="pt-6 border-t border-border flex flex-col-reverse md:flex-row justify-between">
+          <span className="opacity-50 font-normal text-default">
+            Copyright © <span id="currentYear"></span>{" "}
+            <a href="https://themefisher.com" target="_blank" rel="noopener noreferrer">
+              Themefisher
+            </a>
+            . All Rights Reserved.
+          </span>
+          <div className="flex gap-9 items-center text-default justify-center">
+            <Link href="/privacy-policy" className="p hover:text-quaternary transition">
+              Privacy Policy
+            </Link>
+            <span className="w-[1px] h-2 bg-default opacity-50"></span>
+            <Link href="/terms-conditions" className="p hover:text-quaternary transition">
+              Terms of Service
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

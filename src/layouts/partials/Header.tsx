@@ -5,7 +5,7 @@ import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React from "react";
+import React, { useEffect, useState } from "react";
 // import React, { useEffect } from "react";
 
 //  child navigation link interface
@@ -25,18 +25,23 @@ export interface INavigationLink {
 const Header = () => {
   // distructuring the main menu from menu object
   const { main }: { main: INavigationLink[] } = menu;
-  const { navigation_button, settings } = config;
+  const { navigation_button } = config;
+   const [scrolled, setScrolled] = useState(false);
+   useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   // get current path
   const pathname = usePathname();
 
-  // scroll to top on route change
-  // useEffect(() => {
-  //   window.scroll(0, 0);
-  // }, [pathname]);
-
   return (
     <header
-      className={`header z-20 ${settings.sticky_header && "absolute w-full top-0"}`}
+      className={`header z-20 fixed w-full top-0 ${
+        scrolled ? "bg-body" : "bg-transparent"
+      } transition-all duration-300`}
     >
       <nav className="navbar container">
         <div className="flex flex-row items-center gap-[70px]">
