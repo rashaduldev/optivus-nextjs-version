@@ -1,4 +1,5 @@
 // components/AiSection.tsx
+import Link from "next/link";
 import React from "react";
 
 const AiSection: React.FC = () => {
@@ -29,13 +30,13 @@ const AiSection: React.FC = () => {
                 operations, and achieve your goals.
               </p>
             </div>
-            <a
+            <Link
               className="btn-primary mx-auto lg:mx-0"
               rel="noopener noreferrer"
               href="/pricing"
             >
               Get Started Now
-            </a>
+            </Link>
           </div>
 
           {/* Right Bar Cards */}

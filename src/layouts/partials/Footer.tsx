@@ -117,9 +117,9 @@ export default function Footer() {
                   </span>
                 </li>
                 <li>
-                  <a href="tel:+180055556" className="p text-default hover:underline">
+                  <Link href="tel:+180055556" className="p text-default hover:underline">
                     Phone: +1 (800) 555-56
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
