@@ -48,8 +48,8 @@ export default function FAQSection() {
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-4 max-w-[594px] mx-auto xl:mx-0">
                 <div className="skew-section flex flex-col gap-4 max-w-[790px] mx-auto xl:mx-0 text-center lg:text-left">
-                  <h4 className="sm bg-[#70DB80] px-12 inline-block w-fit transform skew-x-[-20deg] -rotate-4 skew-before mx-auto xl:mx-0">
-                    <span className="inline-block transform font-medium skew-x-[12deg] text-black mx-auto xl:mx-0">
+                  <h4 className="sm bg-tertiary px-12 inline-block w-fit transform skew-x-[-20deg] -rotate-4 skew-before mx-auto xl:mx-0">
+                    <span className="inline-block transform font-medium skew-x-[12deg] text-text-dark mx-auto xl:mx-0">
                       FAQ
                     </span>
                   </h4>
@@ -57,11 +57,11 @@ export default function FAQSection() {
                 <h2>Frequently Asked Questions</h2>
                 <p className="text-default">
                   For any unanswered questions, reach out to our support team
-                  via email. We'll respond as soon as possible to assist you.
+                  via email. We will respond as soon as possible to assist you.
                 </p>
               </div>
               <a
-                className="btn-secondary xl:mx-0 mx-auto"
+                className="btn btn-secondary xl:mx-0 mx-auto w-fit"
                 rel="noopener noreferrer"
                 href="contact.html"
               >

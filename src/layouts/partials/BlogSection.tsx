@@ -1,35 +1,8 @@
+'use client';
 import { useEffect, useState } from "react";
 import Image from "next/image";
-
-// Arrow Button component (replaces @@include)
-const ArrowButton = () => (
-  <button
-    className="min-w-16 min-h-16 top-[20px] flex items-center justify-center rounded-full bg-white shadow-md hover:scale-105 transition-all"
-  >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      viewBox="0 0 24 24"
-      strokeWidth={2}
-      stroke="currentColor"
-      className="w-6 h-6 text-black"
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-    </svg>
-  </button>
-);
-
-// Blog card data type
-interface BlogCard {
-  id: number;
-  category: string;
-  title: string;
-  desc: string;
-  image: string;
-  alt: string;
-  duration: number;
-  href: string;
-}
+import { BlogCard } from "@/types";
+import ArrowButton from "@/components/ArrowButton";
 
 const blogData: BlogCard[] = [
   {
@@ -126,12 +99,12 @@ const blogData: BlogCard[] = [
 
 export default function BlogSection() {
   const [visibleCount, setVisibleCount] = useState(3);
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 768) {
-        setVisibleCount(3);
+      const blogid=document.getElementById("blogSection");
+      if (blogid) {
+        visibleCount;
       } else {
         setVisibleCount(6);
       }
@@ -139,19 +112,20 @@ export default function BlogSection() {
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [visibleCount]);
 
   return (
-    <section id="blogListSection" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+   <section className="section-sm" id="blogSection">
+     <div id="blogListSection" className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {blogData.slice(0, visibleCount).map((card) => (
         <a
           key={card.id}
           href={card.href}
           data-aos="fade-up"
           data-aos-duration={card.duration}
-          className="blog-card group relative h-[350px] md:h-[550px] rounded-3xl bg-white shadow-md overflow-hidden transition-all duration-700"
+          className="blog-card group relative h-[350px] md:h-[550px] rounded-3xl"
         >
-          {/* Background Image */}
+          {/* BG Image */}
           <Image
             src={card.image}
             alt={card.alt}
@@ -160,39 +134,38 @@ export default function BlogSection() {
           />
 
           {/* Overlay Gradient */}
-          <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient"></div>
-
-          {/* Content + Arrow Button */}
-          <div className="absolute inset-0 flex flex-col justify-between p-8 z-20">
+          <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient-to-t from-light via-light/60 to-gradient rounded-3xl"></div>
+          {/* Content */}
+          <div className="absolute inset-0 flex flex-col justify-between p-8">
             <div className="hidden md:block">
               <div className="flex justify-end">
-                <ArrowButton />
+                <ArrowButton padding={'p-4'} />
               </div>
             </div>
 
             <div className="mt-auto flex flex-col gap-2 text-text-dark">
-              <span className="py-1 px-4 rounded-full bg-text-light text-text-dark ">
+              <span className="py-1 px-4 rounded-full bg-text-light text-text-dark w-fit">
                 {card.category}
               </span>
-              <h5>{card.title}</h5>
-              <span className="sm opacity-[0.64] text-text-dark">{card.desc}</span>
+              <h6 className="text-2xl leading-9 font-medium text-text-dark">{card.title}</h6>
+              <span className="text-sm text-text-dark/[0.64]">{card.desc}</span>
             </div>
           </div>
         </a>
       ))}
-
       {/* Load More Button */}
-      {visibleCount < blogData.length && (
+      {/* {visibleCount < blogData.length && (
         <div id="blogLoadMoreWrapper" className="col-span-full flex justify-center mt-8">
           <button
             id="blogLoadMoreBtn"
             onClick={() => setVisibleCount(blogData.length)}
-            className="px-6 py-3 bg-black text-white rounded-full shadow-md hover:scale-105 transition-all"
+            className="px-6 py-3 bg-dark text-white rounded-full shadow-md hover:scale-105 transition-all"
           >
             Load More
           </button>
         </div>
-      )}
-    </section>
+      )} */}
+    </div>
+   </section>
   );
 }

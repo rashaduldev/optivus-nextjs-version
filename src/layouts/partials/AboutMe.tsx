@@ -45,7 +45,7 @@ const AboutMe: React.FC = () => {
           </p>
           <p className="h6 text-text-light text-2xl font-medium tracking-[-0.5]">
             AI market is expected to grow by{" "}
-            <AnimatedCounter target={59} className="counter text-primary" />
+            <AnimatedCounter target={59} className="text-primary" />
             <span className="text-primary">%</span> in 2025
           </p>
         </div>
@@ -73,9 +73,9 @@ const AboutMe: React.FC = () => {
           <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-[260px] z-0">
             <div className="flex items-center gap-2">
               <h4 className="text-[28px] font-extrabold tracking-[-1px] text-text-dark">
-                <span className="counter" data-target={100}>0</span>
-                <span className="italic">%</span>
-              </h4>
+              <AnimatedCounter target={100} />
+              <span className="italic">%</span>
+            </h4>
               <p className="text-xs text-text-dark opacity-60 leading-[14px] leading-">
                 Face has been Matched
               </p>
@@ -88,7 +88,7 @@ const AboutMe: React.FC = () => {
         width={260}
           src="/images/ai-face-dot.svg"
           alt="Face Dots"
-          className="absolute top-[70px] left-1/2 -translate-x-1/2 z-10"
+          className="absolute top-18 left-1/2 -translate-x-1/2 z-10"
         />
 
         <div
@@ -109,7 +109,9 @@ const AboutMe: React.FC = () => {
       {/* Success Rate Card */}
       <article className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-[39px] pb-10 lg:min-w-[150px] lg:max-w-[592px] w-full md:w-full lg:w-auto flex-shrink min-w-0">
         <h5 className="w-full lg:max-w-[541px] font-medium tracking-[-0.5] text-2xl leading-[34px]">
-          With a <span className="counter text-primary" data-target={75}>0</span>
+          With a <span className="counter text-primary"><span className="counter text-primary">
+          <AnimatedCounter target={75} />
+        </span></span>
           <span className="text-primary">%</span> project success rate, Optivus redefining the possibilities of AI in every industry.
         </h5>
 
@@ -120,7 +122,9 @@ const AboutMe: React.FC = () => {
             <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/2">
               <div>
                 <span className="text-sm">Succeed</span><br />
-                <h4 className="font-medium"><span className="counter" data-target={63}>0</span>%</h4>
+                <h4 className="font-medium"><span><span>
+                <AnimatedCounter target={63} />
+              </span></span>%</h4>
               </div>
               <div className="relative">
                 <div className="w-full h-10 bg-tertiary rounded-xl mt-2"></div>
@@ -132,7 +136,9 @@ const AboutMe: React.FC = () => {
             <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/3">
               <div>
                 <span className="text-sm">In Progress</span><br />
-                <h4 className="font-medium"><span className="counter" data-target={24}>0</span>%</h4>
+                <h4 className="font-medium">
+                  <AnimatedCounter target={24}/>
+                  %</h4>
               </div>
               <div className="relative">
                 <div className="w-full h-10 bg-secondary rounded-xl mt-2"></div>
@@ -144,7 +150,9 @@ const AboutMe: React.FC = () => {
             <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/5">
               <div>
                 <span className="text-sm">Failed</span><br />
-                <h4 className="font-medium"><span className="counter" data-target={13}>0</span>%</h4>
+                <h4 className="font-medium">
+                  <AnimatedCounter target={13}/>
+                  %</h4>
               </div>
               <div className="relative">
                 <div className="w-full h-10 bg-text rounded-xl mt-2"></div>

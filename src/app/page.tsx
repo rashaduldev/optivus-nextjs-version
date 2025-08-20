@@ -1,12 +1,17 @@
-  import { getListPage } from "@/lib/contentParser";
+  import AnimatedCounter from "@/components/AnimatedCounter";
+import { getListPage } from "@/lib/contentParser";
 import { markdownify } from "@/lib/utils/textConverter";
 import AboutMe from "@/partials/AboutMe";
+import BlogSection from "@/partials/BlogSection";
 import BrandSection from "@/partials/BrandSection";
+import CallToAction from "@/partials/CallToAction";
+import FAQSection from "@/partials/FAQSection";
 import FAQv1 from "@/partials/FAQv1";
 import Industry from "@/partials/Industry";
 import SeoMeta from "@/partials/SeoMeta";
 import SmarterManagement from "@/partials/SmarterManagement";
 import IndustryCards from "@/partials/TechnologiesSection";
+import TestimonialsSection from "@/partials/TestimonialsSection";
 import { Button, Feature } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,7 +39,7 @@ const Home = () => {
                 width={100}
                 height={100}
                 alt="medel-svg"
-                style={{ filter: "drop-shadow(0 0 10px #eace2ebd)" }}
+                style={{ filter: "drop-shadow(0 0 10px quinary)" }}
               />
             <figcaption className="text-start text-default">
               <p className="text-[10px] leading-4 font-bold">Product Hunt</p>
@@ -48,10 +53,10 @@ const Home = () => {
                 className="mb-4 text-h3 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
                 dangerouslySetInnerHTML={markdownify(banner.title)}
               />
-              <p
-                className="mb-8 text-lg max-w-[574px] mx-auto"
-                dangerouslySetInnerHTML={markdownify(banner.content ?? "Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration.")}
-              />
+             <p className="mb-8 text-lg max-w-[574px] mx-auto">
+              Join hundreds of companies who have doubled their efficiency while cutting costs by{" "}
+              <AnimatedCounter target={40} />% through smart AI integration.
+            </p>
               {banner.button!.enable && (
                 <div className="flex gap-5 justify-center">
                   <Link
@@ -77,7 +82,11 @@ const Home = () => {
       <Industry/>
       <IndustryCards/>
       <FAQv1/>
-    </>
+      <TestimonialsSection/>
+       <BlogSection/>
+      <FAQSection/>
+      <CallToAction/>
+      </>
   );
 };
 

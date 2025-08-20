@@ -1,3 +1,21 @@
+export type Testimonial = {
+  stars: number;
+  title: string;
+  subtitle: string;
+  img: string;
+  name: string;
+  role: string;
+};
+export interface BlogCard {
+  id: number;
+  category: string;
+  title: string;
+  desc: string;
+  image: string;
+  alt: string;
+  duration: number;
+  href: string;
+}
 export type RegularPage = {
   frontmatter: {
     title: string;

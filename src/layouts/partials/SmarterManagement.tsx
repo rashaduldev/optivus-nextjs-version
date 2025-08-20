@@ -1,5 +1,6 @@
 'use client';
 
+import AnimatedCounter from '@/components/AnimatedCounter';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -35,10 +36,8 @@ const SmarterManagement: React.FC = () => {
                   Optivus helped SiteForge to integrate advanced{' '}
                   <span className="text-primary">AI analytics</span> to optimize their
                   energy consumption by{' '}
-                  <span className="counter text-primary" data-target={76}>
-                    0
-                  </span>
-                  <span className="text-primary">%</span> last year.
+                  <span className="text-primary">
+                     <AnimatedCounter target={76}/>%</span> last year.
                 </h6>
                 <span className="text-default">
                   By predicting energy demand and automating resource allocation,
@@ -82,7 +81,7 @@ const SmarterManagement: React.FC = () => {
                   </span>
                 </div>
                 <h4 className="bg-tertiary w-auto rounded-xl text-center p-2 text-text-light font-medium">
-                  +<span className="counter" data-target={400}>0</span>%
+                   +<AnimatedCounter target={400}/>%
                 </h4>
               </div>
             </div>

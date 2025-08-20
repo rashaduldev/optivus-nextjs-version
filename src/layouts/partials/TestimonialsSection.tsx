@@ -1,14 +1,19 @@
+"use client";
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
+import AnimatedCounter from "@/components/AnimatedCounter";
+import { Testimonial } from "@/types";
+import SectionHeader from "@/components/SectionHeader";
 
-const testimonials = [
+const testimonials: Testimonial[] = [
   {
     stars: 5,
     title:
-      "Optivus transformed our data analysis process with their AI tools. We’re now making smarter decisions faster than ever before!",
+      "Optivus transformed our data analysis process with their AI tools. We’re now making smarter decisions faster than",
     subtitle:
       "Their face detection technology improved our security systems beyond expectations. The accuracy and reliability are unmatched.",
     img: "/images/review/cody.avif",
@@ -39,23 +44,10 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <div className="section-sm" data-aos="fade-up" data-aos-duration="1000">
-      <div className="container flex flex-col gap-20">
-        {/* Header Section */}
-        <div className="flex flex-col gap-2">
-          <span className="skew-text bg-[#70DB80] text-text-dark rotate-6 px-3 py-1 inline-block w-fit rounded-md font-medium">
-            Testimonials
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Trusted by 5900+ businesses
-          </h2>
-          <p className="text-default max-w-2xl">
-            Leveraging data-driven insights, we streamline resource distribution and
-            support your path to a greener footprint.
-          </p>
-        </div>
-
-        <div className="flex flex-col flex-wrap lg:flex-nowrap lg:flex-row gap-10 lg:gap-8">
+    <section className="section-sm">
+      <div className="container">
+        <SectionHeader/>
+        <div className="flex flex-col flex-wrap lg:flex-nowrap lg:flex-row gap-10 lg:gap-8 mt-10 lg:mt-20">
           {/* Swiper slider on left */}
           <div
             data-aos="fade-up"
@@ -72,31 +64,27 @@ export default function TestimonialsSection() {
               >
                 {testimonials.map((item, idx) => (
                   <SwiperSlide key={idx}>
-                    <div className="swiper-slide px-5 py-5 sm:px-5 sm:py-8 md:px-10 md:py-15 flex flex-col justify-center select-none border border-border bg-secondary rounded-3xl cursor-pointer lg:h-[278px]">
-                      <div className="flex flex-col gap-6">
-                        <div className="flex items-center space-x-1 text-[#FDE44B]">
+                    <div className="swiper-slide px-5 py-5 sm:px-5 sm:py-8 md:px-10 md:py-15 flex flex-col justify-center select-none border border-border bg-dark rounded-3xl cursor-pointer lg:h-[278px]">
+                        <div className="flex items-center space-x-1 text-quinary">
                           {Array.from({ length: item.stars }).map((_, i) => (
                             <i key={i} className="fa fa-star" aria-hidden="true"></i>
                           ))}
                         </div>
-                        <div className="flex flex-col gap-4">
-                          <h5>{item.title}</h5>
+                          <h5 className="text-2xl leading-9 font-medium tracking-[-0.5px] mb-4 mt-6">{item.title}</h5>
                           <span className="max-w-[560px] text-default">{item.subtitle}</span>
-                        </div>
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 mt-6">
                           <Image
                             src={item.img}
                             alt={item.name}
                             width={56}
                             height={56}
-                            className="rounded-full w-[56px] h-[56px] border-[3px]"
+                            className="rounded-full w-[56px] h-[56px] border-2 border-text-light"
                           />
                           <div className="flex flex-col">
-                            <span className="font-semibold">{item.name}</span>
-                            <span className="sm text-default">{item.role}</span>
+                            <span className="font-semibold text-text-light">{item.name}</span>
+                            <span className="text-sm text-default">{item.role}</span>
                           </div>
                         </div>
-                      </div>
                     </div>
                   </SwiperSlide>
                 ))}
@@ -109,23 +97,21 @@ export default function TestimonialsSection() {
             data-aos="fade-up"
             data-aos-duration="1000"
             id="right-facts"
-            className="lg:max-w-[356px] lg:min-w-0 w-full md:min-w-full bg-quaternary rounded-3xl px-8 py-[40px] flex flex-col justify-between text-text-dark text-center lg:text-left h-[300px] lg:min-h-[420px] xl:min-h-[390px]"
+            className="w-full md:min-w-full lg:max-w-[356px] lg:min-w-0 bg-primary px-8 py-10 rounded-3xl flex flex-col justify-between text-center lg:text-left"
           >
-            <h6 className="font-semibold">Facts and Numbers</h6>
+            <h6 className="font-semibold text-text-dark leading-9">Facts and Numbers</h6>
             <div>
-              <h1 className="text-6xl md:text-[80px] leading-[92px] font-medium tracking-[-2px] opacity-[1]">
-                <span className="counter h1" data-target="7200">
-                  0
-                </span>
+              <h1 className="text-[80px] leading-23 font-medium tracking-tight text-text-dark">
+                <AnimatedCounter target={7200}/>
                 +
               </h1>
-              <p className="opacity-[0.8] font-medium text-text-dark">
+              <p className="font-medium text-text-dark/[0.8] text-lg leading-8">
                 Deployments in healthcare, retail, and finance industries.
               </p>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -9,13 +9,29 @@ interface PageData {
   frontmatter: Call_to_action;
 }
 
-const CallToAction = ({ data }: { data: PageData }) => {
+// Example local data object
+const data: PageData = {
+  frontmatter: {
+    enable: true,
+    image: "/images/cta-image.jpg",
+    title: "Ready to get started?",
+    description: "Join us and make a difference with our platform.",
+    button: {
+      enable: true,
+      link: "/signup",
+       btn1: "Sign Up Now",
+      btn2: "Learn More" 
+    }
+  }
+};
+
+const CallToAction = () => {
   return (
     <>
       {data.frontmatter.enable && (
-        <section className="mb-28">
-          <div className="container">
-            <div className="rounded-xl bg-light px-4 py-16  xl:p-20">
+        <section className="">
+          <div className="container mb-28 bg-[url('/images/ai-bg.svg')] bg-cover bg-center bg-no-repeat">
+            <div className="rounded-xl px-4 py-16 xl:p-20">
               <div className="row items-center justify-between">
                 <div className="mb-10 md:col-5 lg:col-4 md:order-2 md:mb-0">
                   <ImageFallback
