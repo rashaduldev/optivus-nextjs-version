@@ -1,5 +1,6 @@
 'use client';
 
+import SectionHeader from '@/components/SectionHeader';
 import Image from 'next/image';
 import React from 'react';
 
@@ -45,7 +46,13 @@ const Industry: React.FC = () => {
   return (
     <section className='section-sm'>
       <div className='container'>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+           <SectionHeader 
+        skewtext="Key Sectors"
+        skewBg="bg-secondary"
+        alignment="left"
+        title="Industries we worked on" 
+        description="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."/>
+        <div className="mt-8 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
       {industries.map((industry, index) => (
         <article
           key={index}

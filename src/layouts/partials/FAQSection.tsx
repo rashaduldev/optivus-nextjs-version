@@ -1,6 +1,8 @@
 // components/FAQSection.tsx
 "use client";
 
+import SectionHeader from "@/components/SectionHeader";
+import Link from "next/link";
 import { useState } from "react";
 
 interface FAQItem {
@@ -42,32 +44,22 @@ export default function FAQSection() {
   return (
     <section className="section-sm py-16">
       <div className="container">
-        <div className="flex flex-col xl:flex-row items-start gap-15">
+        <div className="flex flex-col lg:flex-row items-start gap-15">
           {/* Left Side */}
-          <div className="w-full xl:max-w-[594px] mx-auto xl:text-left text-center">
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-4 max-w-[594px] mx-auto xl:mx-0">
-                <div className="skew-section flex flex-col gap-4 max-w-[790px] mx-auto xl:mx-0 text-center lg:text-left">
-                  <h4 className="sm bg-tertiary px-12 inline-block w-fit transform skew-x-[-20deg] -rotate-4 skew-before mx-auto xl:mx-0">
-                    <span className="inline-block transform font-medium skew-x-[12deg] text-text-dark mx-auto xl:mx-0">
-                      FAQ
-                    </span>
-                  </h4>
-                </div>
-                <h2>Frequently Asked Questions</h2>
-                <p className="text-default">
-                  For any unanswered questions, reach out to our support team
-                  via email. We will respond as soon as possible to assist you.
-                </p>
-              </div>
-              <a
-                className="btn btn-secondary xl:mx-0 mx-auto w-fit"
+          <div className="w-full xl:max-w-[594px] mx-auto lg:text-left text-center">
+              <SectionHeader
+                skewtext="FAQ"
+                alignment="left"
+                skewBg="bg-tertiary"
+                title="Answers to your common queries" 
+                description="For any unanswered questions, reach out to our support team via email. We'll respond as soon as possible to assist you."/>
+                 <Link
+                className="btn btn-secondary mt-8 lg:mx-0 md:mx-auto w-fit"
                 rel="noopener noreferrer"
                 href="contact.html"
               >
                 Contact us
-              </a>
-            </div>
+              </Link>
           </div>
 
           {/* Right Side: FAQ Accordion */}
@@ -79,7 +71,7 @@ export default function FAQSection() {
                 onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
               >
                 <div className="faq-item-question flex justify-between items-center">
-                  <p className="question font-medium">{item.question}</p>
+                  <p className="question font-medium text-text-light">{item.question}</p>
                   <span
                     className={`toggle-icon text-2xl text-[32px] transition-transform duration-300 ${
                       openIndex === idx ? "rotate-45" : "rotate-0"

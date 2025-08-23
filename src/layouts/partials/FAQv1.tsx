@@ -1,6 +1,8 @@
 "use client";
+import SectionHeader from "@/components/SectionHeader";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
+import { FaArrowRight } from "react-icons/fa6";
 const faqData = [
   {
     stepText: "Step 01",
@@ -59,11 +61,9 @@ function FaqShape({
 }) {
   return (
     <div className={`inline-block ${skewRotate}`}>
-      <span
-        className={`inline-block ${bgColorClass} text-text-dark px-3 py-1 rounded-md font-medium tracking-tight select-none`}
-      >
-        {skewText}
-      </span>
+       <div className={`inline-block relative px-8 py-1 mt-2 skew-x-[-20deg] -skew-y-1 before:content-[''] before:absolute before:top-[68%] before:-right-[5px] before:w-[10px] before:h-[12px] before:bg-light before:rotate-[140deg] before:[clip-path:polygon(100%_0,0_100%,100%_100%)] ${bgColorClass ? bgColorClass : ""}`}>
+    <p className="inline-block skew-x-[20deg] text-2xl leading-9 font-medium text-text-dark">{skewText} </p>
+    </div>
     </div>
   );
 }
@@ -89,17 +89,23 @@ export default function FAQv1() {
   const items = useMemo(() => faqData, []);
 
   return (
-    <section className="section-sm">
+    <section className="section-sm pb-0">
       <div className="container">
-          <div className="flex flex-col gap-15">
-        {items.map((item, idx) => {
+         <SectionHeader 
+        skewtext="Get Started"
+        skewBg="bg-secondary"
+        alignment="left"
+        title="Getting started is super simple" 
+        description="By automating equipment schedules and monitoring consumption, we help businesses lower utility costs and environmental impact."/>
+        <div className="mt-10 lg:mt-20">
+          {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <div
               key={idx}
               data-aos="fade-up"
               data-aos-duration="1000"
-              className={`faq-item-v1 border-b border-border flex flex-col transition-all duration-500 group gap-15 ${
+              className={`faq-item-v1 border-b border-border flex flex-col transition-all duration-500 group gap-15 mb-15 ${
                 isOpen ? "open" : ""
               }`}
               id="faq-container"
@@ -130,7 +136,9 @@ export default function FAQv1() {
                 </div>
                 {/* Icon */}
                 <div className="mt-4 md:mt-0">
-                  <i className="text-[22px] bg-border text-text-light px-4 py-3 md:px-6 md:py-5 rounded-full rotate-180 group-[.open]:rotate-0 group-[.open]:bg-text-light group-[.open]:text-text-dark transform transition-all duration-900 ease-in-out fa fa-arrow-up"></i>
+                  <i className="flex items-center justify-center p-5 rotate-90 group-[.open]:bg-text-light group-[.open]:text-text-dark group-[.open]:-rotate-90 bg-dark text-text-light rounded-full transform translate-all duration-600 ease-in-out text-xl">
+                    <FaArrowRight />
+                  </i>
                 </div>
               </div>
 
@@ -177,7 +185,7 @@ export default function FAQv1() {
           );
         })}
       </div>
-      </div>
+        </div>
     </section>
   );
 }

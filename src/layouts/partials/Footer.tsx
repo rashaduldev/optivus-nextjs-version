@@ -58,22 +58,22 @@ export default function Footer() {
               <h6 className="font-semibold">Quick Links</h6>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <Link href="/" className="p text-default hover:text-quaternary">
+                  <Link href="/" className="p text-default hover:text-primary">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pricing" className="p text-default hover:text-quaternary">
+                  <Link href="/pricing" className="p text-default hover:text-primary">
                     Pricing
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about-us-v1" className="p text-default hover:text-quaternary">
+                  <Link href="/about-us-v1" className="p text-default hover:text-primary">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/404" className="p text-default hover:text-quaternary">
+                  <Link href="/404" className="p text-default hover:text-primary">
                     404 Page
                   </Link>
                 </li>
@@ -85,22 +85,22 @@ export default function Footer() {
               <h6 className="font-semibold">Support</h6>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <Link href="/contact" className="p text-default hover:text-quaternary">
+                  <Link href="/contact" className="p text-default hover:text-primary">
                     Contact Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/reviews" className="p text-default hover:text-quaternary">
+                  <Link href="/reviews" className="p text-default hover:text-primary">
                     Testimonials
                   </Link>
                 </li>
                 <li>
-                  <Link href="/team" className="p text-default hover:text-quaternary">
+                  <Link href="/team" className="p text-default hover:text-primary">
                     Team
                   </Link>
                 </li>
                 <li>
-                  <Link href="/how-it-works" className="p text-default hover:text-quaternary">
+                  <Link href="/how-it-works" className="p text-default hover:text-primary">
                     Works
                   </Link>
                 </li>
@@ -136,11 +136,11 @@ export default function Footer() {
             . All Rights Reserved.
           </span>
           <div className="flex gap-9 items-center text-default justify-center">
-            <Link href="/privacy-policy" className="p hover:text-quaternary transition">
+            <Link href="/privacy-policy" className="p hover:text-primary transition">
               Privacy Policy
             </Link>
             <span className="w-[1px] h-2 bg-default opacity-50"></span>
-            <Link href="/terms-conditions" className="p hover:text-quaternary transition">
+            <Link href="/terms-conditions" className="p hover:text-primary transition">
               Terms of Service
             </Link>
           </div>

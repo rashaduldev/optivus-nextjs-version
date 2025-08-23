@@ -12,123 +12,6 @@
   @apply mx-auto xl:!max-w-[1280px] px-4 md:px-6 lg:px-0;
 }
 
-/* social icons */
-.social-icons {
-  @apply space-x-4;
-}
-.social-icons li {
-  @apply inline-block;
-}
-.social-icons li a {
-  @apply flex h-9 w-9 items-center justify-center rounded-sm bg-primary text-center leading-9 text-white;
-}
-.social-icons li a svg {
-  @apply h-5 w-5;
-}
-
-/* notice */
-.notice {
-  @apply mb-6 rounded-lg border px-8 py-6;
-}
-
-.notice-head {
-  @apply flex items-center;
-}
-
-.notice-head svg {
-  @apply mr-3;
-}
-
-.notice-head p {
-  @apply text-xl font-semibold text-text-dark;
-}
-
-.notice-body {
-  @apply mt-3;
-}
-
-.notice-body p {
-  @apply my-0;
-}
-
-.notice.note {
-  @apply text-[#1B83E2];
-  @apply border-current;
-}
-
-.notice.tip {
-  @apply text-[#40D294];
-  @apply border-current;
-}
-
-.notice.info {
-  @apply text-[#E3A72C];
-  @apply border-current;
-}
-
-.notice.warning {
-  @apply text-[#DB2C23];
-  @apply border-current;
-}
-
-/* tab */
-.tab {
-  @apply overflow-hidden rounded-lg border border-border;
-}
-
-.tab-nav {
-  @apply flex border-b border-border bg-light   !m-0 !list-none;
-}
-
-.tab-nav-item {
-  @apply cursor-pointer border-b-[3px] border-border py-2 text-lg text-text-dark opacity-80  !my-0 !px-8;
-}
-
-.tab-nav-item.active {
-  @apply border-b-[3px] border-dark opacity-100;
-}
-
-.tab-content {
-  @apply px-5;
-}
-
-.tab-content-panel {
-  @apply p-8;
-}
-
-.tab-content-panel p {
-  @apply mb-0;
-}
-
-.tab-content-panel.active {
-  @apply block;
-}
-
-/* accordion */
-.accordion {
-  @apply mb-6 overflow-hidden rounded-lg border border-border bg-light;
-}
-
-.accordion-header {
-  @apply flex w-full cursor-pointer items-center justify-between px-8 py-4 text-lg text-text-dark;
-}
-
-.accordion-icon {
-  @apply h-[.8em] w-[.8em] rotate-[-90deg] transition-transform duration-200;
-}
-
-.accordion-content {
-  @apply max-h-0 overflow-hidden px-8 py-0;
-}
-
-.accordion.active .accordion-icon {
-  @apply rotate-0;
-}
-
-.accordion.active .accordion-content {
-  @apply max-h-screen;
-}
-
 /* modal */
 .modal {
   @apply fixed inset-0 z-40 hidden h-full w-full overflow-auto;
@@ -178,6 +61,6 @@
   }
 }
 
-.animate-zoom-slow {
+.bgzoom {
   animation: zoomInOut 15s ease-in-out infinite;
 }

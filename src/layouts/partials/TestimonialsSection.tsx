@@ -46,7 +46,11 @@ export default function TestimonialsSection() {
   return (
     <section className="section-sm">
       <div className="container">
-        <SectionHeader/>
+        <SectionHeader 
+        skewtext="Testimonials"
+        skewBg="bg-tertiary"
+        alignment="left"
+        title="Trusted by 5900+ businesses" description="Leveraging data-driven insights, we streamline resource distribution and support your path to a greener footprint."/>
         <div className="flex flex-col flex-wrap lg:flex-nowrap lg:flex-row gap-10 lg:gap-8 mt-10 lg:mt-20">
           {/* Swiper slider on left */}
           <div

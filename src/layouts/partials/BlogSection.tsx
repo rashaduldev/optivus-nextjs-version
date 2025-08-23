@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { BlogCard } from "@/types";
 import ArrowButton from "@/components/ArrowButton";
+import SectionHeader from "@/components/SectionHeader";
 
 const blogData: BlogCard[] = [
   {
@@ -116,7 +117,16 @@ export default function BlogSection() {
 
   return (
    <section className="section-sm" id="blogSection">
-     <div id="blogListSection" className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div className="container">
+       <div className="mb-8 md:mb-16">
+        <SectionHeader
+        skewtext="Blogs"
+        alignment="center"
+        skewBg="bg-secondary"
+        title="Latest news from the industry" 
+        description="By analyzing historical trends and real-time data, our solution enables smarter energy planning and reduced overhead."/>
+       </div>
+        <div id="blogListSection" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {blogData.slice(0, visibleCount).map((card) => (
         <a
           key={card.id}
@@ -134,12 +144,12 @@ export default function BlogSection() {
           />
 
           {/* Overlay Gradient */}
-          <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient-to-t from-light via-light/60 to-gradient rounded-3xl"></div>
+          <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient-to-t from-light via-light/90 to-gradient rounded-b-3xl"></div>
           {/* Content */}
           <div className="absolute inset-0 flex flex-col justify-between p-8">
             <div className="hidden md:block">
               <div className="flex justify-end">
-                <ArrowButton padding={'p-4'} />
+                <ArrowButton padding={'p-8'} />
               </div>
             </div>
 
@@ -166,6 +176,7 @@ export default function BlogSection() {
         </div>
       )} */}
     </div>
+     </div>
    </section>
   );
 }

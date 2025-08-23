@@ -1,6 +1,8 @@
 'use client';
 
 import AnimatedCounter from '@/components/AnimatedCounter';
+import ArrowButton from '@/components/ArrowButton';
+import SectionHeader from '@/components/SectionHeader';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -14,18 +16,12 @@ const SmarterManagement: React.FC = () => {
       aria-label="Smarter Management Section"
     >
       <div className="container">
-        {/* Header */}
-        <div className="text-center md:text-left mb-10 lg:mb-[100px]">
-           <span
-            className="inline-block mt-2 bg-tertiary text-text-dark px-3 py-1 -rotate-[6deg] font-semibold"
-          >
-            Saves Environment
-          </span>
-          <h2 className="font-semibold max-w-[790px] tracking-[-1.5px]">
-            Bringing change in the industry by making impactful solutions
-          </h2>
-        </div>
-
+        <SectionHeader 
+        skewtext="Saves Environment"
+        skewBg="bg-tertiary"
+        alignment="left"
+        title="Bringing change in the industry by making impactful solutions" 
+        description=""/>
         <div className="flex flex-col md:flex-wrap lg:flex-row lg:justify-between md:justify-center items-center gap-6 lg:gap-0">
           {/* Left Content */}
           <div className="max-w-[380px] w-full text-center md:text-left">
@@ -65,7 +61,7 @@ const SmarterManagement: React.FC = () => {
               </div>
               {/* Arrow Button */}
               <Link href="/about-v2" className="min-w-[3.125vw] min-h-[3.125vw] top-[20px]">
-                <Image height={100} width={100} src="/images/icons/arrow.svg" alt="arrow button" />
+                <ArrowButton padding={'p-8'}/>
               </Link>
             </div>
 

@@ -38,8 +38,8 @@ const AboutMe: React.FC = () => {
       className="cards-wrapper flex flex-wrap lg:flex-nowrap gap-5 mx-auto max-w-full mt-10 md:mt-20"
     >
       {/* Chart Card */}
-      <article className="border border-border/75 bg-dark rounded-3xl flex flex-col justify-between gap-2.5 pt-4 lg:min-w-[320px] lg:max-w-[320px] flex-grow flex-shrink lg:h-[467px] overflow-visible">
-        <div className="w-full px-8 pt-3 mx-auto">
+      <article className="border border-border/75 bg-dark rounded-3xl flex flex-col justify-between gap-2.5 pt-4  lg:min-w-[320px] lg:max-w-[320px] flex-grow flex-shrink lg:h-[467px] overflow-visible">
+        <div className="w-full px-8 pt-3 mx-auto ">
           <p className="text-text-light opacity-60 text-sm">
             Real-time analytics
           </p>
@@ -49,13 +49,13 @@ const AboutMe: React.FC = () => {
             <span className="text-primary">%</span> in 2025
           </p>
         </div>
-        <figure className="w-full overflow-visible">
+        <figure className="w-full  overflow-visible">
           <Image
-          height={350}
-          width={100}
+          height={50}
+          width={10}
             src="/images/30B.svg"
             alt="AI market chart"
-            className="w-full md:h-full object-cover object-center rounded-none"
+            className="w-full  md:h-full object-cover object-center rounded-none"
           />
         </figure>
       </article>

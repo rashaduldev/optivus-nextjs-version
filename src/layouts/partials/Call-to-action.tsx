@@ -1,14 +1,13 @@
-// components/AiSection.tsx
 import Link from "next/link";
 import React from "react";
 
-const AiSection: React.FC = () => {
+const CallToAction: React.FC = () => {
   return (
     <section className="section-sm xl:pb-[120px]">
       <div className="container rounded-4xl border border-border relative overflow-hidden">
         {/* Background with zoom animation */}
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bgzoom bg-center"
           style={{
             backgroundImage: "url('/images/ai-bg.svg')",
             zIndex: 0,
@@ -16,7 +15,7 @@ const AiSection: React.FC = () => {
           }}
         >
           {/* Light white overlay */}
-          <div className="absolute inset-0 bg-white/40 opacity-5"></div>
+          <div className="absolute inset-0 bg-light/40 opacity-5"></div>
         </div>
 
         {/* Content */}
@@ -24,14 +23,14 @@ const AiSection: React.FC = () => {
           {/* Left Content */}
           <div className="flex flex-col gap-6 max-w-[500px] text-center lg:text-left">
             <div className="flex flex-col gap-4">
-              <h3>Ready to transform your business with AI?</h3>
-              <p className="text-default">
+              <h3 className="tracking-[-1.5px]">Ready to transform your business with AI?</h3>
+              <p className="text-text text-lg leading-8">
                 Discover how Optivus can help you drive innovation, streamline
                 operations, and achieve your goals.
               </p>
             </div>
             <Link
-              className="btn-primary mx-auto lg:mx-0"
+              className="btn btn-primary mx-auto lg:mx-0 w-fit"
               rel="noopener noreferrer"
               href="/pricing"
             >
@@ -42,9 +41,9 @@ const AiSection: React.FC = () => {
           {/* Right Bar Cards */}
           <div className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
             {/* Bar-1 */}
-            <div className="relative w-[100px] md:w-[110px] lg:w-[142px] h-[114px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-[#2E85FA]">
+            <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[114px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-secondary">
               <div className="px-[5px] pb-4 flex flex-col justify-between">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-primary rounded-3xl"></div>
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
                   <h4 className="font-medium text-text-dark">30%</h4>
                   <span className="sm text-text-dark opacity-[0.6]">
@@ -55,9 +54,9 @@ const AiSection: React.FC = () => {
             </div>
 
             {/* Bar-2 */}
-            <div className="relative w-[100px] md:w-[110px] lg:w-[142px] h-[285px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-[#70DB80]">
+            <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[285px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-tertiary">
               <div className="px-[5px] pb-4 flex flex-col justify-between">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-primary rounded-3xl"></div>
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
                   <h4 className="font-medium text-text-dark">75%</h4>
                   <span className="sm text-text-dark opacity-[0.6]">
@@ -68,9 +67,9 @@ const AiSection: React.FC = () => {
             </div>
 
             {/* Bar-3 */}
-            <div className="relative w-[100px] md:w-[110px] lg:w-[142px] h-[380px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-[#FDE44B]">
+            <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[380px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-quinary">
               <div className="px-[5px] pb-4 flex flex-col justify-between">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-primary rounded-3xl"></div>
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
                   <h4 className="font-medium text-text-dark">10k+</h4>
                   <span className="sm text-text-dark opacity-[0.6]">
@@ -86,4 +85,4 @@ const AiSection: React.FC = () => {
   );
 };
 
-export default AiSection;
+export default CallToAction;

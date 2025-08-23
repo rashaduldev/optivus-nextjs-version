@@ -1,10 +1,10 @@
-  import AnimatedCounter from "@/components/AnimatedCounter";
+import AnimatedCounter from "@/components/AnimatedCounter";
 import { getListPage } from "@/lib/contentParser";
 import { markdownify } from "@/lib/utils/textConverter";
 import AboutMe from "@/partials/AboutMe";
 import BlogSection from "@/partials/BlogSection";
 import BrandSection from "@/partials/BrandSection";
-import CallToAction from "@/partials/CallToAction";
+import CallToAction from "@/partials/Call-to-action";
 import FAQSection from "@/partials/FAQSection";
 import FAQv1 from "@/partials/FAQv1";
 import Industry from "@/partials/Industry";
@@ -50,7 +50,7 @@ const Home = () => {
           <div className="row justify-center">
             <div className="text-center max-w-[845px]">
               <h1
-                className="mb-4 text-h3 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
+                className="mb-4 text-h2 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
                 dangerouslySetInnerHTML={markdownify(banner.title)}
               />
              <p className="mb-8 text-lg max-w-[574px] mx-auto">

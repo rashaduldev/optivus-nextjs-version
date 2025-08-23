@@ -13,7 +13,7 @@ const BrandSection: React.FC = () => {
   ];
 
   return (
-    <section>
+    <section className='section-sm'>
       <div className="container mx-auto">
         <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-[27px]">
           {brands.map((brand, index) => (
