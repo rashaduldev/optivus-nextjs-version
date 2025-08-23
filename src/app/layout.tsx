@@ -12,7 +12,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // import google font css
   const pf = theme.fonts.font_family.primary;
 
   return (
@@ -24,15 +23,11 @@ export default function RootLayout({
 
       {/* head */}
       <head>
-        {/* responsive meta */}
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=5"
         />
-
-        {/* favicon */}
         <link rel="shortcut icon" href={config.site.favicon} />
-        {/* theme meta */}
         <meta name="theme-name" content="nextplate" />
         <meta name="msapplication-TileColor" content="#000000" />
         <meta
@@ -45,8 +40,6 @@ export default function RootLayout({
           media="(prefers-color-scheme: dark)"
           content="#000"
         />
-
-        {/* google font css */}
         <link
           rel="preconnect"
           href="https://fonts.gstatic.com"
@@ -58,14 +51,33 @@ export default function RootLayout({
         />
       </head>
 
-      {/* body */}
       <body suppressHydrationWarning={true}>
+        {/* Tailwind screen size indicator */}
         <TwSizeIndicator />
         <Providers>
           <Header />
-          <div className="relative">
-            <main>{children}</main>
-          <div className="absolute top-0 left-0 w-full h-screen bg-cover bg-center z-0 bg-[url('/images/banner.svg')]"></div>
+          <div className="relative overflow-hidden">
+            <main className="relative overflow-hidden z-10">{children}</main>
+            <>
+              <style>
+                {`
+                  @keyframes bgzoom {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.15); }
+                  }
+                `}
+              </style>
+
+              <div
+                className="absolute top-0 left-0 w-full h-screen bg-cover bg-center"
+                style={{
+                  backgroundImage: "url('/images/banner.svg')",
+                  animation: "bgzoom 20s ease-in-out infinite",
+                  transformOrigin: "center",
+                  zIndex: 0,
+                }}
+              ></div>
+            </>
           </div>
           <Footer />
         </Providers>

@@ -135,11 +135,20 @@ export default function FAQv1() {
                   </div>
                 </div>
                 {/* Icon */}
-                <div className="mt-4 md:mt-0">
-                  <i className="flex items-center justify-center p-5 rotate-90 group-[.open]:bg-text-light group-[.open]:text-text-dark group-[.open]:-rotate-90 bg-dark text-text-light rounded-full transform translate-all duration-600 ease-in-out text-xl">
-                    <FaArrowRight />
-                  </i>
-                </div>
+               <div className="mt-4 md:mt-0">
+                <i
+                  className="
+                    flex items-center justify-center p-5 
+                    rotate-90 group-[.open]:rotate-270 
+                    bg-dark text-text-light 
+                    group-[.open]:bg-text-light group-[.open]:text-text-dark 
+                    rounded-full 
+                    transition-transform duration-500 ease-in-out text-xl
+                  "
+                >
+                  <FaArrowRight />
+                </i>
+              </div>
               </div>
 
               {/* Answer/Image */}

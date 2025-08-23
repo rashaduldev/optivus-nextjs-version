@@ -4,14 +4,25 @@ import React from "react";
 const CallToAction: React.FC = () => {
   return (
     <section className="section-sm xl:pb-[120px]">
+      {/* Keyframes for background zoom */}
+      <style>
+        {`
+          @keyframes bgzoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+          }
+        `}
+      </style>
+
       <div className="container rounded-4xl border border-border relative overflow-hidden">
         {/* Background with zoom animation */}
         <div
-          className="absolute inset-0 bg-cover bgzoom bg-center"
+          className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage: "url('/images/ai-bg.svg')",
-            zIndex: 0,
             animation: "bgzoom 8s ease-in-out infinite",
+            transformOrigin: "center",
+            zIndex: 0,
           }}
         >
           {/* Light white overlay */}
@@ -23,7 +34,9 @@ const CallToAction: React.FC = () => {
           {/* Left Content */}
           <div className="flex flex-col gap-6 max-w-[500px] text-center lg:text-left">
             <div className="flex flex-col gap-4">
-              <h3 className="tracking-[-1.5px]">Ready to transform your business with AI?</h3>
+              <h3 className="tracking-[-1.5px]">
+                Ready to transform your business with AI?
+              </h3>
               <p className="text-text text-lg leading-8">
                 Discover how Optivus can help you drive innovation, streamline
                 operations, and achieve your goals.

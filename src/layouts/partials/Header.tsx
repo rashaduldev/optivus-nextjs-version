@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
-
+import { IoMdMenu } from "react-icons/io";
+import { IoClose } from "react-icons/io5";
 export interface IChildNavigationLink {
   name: string;
   url: string;
@@ -61,7 +62,7 @@ const Header = () => {
 
   return (
     <header
-      className={`header z-20 fixed w-full top-0 ${
+      className={`header z-30 fixed w-full top-0 ${
         scrolled ? "bg-body" : "bg-transparent"
       } transition-all duration-300`}
     >
@@ -92,10 +93,9 @@ const Header = () => {
                       </svg>
                     </span>
 
-                    {/* Desktop Hover Dropdown 4 columns */}
+                    {/* Desktop Hover Dropdown */}
                     <div className="hidden md:block absolute top-full left-0 mt-2 w-[740px] h-[232px] z-50 rounded-xl bg-dark p-8 text-text-light shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible cursor-default transition duration-300">
                       <div className="flex flex-row gap-10">
-                        {/* First 3 columns: links */}
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
                             {menuItem.children!
@@ -118,8 +118,8 @@ const Header = () => {
                         {/* Fourth column: image */}
                         <div className="flex items-center justify-center w-[250px]">
                           <Image
-                          width={250}
-                          height={150}
+                            width={250}
+                            height={150}
                             src="/images/header.avif"
                             alt="Menu Image"
                             className="object-cover rounded-lg"
@@ -144,7 +144,7 @@ const Header = () => {
         </div>
 
         {/* Right: Desktop Button + Mobile Toggle */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 relative z-40">
           <Link
             href="/get-template"
             className="btn btn-secondary hidden lg:inline-block"
@@ -152,54 +152,48 @@ const Header = () => {
             Get This Template
           </Link>
           <button
-            className="lg:hidden"
+            className="lg:hidden text-2xl"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
-            <svg className="h-6 w-6 fill-current" viewBox="0 0 24 24">
-              {mobileOpen ? (
-                <path fill="currentColor" d="M18 6L6 18M6 6l12 12" />
-              ) : (
-                <path fill="currentColor" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            {mobileOpen ? <IoClose /> : <IoMdMenu />}
           </button>
         </div>
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="flex flex-col bg-dark text-text-light rounded-xl mx-8 mt-4 lg:hidden">
-            <ul className="leading-7 p-8 flex flex-col gap-[6px]">
-              <div className="flex flex-col gap-2">
-                {menu.main[0].children?.slice(0, 5).map((item, i) => (
+          <div className="fixed top-0 left-0 w-full h-full bg-dark text-text-light z-30 flex flex-col pt-24 items-center">
+            <ul className="flex flex-col gap-6 text-lg">
+              {menu.main.map((menuItem, i) =>
+                menuItem.hasChildren && menuItem.children ? (
+                  menuItem.children.map((child, j) => (
+                    <li key={j}>
+                      <Link
+                        href={child.url}
+                        className="hover:text-primary"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {child.name}
+                      </Link>
+                    </li>
+                  ))
+                ) : (
                   <li key={i}>
-                    <Link href={item.url} className="hover:text-primary">
-                      {item.name}
+                    <Link
+                      href={menuItem.url}
+                      className="hover:text-primary"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {menuItem.name}
                     </Link>
                   </li>
-                ))}
-              </div>
-              <div className="flex flex-col gap-2">
-                {menu.main[0].children?.slice(5, 10).map((item, i) => (
-                  <li key={i}>
-                    <Link href={item.url} className="hover:text-primary">
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </div>
-              <div className="flex flex-col gap-2">
-                {menu.main[0].children?.slice(10, 15).map((item, i) => (
-                  <li key={i}>
-                    <Link href={item.url} className="hover:text-primary">
-                      {item.name}
-                    </Link>
-                  </li>
-                ))}
-              </div>
+                )
+              )}
             </ul>
+
             <Link
               href="/get-template"
-              className="btn btn-secondary block lg:hidden mt-4 mx-8"
+              className="btn btn-secondary mt-8"
+              onClick={() => setMobileOpen(false)}
             >
               Get This Template
             </Link>
