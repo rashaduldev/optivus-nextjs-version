@@ -1,10 +1,16 @@
 import { FaArrowRight } from "react-icons/fa6";
 
-const ArrowButton = ({padding}:any) => (
+const ArrowButton = ({ padding }: any) => (
   <button
-    className={`text-xl text-text-dark bg-light flex items-center justify-center rounded-full -rotate-45 cursor-pointer group ${padding}`} 
+    className={`relative overflow-hidden text-xl text-text-dark bg-light flex items-center justify-center rounded-full cursor-pointer group ${padding}`} 
   >
-    <FaArrowRight className="relative transition-all duration-800 group-hover:left-2" />
+    <FaArrowRight
+      className="absolute -rotate-45 transition-all duration-500 ease-in-out group-hover:-translate-y-6 group-hover:translate-x-6 group-hover:opacity-0"
+    />
+    <FaArrowRight
+      className="absolute -rotate-45 translate-y-6 -translate-x-6 opacity-0 transition-all duration-500 ease-in-out group-hover:translate-y-0 group-hover:translate-x-0 group-hover:opacity-100"
+    />
   </button>
 );
+
 export default ArrowButton;

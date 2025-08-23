@@ -16,11 +16,11 @@ const SmarterManagement: React.FC = () => {
       <div className="container">
         {/* Header */}
         <div className="text-center md:text-left mb-10 lg:mb-[100px]">
-           <span
-            className="inline-block mt-2 bg-tertiary text-text-dark px-3 py-1 -rotate-[6deg] font-semibold"
-          >
-            Saves Environment
-          </span>
+          <div className="inline-block relative bg-tertiary px-6 py-1 mt-2 skew-x-[-20deg] before:content-[''] before:absolute before:top-[43%] before:-right-[6px] before:w-[10px] before:h-[12px] before:bg-white before:rotate-[140deg] before:[clip-path:polygon(100%_0,0_100%,100%_100%)]">
+            <span className="inline-block skew-x-[20deg] font-semibold text-text-dark tracking-wide">
+              Saves Environment
+            </span>
+          </div>
           <h2 className="font-semibold max-w-[790px] tracking-[-1.5px]">
             Bringing change in the industry by making impactful solutions
           </h2>
