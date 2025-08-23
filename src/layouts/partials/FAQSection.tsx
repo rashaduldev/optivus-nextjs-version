@@ -1,9 +1,8 @@
-// components/FAQSection.tsx
 "use client";
 
 import SectionHeader from "@/components/SectionHeader";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 interface FAQItem {
   question: string;
@@ -39,7 +38,18 @@ const faqData: FAQItem[] = [
 ];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number>(0); 
+  const [ready, setReady] = useState(false); 
+  const answerRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    setReady(true); 
+  }, []);
+
+  const getHeight = (idx: number) => {
+    const el = answerRefs.current[idx];
+    return el ? `${el.scrollHeight}px` : "0px";
+  };
 
   return (
     <section className="section-sm py-16">
@@ -47,50 +57,61 @@ export default function FAQSection() {
         <div className="flex flex-col lg:flex-row items-start gap-15">
           {/* Left Side */}
           <div className="w-full xl:max-w-[594px] mx-auto lg:text-left text-center">
-              <SectionHeader
-                skewtext="FAQ"
-                alignment="left"
-                skewBg="bg-tertiary"
-                title="Answers to your common queries" 
-                description="For any unanswered questions, reach out to our support team via email. We'll respond as soon as possible to assist you."/>
-                 <Link
-                className="btn btn-secondary mt-8 lg:mx-0 md:mx-auto w-fit"
-                rel="noopener noreferrer"
-                href="contact.html"
-              >
-                Contact us
-              </Link>
+            <SectionHeader
+              skewtext="FAQ"
+              alignment="left"
+              skewBg="bg-tertiary"
+              title="Answers to your common queries"
+              description="For any unanswered questions, reach out to our support team via email. We'll respond as soon as possible to assist you."
+            />
+            <Link
+              className="btn btn-secondary mt-8 lg:mx-0 md:mx-auto w-fit"
+              rel="noopener noreferrer"
+              href="contact.html"
+            >
+              Contact us
+            </Link>
           </div>
 
           {/* Right Side: FAQ Accordion */}
           <div className="w-full xl:w-[600px] ml-auto">
-            {faqData.map((item, idx) => (
-              <div
-                key={idx}
-                className="group p-6 rounded-2xl cursor-pointer transition-all duration-300 bg-transparent flex flex-col faq-item faq-item-fix"
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-              >
-                <div className="faq-item-question flex justify-between items-center">
-                  <p className="question font-medium text-text-light">{item.question}</p>
-                  <span
-                    className={`toggle-icon text-2xl text-[32px] transition-transform duration-300 ${
-                      openIndex === idx ? "rotate-45" : "rotate-0"
-                    }`}
-                  >
-                    +
-                  </span>
-                </div>
-                <span
-                  className={`faq-answer overflow-hidden transition-[max-height,opacity] duration-[600ms,400ms] ease-in-out max-w-[482px] text-default faq-item-answer ${
-                    openIndex === idx
-                      ? "max-h-[500px] opacity-100 mt-2"
-                      : "max-h-0 opacity-0"
-                  }`}
+            {faqData.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div
+                  key={idx}
+                  className="group p-6 rounded-2xl cursor-pointer transition-all duration-300 bg-transparent flex flex-col faq-item faq-item-fix"
+                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                 >
-                  {item.answer}
-                </span>
-              </div>
-            ))}
+                  <div className="faq-item-question flex justify-between items-center">
+                    <p className="question font-medium text-text-light">{item.question}</p>
+                    <span
+                      className="toggle-icon text-2xl text-[32px] transition-transform duration-500 ease-in-out"
+                      style={{
+                        transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        display: "inline-block",
+                      }}
+                    >
+                      {isOpen ? "−" : "+"}
+                    </span>
+                  </div>
+
+                  {/* Smooth height animation */}
+                  <div
+                    ref={(el) => {
+                      answerRefs.current[idx] = el || null;
+                    }}
+                    className="faq-answer overflow-hidden transition-[max-height,opacity] duration-700 ease-in-out"
+                    style={{
+                      maxHeight: ready && isOpen ? getHeight(idx) : "0px",
+                      opacity: isOpen ? 1 : 0,
+                    }}
+                  >
+                    <p className="mt-2 text-default">{item.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
