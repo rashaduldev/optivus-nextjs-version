@@ -1,26 +1,25 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import React from 'react';
+import Image from "next/image";
+import React from "react";
 
 const BrandSection: React.FC = () => {
   const brands = [
-    { src: '/images/brands/brand1.svg', alt: 'Brand Logo 1' },
-    { src: '/images/brands/brand2.svg', alt: 'Brand Logo 2' },
-    { src: '/images/brands/brand3.svg', alt: 'Brand Logo 3' },
-    { src: '/images/brands/brand4.svg', alt: 'Brand Logo 4' },
-    { src: '/images/brands/brand5.svg', alt: 'Brand Logo 5' },
+    { src: "/images/brands/brand1.svg", alt: "Brand Logo 1" },
+    { src: "/images/brands/brand2.svg", alt: "Brand Logo 2" },
+    { src: "/images/brands/brand3.svg", alt: "Brand Logo 3" },
+    { src: "/images/brands/brand4.svg", alt: "Brand Logo 4" },
+    { src: "/images/brands/brand5.svg", alt: "Brand Logo 5" },
   ];
 
   return (
-    <section className='section-sm'>
+    <section className="section-sm">
       <div className="container mx-auto">
         <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-[27px]">
           {brands.map((brand, index) => (
             <div key={index} className="flex items-center relative px-7">
-              {/* Divider line for all except the first brand */}
               {index !== 0 && (
-                <div className="hidden md:block absolute h-[20px] w-px bg-default/30 -left-[13px]"></div>
+                <div className="hidden md:block absolute h-[20px] w-px bg-default/30 -left-[13px] border-r-1 border-border"></div>
               )}
               <Image
                 src={brand.src}

@@ -65,19 +65,19 @@ export default function IndustryCards() {
                 <div className="absolute inset-x-0 top-0 h-full md:min-h-[420px] lg:h-[650px] px-6 py-8 text-text-dark transition-colors duration-900 flex flex-col justify-between">
                   <div className="flex justify-between items-center w-full">
                     <div
-              id="tagButtons"
-              className={`flex flex-row gap-2 overflow-x-hidden whitespace-nowrap transition-all duration-700
-                ${showTags ? "opacity-100 pointer-events-auto translate-x-0" : "opacity-0 pointer-events-none translate-x-10"}`}
-            >
-              {card.tags.map((tag, i) => (
-                <span
-                  key={i}
-                  className="inline-block py-1 px-4 rounded-full bg-text-light text-xs md:text-sm flex-shrink-0"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+                    id="tagButtons"
+                    className={`flex flex-row gap-1 overflow-x-hidden whitespace-nowrap transition-all duration-700
+                      ${showTags ? "opacity-100 pointer-events-auto translate-x-0" : "opacity-0 pointer-events-none translate-x-10"}`}
+                  >
+                    {card.tags.map((tag, i) => (
+                      <span
+                        key={i}
+                        className="inline-block py-1 px-4 rounded-full bg-text-light text-sm md:text-base flex-shrink-0"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                     <Link href="/services" className="shrink-0"><ArrowButton padding="p-8" /></Link>
                   </div>
 

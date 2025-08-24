@@ -1,5 +1,4 @@
 import AnimatedCounter from "@/components/AnimatedCounter";
-import LenisProvider from "@/layouts/provider/LenisProvider";
 import { getListPage } from "@/lib/contentParser";
 import { markdownify } from "@/lib/utils/textConverter";
 import AboutMe from "@/partials/AboutMe";
@@ -7,7 +6,7 @@ import BlogSection from "@/partials/BlogSection";
 import BrandSection from "@/partials/BrandSection";
 import CallToAction from "@/partials/Call-to-action";
 import FAQSection from "@/partials/FAQSection";
-import FAQv1 from "@/partials/FAQv1";
+import GettingStarted from "@/partials/Getting-started";
 import Industry from "@/partials/Industry";
 import SeoMeta from "@/partials/SeoMeta";
 import SmarterManagement from "@/partials/SmarterManagement";
@@ -29,9 +28,8 @@ const Home = () => {
 
   return (
     <>
-      <LenisProvider>
         <SeoMeta />
-        <section className="pt-35 lg:px-[30px] px-3 md:pb-[60px] relative">
+        <section className="pt-35 md:pb-[60px] relative">
           <div className="container relative z-10 pointer-events-auto">
             <aside className="py-3 px-4 bg-dark/70 border-border border-[1px] gap-5 flex flex-row items-center rounded-lg max-w-[250px] mx-auto mb-6 z-30 pointer-events-auto">
               <figure className="flex items-center gap-5 m-0">
@@ -43,7 +41,7 @@ const Home = () => {
                   alt="medel-svg"
                   style={{ filter: "drop-shadow(0 0 10px quinary)" }}
                 />
-                <figcaption className="text-start text-default">
+                <figcaption className="text-start text-text">
                   <p className="text-[10px] leading-4 font-bold">Product Hunt</p>
                   <span className="font-semibold">#1 Product of the Day</span>
                 </figcaption>
@@ -56,7 +54,7 @@ const Home = () => {
                   className="mb-4 text-h2 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
                   dangerouslySetInnerHTML={markdownify(banner.title)}
                 />
-                <p className="mb-8 text-lg max-w-[574px] mx-auto pointer-events-auto">
+                <p className="mb-8 text-xl leading-8 max-w-[574px] mx-auto pointer-events-auto tracking-[-0.5]">
                   Join hundreds of companies who have doubled their efficiency while cutting costs by{" "}
                   <AnimatedCounter target={40} />% through smart AI integration.
                 </p>
@@ -86,12 +84,11 @@ const Home = () => {
         <SmarterManagement />
         <Industry />
         <IndustryCards />
-        <FAQv1 />
+        <GettingStarted />
         <TestimonialsSection />
         <BlogSection />
         <FAQSection />
         <CallToAction />
-      </LenisProvider>
     </>
   );
 };

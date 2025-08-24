@@ -29,24 +29,49 @@ export default function Footer() {
                   className="md:w-[328px] md:h-[82px] px-4"
                 />
               </div>
-              <p className="text-default">
-                AI-driven optimization tools allow teams to conserve energy without sacrificing productivity.
+              <p className="text-text">
+                AI-driven optimization tools allow teams to conserve energy
+                without sacrificing productivity.
               </p>
             </div>
 
             {/* Social icons */}
             <div className="flex gap-8 mx-auto md:mx-0">
               <Link href="#">
-                <Image src="/images/footer/twitter.svg" alt="Twitter" width={24} height={24} className="transition hover:opacity-80" />
+                <Image
+                  src="/images/footer/twitter.svg"
+                  alt="Twitter"
+                  width={24}
+                  height={24}
+                  className="transition hover:opacity-80"
+                />
               </Link>
               <Link href="#">
-                <Image src="/images/footer/facebook.svg" alt="Facebook" width={24} height={24} className="transition hover:opacity-80" />
+                <Image
+                  src="/images/footer/facebook.svg"
+                  alt="Facebook"
+                  width={24}
+                  height={24}
+                  className="transition hover:opacity-80"
+                />
               </Link>
               <Link href="#">
-                <Image src="/images/footer/insta.svg" alt="Instagram" width={24} height={24} className="transition hover:opacity-80" />
+                <Image
+                  src="/images/footer/insta.svg"
+                  alt="Instagram"
+                  width={24}
+                  height={24}
+                  className="transition hover:opacity-80"
+                />
               </Link>
               <Link href="#">
-                <Image src="/images/footer/linkdln.svg" alt="LinkedIn" width={24} height={24} className="transition hover:opacity-80" />
+                <Image
+                  src="/images/footer/linkdln.svg"
+                  alt="LinkedIn"
+                  width={24}
+                  height={24}
+                  className="transition hover:opacity-80"
+                />
               </Link>
             </div>
           </div>
@@ -58,22 +83,28 @@ export default function Footer() {
               <h6 className="font-semibold">Quick Links</h6>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <Link href="/" className="p text-default hover:text-primary">
+                  <Link href="/" className="p text-text hover:text-primary">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pricing" className="p text-default hover:text-primary">
+                  <Link
+                    href="/pricing"
+                    className="p text-text hover:text-primary"
+                  >
                     Pricing
                   </Link>
                 </li>
                 <li>
-                  <Link href="/about-us-v1" className="p text-default hover:text-primary">
+                  <Link
+                    href="/about-us-v1"
+                    className="p text-text hover:text-primary"
+                  >
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/404" className="p text-default hover:text-primary">
+                  <Link href="/404" className="p text-text hover:text-primary">
                     404 Page
                   </Link>
                 </li>
@@ -85,22 +116,31 @@ export default function Footer() {
               <h6 className="font-semibold">Support</h6>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <Link href="/contact" className="p text-default hover:text-primary">
+                  <Link
+                    href="/contact"
+                    className="p text-text hover:text-primary"
+                  >
                     Contact Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/reviews" className="p text-default hover:text-primary">
+                  <Link
+                    href="/reviews"
+                    className="p text-text hover:text-primary"
+                  >
                     Testimonials
                   </Link>
                 </li>
                 <li>
-                  <Link href="/team" className="p text-default hover:text-primary">
+                  <Link href="/team" className="p text-text hover:text-primary">
                     Team
                   </Link>
                 </li>
                 <li>
-                  <Link href="/how-it-works" className="p text-default hover:text-primary">
+                  <Link
+                    href="/how-it-works"
+                    className="p text-text hover:text-primary"
+                  >
                     Works
                   </Link>
                 </li>
@@ -112,12 +152,15 @@ export default function Footer() {
               <h6 className="font-semibold">Address</h6>
               <ul className="flex flex-col gap-[30px]">
                 <li className="max-w-[250px] mx-auto">
-                  <span className="p text-default">
+                  <span className="p text-text">
                     123 Innovation Drive, Tech City, CA 94016, USA
                   </span>
                 </li>
                 <li>
-                  <Link href="tel:+180055556" className="p text-default hover:underline">
+                  <Link
+                    href="tel:+180055556"
+                    className="p text-text hover:underline"
+                  >
                     Phone: +1 (800) 555-56
                   </Link>
                 </li>
@@ -128,19 +171,29 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="pt-6 border-t border-border flex flex-col-reverse md:flex-row justify-between">
-          <span className="opacity-50 font-normal text-default">
+          <span className="opacity-50 font-normal text-text">
             Copyright © <span id="currentYear"></span>{" "}
-            <a href="https://themefisher.com" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://themefisher.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Themefisher
             </a>
             . All Rights Reserved.
           </span>
-          <div className="flex gap-9 items-center text-default justify-center">
-            <Link href="/privacy-policy" className="p hover:text-primary transition">
+          <div className="flex gap-9 items-center text-text justify-center">
+            <Link
+              href="/privacy-policy"
+              className="p hover:text-primary transition"
+            >
               Privacy Policy
             </Link>
             <span className="w-[1px] h-2 bg-default opacity-50"></span>
-            <Link href="/terms-conditions" className="p hover:text-primary transition">
+            <Link
+              href="/terms-conditions"
+              className="p hover:text-primary transition"
+            >
               Terms of Service
             </Link>
           </div>

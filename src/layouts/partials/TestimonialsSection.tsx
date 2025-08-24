@@ -75,7 +75,7 @@ export default function TestimonialsSection() {
                           ))}
                         </div>
                           <h5 className="text-2xl leading-9 font-medium tracking-[-0.5px] mb-4 mt-6">{item.title}</h5>
-                          <span className="max-w-[560px] text-default">{item.subtitle}</span>
+                          <span className="max-w-[560px] text-text">{item.subtitle}</span>
                         <div className="flex items-center gap-4 mt-6">
                           <Image
                             src={item.img}
@@ -86,7 +86,7 @@ export default function TestimonialsSection() {
                           />
                           <div className="flex flex-col">
                             <span className="font-semibold text-text-light">{item.name}</span>
-                            <span className="text-sm text-default">{item.role}</span>
+                            <span className="text-sm text-text">{item.role}</span>
                           </div>
                         </div>
                     </div>

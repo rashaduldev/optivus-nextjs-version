@@ -1,13 +1,8 @@
 "use client";
-
 import SectionHeader from "@/components/SectionHeader";
+import { FAQItem } from "@/types";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
 
 const faqData: FAQItem[] = [
   {
@@ -38,12 +33,12 @@ const faqData: FAQItem[] = [
 ];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number>(0); 
-  const [ready, setReady] = useState(false); 
+  const [openIndex, setOpenIndex] = useState<number>(0);
+  const [ready, setReady] = useState(false);
   const answerRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
-    setReady(true); 
+    setReady(true);
   }, []);
 
   const getHeight = (idx: number) => {
@@ -73,7 +68,7 @@ export default function FAQSection() {
             </Link>
           </div>
 
-          {/* Right Side: FAQ Accordion */}
+          {/* Right Side: Question & Answer */}
           <div className="w-full xl:w-[600px] ml-auto">
             {faqData.map((item, idx) => {
               const isOpen = openIndex === idx;
@@ -84,7 +79,9 @@ export default function FAQSection() {
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                 >
                   <div className="faq-item-question flex justify-between items-center">
-                    <p className="question font-medium text-text-light">{item.question}</p>
+                    <p className="question text-lg font-medium text-text-light">
+                      {item.question}
+                    </p>
                     <span
                       className="toggle-icon text-2xl text-[32px] transition-transform duration-500 ease-in-out"
                       style={{
@@ -95,8 +92,6 @@ export default function FAQSection() {
                       {isOpen ? "−" : "+"}
                     </span>
                   </div>
-
-                  {/* Smooth height animation */}
                   <div
                     ref={(el) => {
                       answerRefs.current[idx] = el || null;
@@ -107,7 +102,7 @@ export default function FAQSection() {
                       opacity: isOpen ? 1 : 0,
                     }}
                   >
-                    <p className="mt-2 text-default">{item.answer}</p>
+                    <p className="mt-2 text-text">{item.answer}</p>
                   </div>
                 </div>
               );

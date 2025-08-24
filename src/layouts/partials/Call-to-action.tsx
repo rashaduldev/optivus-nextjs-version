@@ -1,10 +1,10 @@
+import AnimatedCounter from "@/components/AnimatedCounter";
 import Link from "next/link";
 import React from "react";
 
 const CallToAction: React.FC = () => {
   return (
     <section className="section-sm xl:pb-[120px]">
-      {/* Keyframes for background zoom */}
       <style>
         {`
           @keyframes bgzoom {
@@ -15,7 +15,6 @@ const CallToAction: React.FC = () => {
       </style>
 
       <div className="container rounded-4xl border border-border relative overflow-hidden">
-        {/* Background with zoom animation */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -25,7 +24,7 @@ const CallToAction: React.FC = () => {
             zIndex: 0,
           }}
         >
-          {/* Light white overlay */}
+          {/* overlay */}
           <div className="absolute inset-0 bg-light/40 opacity-5"></div>
         </div>
 
@@ -58,7 +57,9 @@ const CallToAction: React.FC = () => {
               <div className="px-[5px] pb-4 flex flex-col justify-between">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
-                  <h4 className="font-medium text-text-dark">30%</h4>
+                  <h4 className="font-medium text-text-dark">
+                    <AnimatedCounter target={30} />%
+                  </h4>
                   <span className="sm text-text-dark opacity-[0.6]">
                     Cost Saving
                   </span>
@@ -71,7 +72,9 @@ const CallToAction: React.FC = () => {
               <div className="px-[5px] pb-4 flex flex-col justify-between">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
-                  <h4 className="font-medium text-text-dark">75%</h4>
+                  <h4 className="font-medium text-text-dark">
+                    <AnimatedCounter target={75} />%
+                  </h4>
                   <span className="sm text-text-dark opacity-[0.6]">
                     Success Rate
                   </span>
@@ -84,7 +87,10 @@ const CallToAction: React.FC = () => {
               <div className="px-[5px] pb-4 flex flex-col justify-between">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
-                  <h4 className="font-medium text-text-dark">10k+</h4>
+                  <h4 className="font-medium text-text-dark">
+                    <AnimatedCounter target={10} />
+                    k+
+                  </h4>
                   <span className="sm text-text-dark opacity-[0.6]">
                     Deployments
                   </span>

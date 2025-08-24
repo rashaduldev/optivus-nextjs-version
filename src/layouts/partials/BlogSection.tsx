@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { BlogCard } from "@/types";
@@ -103,7 +103,7 @@ export default function BlogSection() {
 
   useEffect(() => {
     const handleResize = () => {
-      const blogid=document.getElementById("blogSection");
+      const blogid = document.getElementById("blogSection");
       if (blogid) {
         visibleCount;
       } else {
@@ -116,55 +116,63 @@ export default function BlogSection() {
   }, [visibleCount]);
 
   return (
-   <section className="section-sm" id="blogSection">
-     <div className="container">
-       <div className="mb-8 md:mb-16">
-        <SectionHeader
-        skewtext="Blogs"
-        alignment="center"
-        skewBg="bg-secondary"
-        title="Latest news from the industry" 
-        description="By analyzing historical trends and real-time data, our solution enables smarter energy planning and reduced overhead."/>
-       </div>
-        <div id="blogListSection" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {blogData.slice(0, visibleCount).map((card) => (
-        <a
-          key={card.id}
-          href={card.href}
-          data-aos="fade-up"
-          data-aos-duration={card.duration}
-          className="blog-card group relative h-[350px] md:h-[550px] rounded-3xl"
-        >
-          {/* BG Image */}
-          <Image
-            src={card.image}
-            alt={card.alt}
-            fill
-            className="object-cover rounded-3xl"
+    <section className="section-sm" id="blogSection">
+      <div className="container">
+        <div className="mb-8 md:mb-16">
+          <SectionHeader
+            skewtext="Blogs"
+            alignment="center"
+            skewBg="bg-secondary"
+            title="Latest news from the industry"
+            description="By analyzing historical trends and real-time data, our solution enables smarter energy planning and reduced overhead."
           />
+        </div>
+        <div
+          id="blogListSection"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {blogData.slice(0, visibleCount).map((card) => (
+            <a
+              key={card.id}
+              href={card.href}
+              data-aos="fade-up"
+              data-aos-duration={card.duration}
+              className="blog-card group relative h-[350px] md:h-[550px] rounded-3xl"
+            >
+              {/* BG Image */}
+              <Image
+                src={card.image}
+                alt={card.alt}
+                fill
+                className="object-cover rounded-3xl"
+              />
 
-          {/* Overlay Gradient */}
-          <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient-to-t from-light via-light/90 to-gradient rounded-b-3xl"></div>
-          {/* Content */}
-          <div className="absolute inset-0 flex flex-col justify-between p-8">
-            <div className="hidden md:block">
-              <div className="flex justify-end">
-                <ArrowButton padding={'p-8'} />
+              {/* Overlay Gradient */}
+              <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient-to-t from-light via-light/90 to-gradient rounded-b-3xl"></div>
+              {/* Content */}
+              <div className="absolute inset-0 flex flex-col justify-between p-8">
+                <div className="hidden md:block">
+                  <div className="flex justify-end">
+                    <ArrowButton padding={"p-8"} />
+                  </div>
+                </div>
+
+                <div className="mt-auto flex flex-col gap-2 text-text-dark">
+                  <span className="py-1 px-4 rounded-full bg-text-light text-text-dark w-fit">
+                    {card.category}
+                  </span>
+                  <h6 className="text-2xl leading-9 font-medium text-text-dark">
+                    {card.title}
+                  </h6>
+                  <span className="text-sm text-text-dark/[0.64]">
+                    {card.desc}
+                  </span>
+                </div>
               </div>
-            </div>
-
-            <div className="mt-auto flex flex-col gap-2 text-text-dark">
-              <span className="py-1 px-4 rounded-full bg-text-light text-text-dark w-fit">
-                {card.category}
-              </span>
-              <h6 className="text-2xl leading-9 font-medium text-text-dark">{card.title}</h6>
-              <span className="text-sm text-text-dark/[0.64]">{card.desc}</span>
-            </div>
-          </div>
-        </a>
-      ))}
-      {/* Load More Button */}
-      {/* {visibleCount < blogData.length && (
+            </a>
+          ))}
+          {/* Load More Button */}
+          {/* {visibleCount < blogData.length && (
         <div id="blogLoadMoreWrapper" className="col-span-full flex justify-center mt-8">
           <button
             id="blogLoadMoreBtn"
@@ -175,8 +183,8 @@ export default function BlogSection() {
           </button>
         </div>
       )} */}
-    </div>
-     </div>
-   </section>
+        </div>
+      </div>
+    </section>
   );
 }

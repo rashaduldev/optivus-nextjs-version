@@ -16,6 +16,27 @@ export interface BlogCard {
   duration: number;
   href: string;
 }
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+export interface IChildNavigationLink {
+  name: string;
+  url: string;
+}
+
+export interface INavigationLink {
+  name: string;
+  url: string;
+  hasChildren?: boolean;
+  children?: IChildNavigationLink[];
+}
+export interface IndustryCard {
+  title: string;
+  description: string;
+  icon: string;
+  alt: string;
+}
 export type RegularPage = {
   frontmatter: {
     title: string;

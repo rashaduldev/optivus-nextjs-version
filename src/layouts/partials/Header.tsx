@@ -1,23 +1,13 @@
 "use client";
 
 import Logo from "@/components/Logo";
+import { INavigationLink } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
-export interface IChildNavigationLink {
-  name: string;
-  url: string;
-}
-
-export interface INavigationLink {
-  name: string;
-  url: string;
-  hasChildren?: boolean;
-  children?: IChildNavigationLink[];
-}
 
 const Header = () => {
   const pathname = usePathname();
@@ -66,7 +56,7 @@ const Header = () => {
         scrolled ? "bg-body" : "bg-transparent"
       } transition-all duration-300`}
     >
-      <nav className="container flex items-center justify-between relative py-4">
+      <nav className="container flex items-center justify-between relative">
         {/* Left: Logo + Nav Links */}
         <div className="flex items-center gap-[70px]">
           <Logo />
@@ -86,7 +76,7 @@ const Header = () => {
                     >
                       {menuItem.name}
                       <svg
-                        className="h-4 w-4 fill-current ml-1 transition-transform duration-300 ease-in-out group-hover:rotate-180"
+                        className="h-4 w-4 fill-current ml-2 transition-transform duration-300 ease-in-out group-hover:rotate-180"
                         viewBox="0 0 20 20"
                       >
                         <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
@@ -98,8 +88,8 @@ const Header = () => {
                       <div className="flex flex-row gap-10">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
-                            {menuItem.children!
-                              .slice(col * 5, col * 5 + 5)
+                            {menuItem
+                              .children!.slice(col * 5, col * 5 + 5)
                               .map((child, j) => (
                                 <li key={j}>
                                   <Link
@@ -114,8 +104,6 @@ const Header = () => {
                               ))}
                           </ul>
                         ))}
-
-                        {/* Fourth column: image */}
                         <div className="flex items-center justify-center w-[250px]">
                           <Image
                             width={250}
@@ -143,7 +131,7 @@ const Header = () => {
           </ul>
         </div>
 
-        {/* Right: Desktop Button + Mobile Toggle */}
+        {/* Right side */}
         <div className="flex items-center gap-4 relative z-40">
           <Link
             href="/get-template"
@@ -161,7 +149,7 @@ const Header = () => {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="fixed top-0 left-0 w-full h-full bg-dark text-text-light z-30 flex flex-col pt-24 items-center">
+          <div className="fixed top-20 right-0 w-full h-full bg-dark text-text-light z-30 flex flex-col p-10">
             <ul className="flex flex-col gap-6 text-lg">
               {menu.main.map((menuItem, i) =>
                 menuItem.hasChildren && menuItem.children ? (
@@ -186,7 +174,7 @@ const Header = () => {
                       {menuItem.name}
                     </Link>
                   </li>
-                )
+                ),
               )}
             </ul>
 

@@ -1,4 +1,5 @@
 "use client";
+import AnimatedCounter from "@/components/AnimatedCounter";
 import SectionHeader from "@/components/SectionHeader";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
@@ -50,7 +51,7 @@ const faqData = [
   },
 ] as const;
 
-function FaqShape({
+function SkewShape({
   skewText,
   skewRotate,
   bgColorClass,
@@ -74,12 +75,12 @@ function ResultButton() {
       type="button"
       className="btn btn-secondary w-full text-center bg-tertiary text-text-light border-none text-h4 leading-11 font-medium"
     >
-      +400%
+      +<AnimatedCounter target={400}/>%
     </button>
   );
 }
 
-export default function FAQv1() {
+export default function GettingStarted() {
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   useEffect(() => {
@@ -119,7 +120,7 @@ export default function FAQv1() {
                 aria-controls={`faq-answer-${idx}`}
               >
                 <div className="flex flex-col gap-4 w-full lg:max-w-[1050px] items-center md:items-start">
-                  <FaqShape
+                  <SkewShape
                     skewText={item.stepText}
                     skewRotate={item.skewRotate}
                     bgColorClass={item.bgColorClass}
@@ -129,7 +130,7 @@ export default function FAQv1() {
                     <h4 className="flex-1 min-w-[308px] max-w-[445px] text-center md:text-left tracking-normal">
                       {item.title}
                     </h4>
-                    <span className="flex-1 min-w-[308px] max-w-[534px]  text-center md:text-left text-default">
+                    <span className="flex-1 min-w-[308px] max-w-[534px]  text-center md:text-left text-text">
                       {item.description}
                     </span>
                   </div>

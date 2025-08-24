@@ -3,9 +3,10 @@ import theme from "@/config/theme.json";
 import TwSizeIndicator from "@/helpers/TwSizeIndicator";
 import Footer from "@/partials/Footer";
 import Header from "@/partials/Header";
-import Providers from "@/partials/Providers";
+import Providers from "@/layouts/provider/Providers";
 import "@/styles/main.css";
 import { GoogleTagManager } from "@next/third-parties/google";
+import LenisProvider from "@/layouts/provider/LenisProvider";
 
 export default function RootLayout({
   children,
@@ -55,6 +56,7 @@ export default function RootLayout({
         {/* Tailwind screen size indicator */}
         <TwSizeIndicator />
         <Providers>
+          <LenisProvider>
           <Header />
           <div className="relative overflow-hidden">
             <main className="relative overflow-hidden z-10">{children}</main>
@@ -80,6 +82,7 @@ export default function RootLayout({
             </>
           </div>
           <Footer />
+          </LenisProvider>
         </Providers>
       </body>
     </html>
