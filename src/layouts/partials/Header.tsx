@@ -9,7 +9,7 @@ import React, { useEffect, useState } from "react";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 
-const Header = () => {
+const Header: React.FC = () => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -52,14 +52,15 @@ const Header = () => {
 
   return (
     <header
-      className={`header z-30 fixed w-full top-0 ${
+      className={`header fixed w-full top-0 z-30 transition-all duration-300 ${
         scrolled ? "bg-body" : "bg-transparent"
-      } transition-all duration-300`}
+      }`}
     >
       <nav className="container flex items-center justify-between relative">
         {/* Left: Logo + Nav Links */}
         <div className="flex items-center gap-[70px]">
           <Logo />
+          {/* Desktop Menu */}
           <ul className="hidden lg:flex lg:space-x-2 items-center">
             {menu.main.map((menuItem, i) => (
               <li key={i} className="nav-item group relative">
@@ -88,8 +89,8 @@ const Header = () => {
                       <div className="flex flex-row gap-10">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
-                            {menuItem
-                              .children!.slice(col * 5, col * 5 + 5)
+                            {menuItem.children!
+                              .slice(col * 5, col * 5 + 5)
                               .map((child, j) => (
                                 <li key={j}>
                                   <Link
@@ -131,7 +132,7 @@ const Header = () => {
           </ul>
         </div>
 
-        {/* Right side */}
+        {/* Right Side */}
         <div className="flex items-center gap-4 relative z-40">
           <Link
             href="/get-template"
@@ -142,14 +143,15 @@ const Header = () => {
           <button
             className="lg:hidden text-2xl"
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
           >
             {mobileOpen ? <IoClose /> : <IoMdMenu />}
           </button>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="fixed top-20 right-0 w-full h-full bg-dark text-text-light z-30 flex flex-col p-10">
+          <div className="fixed inset-0 lg:hidden bg-dark text-text-light z-30 flex flex-col p-10 overflow-y-auto">
             <ul className="flex flex-col gap-6 text-lg">
               {menu.main.map((menuItem, i) =>
                 menuItem.hasChildren && menuItem.children ? (
