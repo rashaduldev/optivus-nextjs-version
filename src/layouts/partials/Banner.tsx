@@ -1,0 +1,136 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import AnimatedCounter from "@/components/AnimatedCounter";
+import { markdownify } from "@/lib/utils/textConverter";
+import { Button } from "@/types";
+import Image from "next/image";
+import Link from "next/link";
+
+type BannerProps = {
+  banner: { title: string; image: string; content?: string; button?: Button };
+};
+
+const Banner = ({ banner }: BannerProps) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [videoKey, setVideoKey] = useState(0);
+
+  // Scroll lock & ESC
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
+    };
+
+    if (isModalOpen) {
+      // Scroll lock
+      document.body.style.overflow = "hidden";
+      document.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "auto";
+      document.removeEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isModalOpen]);
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setVideoKey((prev) => prev + 1);
+  };
+
+  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) closeModal();
+  };
+
+  return (
+    <section className="pt-35 md:pb-[60px] relative z-0">
+      <div className="container relative z-10">
+        {/* Product Hunt Badge */}
+        <aside className="py-3 px-4 bg-dark/70 border-border border-[1px] gap-5 flex flex-row items-center rounded-lg max-w-[250px] mx-auto mb-6 z-10">
+          <figure className="flex items-center gap-5 m-0">
+            <Image
+              className="w-[21px] h-[28px] mx-1"
+              src="images/medel.svg"
+              width={100}
+              height={100}
+              alt="medel-svg"
+              style={{ filter: "drop-shadow(0 0 10px quinary)" }}
+            />
+            <figcaption className="text-start text-text">
+              <p className="text-[10px] leading-4 font-bold">Product Hunt</p>
+              <span className="font-semibold">#1 Product of the Day</span>
+            </figcaption>
+          </figure>
+        </aside>
+
+        {/* Hero Section */}
+        <div className="row justify-center">
+          <div className="text-center max-w-[845px]">
+            <h1
+              className="mb-4 text-h2 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
+              dangerouslySetInnerHTML={markdownify(banner.title)}
+            />
+            <p className="mb-8 text-xl leading-8 max-w-[574px] mx-auto tracking-[-0.5]">
+              Join hundreds of companies who have doubled their efficiency while cutting costs by{" "}
+              <AnimatedCounter target={40} />% through smart AI integration.
+            </p>
+
+            {banner.button?.enable && (
+              <div className="flex gap-5 justify-center">
+                <Link
+                  className="btn btn-primary"
+                  href={banner.button!.link}
+                  target={banner.button!.link.startsWith("http") ? "_blank" : "_self"}
+                  rel="noopener"
+                >
+                  {banner.button!.btn1}
+                </Link>
+                <button
+                  onClick={() => setIsModalOpen(true)}
+                  className="cursor-pointer text-text-light text-lg font-semibold"
+                >
+                  Watch your video
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Video Modal */}
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70"
+          onClick={handleOverlayClick}
+        >
+          <div className="relative w-full max-w-[893px] h-[80vh] md:h-auto aspect-video shadow-xl overflow-auto rounded-lg bg-black">
+            {/* Close Button */}
+            <button
+              onClick={closeModal}
+              className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-5xl font-normal text-white cursor-pointer z-10"
+            >
+              &times;
+            </button>
+
+            {/* YouTube iframe */}
+            <iframe
+              key={videoKey}
+              className="absolute top-0 left-0 w-full h-full"
+              src="https://www.youtube.com/embed/smPos0mJvh8?rel=0&modestbranding=1&controls=1"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default Banner;

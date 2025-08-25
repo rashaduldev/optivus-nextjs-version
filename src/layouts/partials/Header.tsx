@@ -1,5 +1,4 @@
 "use client";
-
 import Logo from "@/components/Logo";
 import { INavigationLink } from "@/types";
 import Image from "next/image";
@@ -14,11 +13,12 @@ const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+useEffect(() => {
+  const handleScroll = () => setScrolled(window.scrollY > 10);
+  handleScroll();
+  window.addEventListener("scroll", handleScroll);
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);
 
   const menu: { main: INavigationLink[] } = {
     main: [
@@ -83,7 +83,6 @@ const Header: React.FC = () => {
                         <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                       </svg>
                     </span>
-
                     {/* Desktop Hover Dropdown */}
                     <div className="hidden md:block absolute top-full left-0 mt-2 w-[740px] h-[232px] z-50 rounded-xl bg-dark p-8 text-text-light shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible cursor-default transition duration-300">
                       <div className="flex flex-row gap-10">

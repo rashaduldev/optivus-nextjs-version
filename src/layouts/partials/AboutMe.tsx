@@ -39,7 +39,7 @@ const AboutMe: React.FC = () => {
       aria-labelledby="about-me-title"
       data-aos="fade-up"
       data-aos-duration="1000"
-      className="flex flex-col xl:flex-row gap-5 mx-auto max-w-full mt-10 md:mt-20"
+      className="container flex flex-col xl:flex-row gap-5 mx-auto max-w-full mt-10 md:mt-20"
     >
       <h2 id="about-me-title" className="sr-only">
         About Me

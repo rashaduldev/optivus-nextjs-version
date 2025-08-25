@@ -7,6 +7,7 @@ import Providers from "@/layouts/provider/Providers";
 import "@/styles/main.css";
 import { GoogleTagManager } from "@next/third-parties/google";
 import LenisProvider from "@/layouts/provider/LenisProvider";
+import StarAnimation from "@/partials/StarAnimation";
 
 export default function RootLayout({
   children,
@@ -60,6 +61,7 @@ export default function RootLayout({
           <Header />
           <div className="relative overflow-hidden">
             <main className="relative overflow-hidden z-10">{children}</main>
+            <StarAnimation /> 
             <>
               <style>
                 {`
