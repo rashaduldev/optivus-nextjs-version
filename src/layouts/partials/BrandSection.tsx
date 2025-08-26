@@ -3,7 +3,13 @@
 import Image from "next/image";
 import React from "react";
 
-const BrandSection: React.FC = () => {
+interface BrandSectionProps {
+  paddingT?: string;
+  paddingB?: string;
+  paddingLR?: string;
+}
+
+const BrandSection: React.FC<BrandSectionProps> = ({paddingT,paddingB,paddingLR}) => {
   const brands = [
     { src: "/images/brands/brand1.svg", alt: "Brand Logo 1" },
     { src: "/images/brands/brand2.svg", alt: "Brand Logo 2" },
@@ -13,7 +19,7 @@ const BrandSection: React.FC = () => {
   ];
 
   return (
-    <section className="section-sm">
+    <section className={` ${paddingT ? paddingT : 'py-16 xl:py-20'} ${paddingB ? paddingB : 'py-16 xl:py-20'} ${paddingLR ? paddingLR : 'px-4 md:px-5 lg:px-0 xl:px-7'}`}>
       <div className="container mx-auto">
         <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-[27px]">
           {brands.map((brand, index) => (

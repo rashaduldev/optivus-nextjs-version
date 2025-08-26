@@ -31,16 +31,14 @@ const CallToAction: React.FC = () => {
         {/* Content */}
         <div className="relative z-10 flex flex-col lg:flex-row gap-20 lg:gap-0 items-center justify-between md:p-15 p-8">
           {/* Left Content */}
-          <div className="flex flex-col gap-6 max-w-[500px] text-center lg:text-left">
-            <div className="flex flex-col gap-4">
-              <h3 className="tracking-[-1.5px]">
+          <div className="max-w-[500px] text-center lg:text-left">
+              <h4 className="lg:tracking-[-1.5px] mb-4">
                 Ready to transform your business with AI?
-              </h3>
-              <p className="text-text text-lg leading-8">
+              </h4>
+              <p className="mb-6">
                 Discover how Optivus can help you drive innovation, streamline
                 operations, and achieve your goals.
               </p>
-            </div>
             <Link
               className="btn btn-primary mx-auto lg:mx-0 w-fit"
               rel="noopener noreferrer"
@@ -57,10 +55,10 @@ const CallToAction: React.FC = () => {
               <div className="px-[5px] pb-4 flex flex-col justify-between">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
-                  <h4 className="font-medium text-text-dark">
+                  <h5 className="text-3xl font-medium text-text-dark">
                     <AnimatedCounter target={30} />%
-                  </h4>
-                  <span className="sm text-text-dark opacity-[0.6]">
+                  </h5>
+                  <span className="text-xs text-text-dark opacity-[0.6]">
                     Cost Saving
                   </span>
                 </div>
@@ -72,10 +70,10 @@ const CallToAction: React.FC = () => {
               <div className="px-[5px] pb-4 flex flex-col justify-between">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
-                  <h4 className="font-medium text-text-dark">
+                  <h4 className="text-3xl font-medium text-text-dark">
                     <AnimatedCounter target={75} />%
                   </h4>
-                  <span className="sm text-text-dark opacity-[0.6]">
+                  <span className="text-xs text-text-dark opacity-[0.6]">
                     Success Rate
                   </span>
                 </div>
@@ -87,11 +85,11 @@ const CallToAction: React.FC = () => {
               <div className="px-[5px] pb-4 flex flex-col justify-between">
                 <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                 <div className="flex flex-col items-center">
-                  <h4 className="font-medium text-text-dark">
+                  <h4 className="text-3xl font-medium text-text-dark">
                     <AnimatedCounter target={10} />
                     k+
                   </h4>
-                  <span className="sm text-text-dark opacity-[0.6]">
+                  <span className="text-xs text-text-dark opacity-[0.6]">
                     Deployments
                   </span>
                 </div>

@@ -37,6 +37,14 @@ export interface IndustryCard {
   icon: string;
   alt: string;
 }
+export interface SectionHeaderProps {
+  title: string;
+  description?: string;
+  skewtext?: string;
+  skewBg?: string;
+  alignment?: 'left' | 'center' | 'right';
+  textColor?: string;
+}
 export type RegularPage = {
   frontmatter: {
     title: string;

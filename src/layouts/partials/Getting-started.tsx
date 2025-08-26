@@ -63,7 +63,7 @@ function SkewShape({
   return (
     <div className={`inline-block ${skewRotate}`}>
        <div className={`inline-block relative px-8 py-1 mt-2 skew-x-[-20deg] -skew-y-1 before:content-[''] before:absolute before:top-[68%] before:-right-[5px] before:w-[10px] before:h-[12px] before:bg-light before:rotate-[140deg] before:[clip-path:polygon(100%_0,0_100%,100%_100%)] ${bgColorClass ? bgColorClass : ""}`}>
-    <p className="inline-block skew-x-[20deg] text-2xl leading-9 font-medium text-text-dark">{skewText} </p>
+    <p className="inline-block skew-x-[20deg] text-xl leading-8 font-medium text-text-dark">{skewText} </p>
     </div>
     </div>
   );
@@ -127,10 +127,10 @@ export default function GettingStarted() {
                   />
 
                   <div className="flex flex-col md:flex-row justify-between items-center w-full">
-                    <h4 className="flex-1 min-w-[308px] max-w-[445px] text-center md:text-left tracking-normal">
+                    <h4 className="text-3xl flex-1 min-w-[308px] max-w-[445px] text-center md:text-left tracking-[-1px">
                       {item.title}
                     </h4>
-                    <span className="flex-1 min-w-[308px] max-w-[534px]  text-center md:text-left text-text">
+                    <span className="text-sm leading-6 flex-1 min-w-[308px] max-w-[534px] text-center md:text-left">
                       {item.description}
                     </span>
                   </div>
@@ -139,7 +139,7 @@ export default function GettingStarted() {
                <div className="mt-4 md:mt-0">
                 <i
                   className="
-                    flex items-center justify-center p-5 
+                    flex items-center justify-center p-4 
                     rotate-90 group-[.open]:rotate-270 
                     bg-dark text-text-light 
                     group-[.open]:bg-text-light group-[.open]:text-text-dark 

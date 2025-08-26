@@ -1,13 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import PageHeader from "@/components/PageHeader";
-import MiddleSectionHeader from "@/components/MiddleSectionHeader";
-import BrandImagesSection from "@/components/BrandImagesSection";
-import PricingPlans from "@/components/PricingPlans";
-import Testimonials from "@/components/Testimonials";
-import FAQ from "@/components/FAQ";
-import CallToAction from "@/components/CallToAction";
+import BrandSection from "./BrandSection";
+import CallToAction from "./Call-to-action";
+import FAQSection from "./FAQSection";
+import PageHeader from "./PageHeader";
+import TestimonialsSection from "./TestimonialsSection";
 
 const PricingPage: React.FC = () => {
   return (
@@ -29,13 +26,13 @@ const PricingPage: React.FC = () => {
           <header className="text-center">
             <PageHeader
               title="Choose your plan"
-              subtitle="Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration"
-              skewText="Pricing plans"
-              skewRotate="rotate-3"
-              padding="px-10"
-              gap="gap-0"
+              description="Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration"
+              skewtext="Pricing plans"
+              // skewRotate="rotate-3"
+              // padding="px-10"
+              // gap="gap-0"
               textColor="text-text-dark"
-              bgColor="bg-quinary"
+              skewBg="bg-quinary"
             />
           </header>
 
@@ -53,12 +50,12 @@ const PricingPage: React.FC = () => {
           </nav>
 
           {/* Pricing Plans */}
-          <PricingPlans />
+          {/* <PricingPlans /> */}
         </div>
       </section>
 
       {/* Brand Images Section */}
-      <BrandImagesSection paddingTop="pt-[0px]" paddingBottom="pb-[16px]" />
+      <BrandSection paddingT="pt-[0px]" paddingB="pb-[16px]" />
 
       {/* Startup Boost Plan */}
       <section className="px-[30px] pt-16 xl:pt-[90px]">
@@ -80,7 +77,7 @@ const PricingPage: React.FC = () => {
       {/* Compare Pricing Plans */}
       <section className="section-sm pt-20 lg:pt-24">
         <div className="container">
-          <MiddleSectionHeader
+          {/* <MiddleSectionHeader
             title="Compare our pricing plans"
             subtitle="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
             skewText="Compare"
@@ -88,21 +85,21 @@ const PricingPage: React.FC = () => {
             maxWidth="max-w-[600px]"
             padding="px-8"
             bgColor="bg-secondary"
-          />
+          /> */}
           <div className="mt-10 xl:mt-20">
-            <PricingPlans compare />
+            {/* <PricingPlans compare /> */}
           </div>
         </div>
       </section>
 
       {/* Testimonials */}
-      <Testimonials />
+      <TestimonialsSection />
 
       {/* FAQ */}
-      <FAQ
-        skewTextColor="text-text-light"
-        title="Answers to common queries about Optivus"
-        gap="gap-5 md:gap-10 xl:gap-20"
+      <FAQSection
+        // textColor="text-text-light"
+        // title="Answers to common queries about Optivus"
+        // gap="gap-5 md:gap-10 xl:gap-20"
       />
 
       {/* Call to Action */}

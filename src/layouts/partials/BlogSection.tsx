@@ -153,18 +153,18 @@ export default function BlogSection() {
               <div className="absolute inset-0 flex flex-col justify-between p-8">
                 <div className="hidden md:block">
                   <div className="flex justify-end">
-                    <ArrowButton padding={"p-8"} />
+                    <ArrowButton padding={"p-7"} />
                   </div>
                 </div>
 
                 <div className="mt-auto flex flex-col gap-2 text-text-dark">
-                  <span className="py-1 px-4 rounded-full bg-text-light text-text-dark w-fit">
+                  <span className="text-sm leading-6 py-1 px-4 rounded-full bg-text-light text-text-dark w-fit">
                     {card.category}
                   </span>
-                  <h6 className="text-2xl leading-9 font-medium text-text-dark">
+                  <h6 className="text-xl leading-7 font-medium text-text-dark tracking-[-0.5px]">
                     {card.title}
                   </h6>
-                  <span className="text-sm text-text-dark/[0.64]">
+                  <span className="text-xs leading-5 text-text-dark/[0.64]">
                     {card.desc}
                   </span>
                 </div>

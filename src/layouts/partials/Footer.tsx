@@ -80,17 +80,17 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
             {/* Quick Links */}
             <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
-              <h6 className="font-semibold">Quick Links</h6>
+              <h6 className="text-lg leading-7 font-semibold">Quick Links</h6>
               <ul className="flex flex-col gap-4">
                 <li>
-                  <Link href="/" className="p text-text hover:text-primary">
+                  <Link href="/" className="p hover:text-primary">
                     Home
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/pricing"
-                    className="p text-text hover:text-primary"
+                    className="p hover:text-primary"
                   >
                     Pricing
                   </Link>
@@ -98,13 +98,13 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/about-us-v1"
-                    className="p text-text hover:text-primary"
+                    className="p hover:text-primary"
                   >
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/404" className="p text-text hover:text-primary">
+                  <Link href="/404" className="p hover:text-primary">
                     404 Page
                   </Link>
                 </li>
@@ -113,12 +113,12 @@ export default function Footer() {
 
             {/* Support */}
             <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
-              <h6 className="font-semibold">Support</h6>
+              <h6 className="text-lg leading-7 font-semibold">Support</h6>
               <ul className="flex flex-col gap-4">
                 <li>
                   <Link
                     href="/contact"
-                    className="p text-text hover:text-primary"
+                    className="p hover:text-primary"
                   >
                     Contact Us
                   </Link>
@@ -126,20 +126,20 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/reviews"
-                    className="p text-text hover:text-primary"
+                    className="p hover:text-primary"
                   >
                     Testimonials
                   </Link>
                 </li>
                 <li>
-                  <Link href="/team" className="p text-text hover:text-primary">
+                  <Link href="/team" className="p hover:text-primary">
                     Team
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/how-it-works"
-                    className="p text-text hover:text-primary"
+                    className="p hover:text-primary"
                   >
                     Works
                   </Link>
@@ -149,17 +149,17 @@ export default function Footer() {
 
             {/* Address */}
             <div className="w-full lg:min-w-[150px] flex flex-col gap-5 lg:max-w-[218px]">
-              <h6 className="font-semibold">Address</h6>
+              <h6 className="text-lg leading-7 font-semibold">Address</h6>
               <ul className="flex flex-col gap-[30px]">
                 <li className="max-w-[250px] mx-auto">
-                  <span className="p text-text">
+                  <span className="p">
                     123 Innovation Drive, Tech City, CA 94016, USA
                   </span>
                 </li>
                 <li>
                   <Link
                     href="tel:+180055556"
-                    className="p text-text hover:underline"
+                    className="p hover:underline"
                   >
                     Phone: +1 (800) 555-56
                   </Link>
@@ -171,7 +171,7 @@ export default function Footer() {
 
         {/* Bottom */}
         <div className="pt-6 border-t border-border flex flex-col-reverse md:flex-row justify-between">
-          <span className="opacity-50 font-normal text-text">
+          <span className="opacity-50 text-sm font-normal">
             Copyright © <span id="currentYear"></span>{" "}
             <a
               href="https://themefisher.com"
@@ -182,7 +182,7 @@ export default function Footer() {
             </a>
             . All Rights Reserved.
           </span>
-          <div className="flex gap-9 items-center text-text justify-center">
+          <div className="flex gap-9 items-center justify-center">
             <Link
               href="/privacy-policy"
               className="p hover:text-primary transition"

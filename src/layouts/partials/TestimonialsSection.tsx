@@ -74,8 +74,8 @@ export default function TestimonialsSection() {
                             <i key={i} className="fa fa-star" aria-hidden="true"></i>
                           ))}
                         </div>
-                          <h5 className="text-2xl leading-9 font-medium tracking-[-0.5px] mb-4 mt-6">{item.title}</h5>
-                          <span className="max-w-[560px] text-text">{item.subtitle}</span>
+                          <h5 className="text-xl leading-8 font-medium lg:tracking-[-0.5px] mb-4 mt-6">{item.title}</h5>
+                          <span className="max-w-[560px] text-sm leading-6">{item.subtitle}</span>
                         <div className="flex items-center gap-4 mt-6">
                           <Image
                             src={item.img}
@@ -85,8 +85,8 @@ export default function TestimonialsSection() {
                             className="rounded-full w-[56px] h-[56px] border-2 border-text-light"
                           />
                           <div className="flex flex-col">
-                            <span className="font-semibold text-text-light">{item.name}</span>
-                            <span className="text-sm text-text">{item.role}</span>
+                            <span className="text-sm leading-6 font-semibold text-text-light">{item.name}</span>
+                            <span className="text-xs leading-5">{item.role}</span>
                           </div>
                         </div>
                     </div>
@@ -103,13 +103,13 @@ export default function TestimonialsSection() {
             id="right-facts"
             className="w-full md:min-w-full lg:max-w-[356px] lg:min-w-0 bg-primary px-8 py-10 rounded-3xl flex flex-col justify-between text-center lg:text-left"
           >
-            <h6 className="font-semibold text-text-dark leading-9">Facts and Numbers</h6>
+            <h6 className="text-lg font-semibold text-text-dark leading-7">Facts and Numbers</h6>
             <div>
-              <h1 className="text-[80px] leading-23 font-medium tracking-tight text-text-dark">
+              <h1 className="text-7xl leading-20 font-medium tracking-tight text-text-dark">
                 <AnimatedCounter target={7200}/>
                 +
               </h1>
-              <p className="font-medium text-text-dark/[0.8] text-lg leading-8">
+              <p className="font-medium text-text-dark/[0.8] leading-7">
                 Deployments in healthcare, retail, and finance industries.
               </p>
             </div>

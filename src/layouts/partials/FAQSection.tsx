@@ -79,7 +79,7 @@ export default function FAQSection() {
                   onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                 >
                   <div className="faq-item-question flex justify-between items-center">
-                    <p className="question text-lg font-medium text-text-light">
+                    <p className="question font-medium text-text-light">
                       {item.question}
                     </p>
                     <span
@@ -102,7 +102,7 @@ export default function FAQSection() {
                       opacity: isOpen ? 1 : 0,
                     }}
                   >
-                    <p className="mt-2 text-text">{item.answer}</p>
+                    <p className="mt-2 text-sm leading-6">{item.answer}</p>
                   </div>
                 </div>
               );
