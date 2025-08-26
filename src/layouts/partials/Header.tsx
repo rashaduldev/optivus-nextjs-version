@@ -13,13 +13,12 @@ const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-useEffect(() => {
-  const handleScroll = () => setScrolled(window.scrollY > 10);
-  handleScroll();
-  window.addEventListener("scroll", handleScroll);
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
-
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 10);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   const menu: { main: INavigationLink[] } = {
     main: [
       {
@@ -52,9 +51,9 @@ useEffect(() => {
 
   return (
     <header
-      className={`header fixed w-full top-0 z-30 transition-all duration-300 ${
-        scrolled ? "bg-body" : "bg-transparent"
-      }`}
+      className={`header fixed w-full top-0 transition-all duration-300 
+        ${scrolled ? "bg-body z-30" : "bg-transparent"}
+        `}
     >
       <nav className="container flex items-center justify-between relative">
         {/* Left: Logo + Nav Links */}
@@ -88,8 +87,8 @@ useEffect(() => {
                       <div className="flex flex-row gap-10">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
-                            {menuItem.children!
-                              .slice(col * 5, col * 5 + 5)
+                            {menuItem
+                              .children!.slice(col * 5, col * 5 + 5)
                               .map((child, j) => (
                                 <li key={j}>
                                   <Link

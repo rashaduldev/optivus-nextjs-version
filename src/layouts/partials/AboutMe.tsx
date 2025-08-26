@@ -75,7 +75,7 @@ const AboutMe: React.FC = () => {
 
         {/* Face Scan Card */}
         <article
-          className="relative overflow-hidden rounded-3xl border border-border shadow h-[478px] sm:h-[578px] md:h-[478px] lg:h-[578px] xl:h-[478px] lg:min-w-[320px] md:flex-1"
+          className="relative overflow-hidden rounded-3xl border border-border shadow h-[478px] sm:h-[578px] md:h-[478px] lg:h-[578px] xl:h-[478px] lg:min-w-[320px] md:flex-1 -z-10"
           aria-label="AI Face Detection"
         >
           <figure className="relative h-full w-full">
@@ -135,7 +135,7 @@ const AboutMe: React.FC = () => {
 
       {/* Success Rate Card */}
       <article
-        className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-10 pb-10 lg:min-w-[330px] w-full lg:w-auto flex-shrink"
+        className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-10 pb-10 lg:min-w-[330px] w-full lg:w-auto flex-shrink -z-10"
         aria-label="Project Success Rate"
       >
         <h5 className="w-full lg:max-w-[541px] font-medium tracking-[-0.5px] text-2xl leading-[34px]">
