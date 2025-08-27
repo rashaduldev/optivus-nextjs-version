@@ -51,7 +51,7 @@ export default function FAQSection() {
       <div className="container">
         <div className="flex flex-col lg:flex-row items-start gap-15">
           {/* Left Side */}
-          <div className="w-full xl:max-w-[594px] mx-auto lg:text-left text-center">
+          <div className="w-full xl:max-w-[594px] mx-auto xl:text-left text-center">
             <SectionHeader
               skewtext="FAQ"
               alignment="left"
@@ -102,7 +102,7 @@ export default function FAQSection() {
                       opacity: isOpen ? 1 : 0,
                     }}
                   >
-                    <p className="mt-2 text-sm leading-6">{item.answer}</p>
+                    <p className="mt-2 text-sm leading-6">{item.answer}</p> 
                   </div>
                 </div>
               );

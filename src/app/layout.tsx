@@ -63,15 +63,6 @@ export default function RootLayout({
             <main className="relative overflow-hidden z-10">{children}</main>
             <StarAnimation /> 
             <>
-              <style>
-                {`
-                  @keyframes bgzoom {
-                    0%, 100% { transform: scale(1); }
-                    50% { transform: scale(1.15); }
-                  }
-                `}
-              </style>
-
               <div
                 className="absolute top-0 left-0 w-full h-screen bg-cover bg-center"
                 style={{
@@ -80,7 +71,8 @@ export default function RootLayout({
                   transformOrigin: "center",
                   zIndex: 0,
                 }}
-              ></div>
+              >
+                </div>
             </>
           </div>
           <Footer />

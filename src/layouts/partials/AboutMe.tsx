@@ -39,7 +39,7 @@ const AboutMe: React.FC = () => {
       aria-labelledby="about-me-title"
       data-aos="fade-up"
       data-aos-duration="1000"
-      className="container flex flex-col xl:flex-row gap-5 mx-auto max-w-full mt-10 md:mt-20"
+      className="container flex flex-col xl:flex-row gap-5 mx-auto max-w-full mt-10 md:mt-18"
     >
       <h2 id="about-me-title" className="sr-only">
         About Me
@@ -52,13 +52,13 @@ const AboutMe: React.FC = () => {
           aria-label="AI Market Growth"
         >
           <div className="w-full px-6 md:px-8 pt-3 mx-auto">
-            <p className="text-text-light opacity-60 text-sm">
+            <p className="text-text-light opacity-60 text-xs leading-5">
               Real-time analytics
             </p>
-            <p className="text-text-light text-2xl font-medium tracking-[-0.5px]">
+            <p className="text-text-light text-xl leading-8 font-medium tracking-[-0.5px]">
               AI market is expected to grow by{" "}
               <AnimatedCounter target={59} className="text-primary" />
-              <span className="text-primary">%</span> in 2025
+              % in 2025
             </p>
           </div>
 
@@ -95,7 +95,7 @@ const AboutMe: React.FC = () => {
                   <AnimatedCounter target={100} />
                   <span className="italic">%</span>
                 </h4>
-                <p className="text-xs text-text-dark opacity-60 leading-[14px]">
+                <p className="text-[12px] text-text-dark/[0.6] leading-[14px] text-left">
                   Face has been Matched
                 </p>
               </div>
@@ -135,10 +135,10 @@ const AboutMe: React.FC = () => {
 
       {/* Success Rate Card */}
       <article
-        className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-10 pb-10 lg:min-w-[330px] w-full lg:w-auto flex-shrink -z-10"
+        className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-10 pb-10 lg:min-w-[330px] w-full lg:w-auto flex-shrink"
         aria-label="Project Success Rate"
       >
-        <h5 className="w-full lg:max-w-[541px] font-medium tracking-[-0.5px] text-2xl leading-[34px]">
+        <h5 className="w-full lg:max-w-[541px] text-xl leading-8">
           With a{" "}
           <span className="text-primary">
             <AnimatedCounter target={75} />
@@ -148,46 +148,46 @@ const AboutMe: React.FC = () => {
         </h5>
 
         <div className="mt-8">
-          <p className="font-semibold mb-7 text-text-light">Our Success Rate</p>
+          <p className="text-lg leading-8 font-medium mb-6 text-text-light">Our Success Rate</p>
           <div className="flex w-full gap-1">
             {/* Succeed */}
-            <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/2">
-              <div>
-                <span className="text-sm">Succeed</span>
-                <h4 className="font-medium">
+            <div className="px-1 relative border-l border-text/50 border-dashed w-1/2">
+              <div className="mb-6">
+                <span className="text-xs leading-5 font-light">Succeed</span>
+                <h5 className="text-3xl">
                   <AnimatedCounter target={63} />%
-                </h4>
+                </h5>
               </div>
               <div className="relative">
-                <div className="w-full h-10 bg-tertiary rounded-xl mt-2"></div>
+                <div className="w-full h-10 bg-tertiary rounded-xl"></div>
                 <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[8px]"></div>
               </div>
             </div>
 
             {/* In Progress */}
-            <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/3">
-              <div>
-                <span className="text-sm">In Progress</span>
-                <h4 className="font-medium">
+            <div className="px-1 relative border-l border-text/50 border-dashed w-1/3">
+              <div className="mb-6">
+                <span className="text-xs leading-5 font-light">In Progress</span>
+                <h5 className="text-3xl">
                   <AnimatedCounter target={24} />%
-                </h4>
+                </h5>
               </div>
               <div className="relative">
-                <div className="w-full h-10 bg-secondary rounded-xl mt-2"></div>
+                <div className="w-full h-10 bg-secondary rounded-xl"></div>
                 <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[10px]"></div>
               </div>
             </div>
 
             {/* Failed */}
-            <div className="flex flex-col gap-6.5 px-1 relative border-l border-text/50 border-dashed w-1/5">
-              <div>
-                <span className="text-sm">Failed</span>
-                <h4 className="font-medium">
+            <div className="px-1 relative border-l border-text/50 border-dashed w-1/5">
+              <div className="mb-6">
+                <span className="text-xs leading-5 font-light">Failed</span>
+                <h5 className="text-3xl">
                   <AnimatedCounter target={13} />%
-                </h4>
+                </h5>
               </div>
               <div className="relative">
-                <div className="w-full h-10 bg-text rounded-xl mt-2"></div>
+                <div className="w-full h-10 bg-text rounded-xl "></div>
                 <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[10px]"></div>
               </div>
             </div>

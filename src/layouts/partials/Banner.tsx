@@ -54,11 +54,11 @@ useEffect(() => {
   };
 
   return (
-    <section className="pt-35 md:pb-[60px] relative z-0">
-      <div className="container relative z-10">
+    <section className="pt-31 md:pb-[60px] px-7 relative">
+      <div className="container relative">
         {/* Product Hunt Badge */}
-       <div className="flex justify-center">
-        <aside className="bg-dark/70 border-border border-[1px] rounded-lg py-3 px-4 inline-flex items-center gap-5">
+       <div className="flex justify-center mb-5">
+        <aside className="bg-dark/70 border-border border-[1px] rounded-lg py-[12px] px-[16px] inline-flex items-center gap-5">
           <Image
             className="w-[21px] h-[28px]"
             src="images/medel.svg"
@@ -69,7 +69,7 @@ useEffect(() => {
           />
           <div className="text-start text-text">
             <p className="text-[10px] leading-4 font-bold">Product Hunt</p>
-            <span className="font-semibold">#1 Product of the Day</span>
+            <p className="font-medium text-sm leading-6">#1 Product of the Day</p>
           </div>
         </aside>
       </div>
@@ -80,7 +80,7 @@ useEffect(() => {
               className="mb-4 text-h2 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
               dangerouslySetInnerHTML={markdownify(banner.title)}
             />
-            <p className="mb-8 text-xl leading-8 max-w-[574px] mx-auto tracking-[-0.5]">
+            <p className="mb-8 text-lg leading-7 max-w-[574px] mx-auto tracking-[-0.5]">
               Join hundreds of companies who have doubled their efficiency while cutting costs by{" "}
               <AnimatedCounter target={40} />% through smart AI integration.
             </p>
@@ -97,7 +97,7 @@ useEffect(() => {
                 </Link>
                 <button
                   onClick={() => setIsModalOpen(true)}
-                  className="cursor-pointer text-text-light text-lg font-semibold flex items-center gap-2"
+                  className="cursor-pointer text-text-light flex items-center gap-2 leading-7"
                 >
                   <IoPlayCircleOutline />
                   Watch your video

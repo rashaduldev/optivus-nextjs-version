@@ -80,7 +80,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
             {/* Quick Links */}
             <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
-              <h6 className="text-lg leading-7 font-semibold">Quick Links</h6>
+              <h6 className="text-lg leading-7">Quick Links</h6>
               <ul className="flex flex-col gap-4">
                 <li>
                   <Link href="/" className="p hover:text-primary">
@@ -113,7 +113,7 @@ export default function Footer() {
 
             {/* Support */}
             <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
-              <h6 className="text-lg leading-7 font-semibold">Support</h6>
+              <h6 className="text-lg leading-7">Support</h6>
               <ul className="flex flex-col gap-4">
                 <li>
                   <Link
@@ -149,7 +149,7 @@ export default function Footer() {
 
             {/* Address */}
             <div className="w-full lg:min-w-[150px] flex flex-col gap-5 lg:max-w-[218px]">
-              <h6 className="text-lg leading-7 font-semibold">Address</h6>
+              <h6 className="text-lg leading-7">Address</h6>
               <ul className="flex flex-col gap-[30px]">
                 <li className="max-w-[250px] mx-auto">
                   <span className="p">

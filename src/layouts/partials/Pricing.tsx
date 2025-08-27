@@ -3,7 +3,7 @@
 import BrandSection from "./BrandSection";
 import CallToAction from "./Call-to-action";
 import FAQSection from "./FAQSection";
-import PageHeader from "./PageHeader";
+import PageHeader from "../components/PageHeader";
 import TestimonialsSection from "./TestimonialsSection";
 
 const PricingPage: React.FC = () => {
@@ -86,7 +86,7 @@ const PricingPage: React.FC = () => {
             padding="px-8"
             bgColor="bg-secondary"
           /> */}
-          <div className="mt-10 xl:mt-20">
+          <div className="mt-10 xl:mt-18">
             {/* <PricingPlans compare /> */}
           </div>
         </div>

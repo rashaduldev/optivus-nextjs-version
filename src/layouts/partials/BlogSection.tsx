@@ -125,6 +125,7 @@ export default function BlogSection() {
             skewBg="bg-secondary"
             title="Latest news from the industry"
             description="By analyzing historical trends and real-time data, our solution enables smarter energy planning and reduced overhead."
+            rotateY="skew-y-6"
           />
         </div>
         <div

@@ -44,7 +44,13 @@ export interface SectionHeaderProps {
   skewBg?: string;
   alignment?: 'left' | 'center' | 'right';
   textColor?: string;
+  rotateY?: string;
 }
+export type TeamMember = {
+  name: string;
+  role: string;
+  img: string;
+};
 export type RegularPage = {
   frontmatter: {
     title: string;

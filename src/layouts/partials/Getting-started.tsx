@@ -73,7 +73,7 @@ function ResultButton() {
   return (
     <button
       type="button"
-      className="btn btn-secondary w-full text-center bg-tertiary text-text-light border-none text-h4 leading-11 font-medium"
+      className="btn btn-secondary w-full text-center bg-tertiary text-text-light border-none text-3xl leading-10 font-medium"
     >
       +<AnimatedCounter target={400}/>%
     </button>
@@ -97,8 +97,10 @@ export default function GettingStarted() {
         skewBg="bg-secondary"
         alignment="left"
         title="Getting started is super simple" 
-        description="By automating equipment schedules and monitoring consumption, we help businesses lower utility costs and environmental impact."/>
-        <div className="mt-10 lg:mt-20">
+        description="By automating equipment schedules and monitoring consumption, we help businesses lower utility costs and environmental impact."
+        rotateY="skew-y-6"
+        />
+        <div className="mt-10 lg:mt-18">
           {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -152,7 +154,7 @@ export default function GettingStarted() {
               </div>
               </div>
 
-              {/* Answer/Image */}
+              {/* Togle iteam */}
               <div
                 id={`faq-answer-${idx}`}
                 className="faq-answer-v1 overflow-hidden max-h-0 group-[.open]:max-h-[500px] group-[.open]:rounded-3xl w-full transition-all duration-900 ease-in-out relative cursor-pointer"
@@ -173,7 +175,7 @@ export default function GettingStarted() {
                       {item.tags.map((tag) => (
                         <div
                           key={tag}
-                          className="px-4 py-1 rounded-full bg-text-light text-text-dark span"
+                          className="text-sm px-[16px] py-[4px] rounded-full bg-light text-text-dark span"
                         >
                           {tag}
                         </div>
@@ -185,9 +187,9 @@ export default function GettingStarted() {
                   </div>
                 </div>
 
-                <div className="absolute left-1/2 top-2 md:top-auto md:left-auto md:bottom-8 md:right-8 transform -translate-x-1/2 md:translate-x-0 bg-light p-5 max-w-[190px] rounded-3xl">
-                <h6 className="text-text-dark leading-9 font-semibold">Result</h6>
-                <p className="mb-4 text-sm text-text-dark/[0.6]">Improvement saw in recycling rates</p>
+                <div className="absolute left-1/2 top-2 md:top-auto md:left-auto md:bottom-8 md:right-8 transform -translate-x-1/2 md:translate-x-0 bg-light p-4 max-w-[190px] rounded-3xl">
+                <p className="text-text-dark text-lg leading-7 font-semibold">Result</p>
+                <p className="mb-[12px] text-xs text-text-dark/[0.6]">Improvement saw in recycling rates</p>
                   <ResultButton />
                 </div>
               </div>

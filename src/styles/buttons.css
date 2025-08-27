@@ -1,5 +1,5 @@
 .btn {
-  @apply inline-block border border-transparent px-6 py-3 font-semibold capitalize rounded-[14px] transition;
+  @apply inline-block border border-transparent px-[24px] py-[12px] text-sm leading-6 font-medium capitalize rounded-xl transition;
 }
 
 .btn-sm {
@@ -7,12 +7,12 @@
 }
 
 .btn-primary {
-  @apply border-primary bg-primary   text-text-dark;
+  @apply border-primary bg-primary text-text-dark;
 }
 .btn-secondary {
-  @apply border-border bg-light   text-text-dark;
+  @apply border-border bg-light text-text-dark;
 }
 
 .btn-outline-primary {
-  @apply border-dark text-text-dark hover:bg-dark  bg-transparent hover:text-white;
+  @apply border-dark text-text-dark hover:bg-dark  bg-transparent hover:text-light;
 }

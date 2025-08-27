@@ -1,9 +1,9 @@
 "use client";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import SectionHeader from "@/components/SectionHeader";
-import TeamSection from "@/layouts/TeamSection";
+import TeamSection from "@/partials/TeamSection";
 import CallToAction from "@/partials/Call-to-action";
-import PageHeader from "@/partials/PageHeader";
+import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
 
 const AboutUsV2: React.FC = () => {
@@ -44,15 +44,15 @@ const AboutUsV2: React.FC = () => {
             className="flex flex-col xl:flex-row gap-5 md:gap-10 xl:gap-20 items-center mx-auto text-center md:text-left"
           >
             <div className="text-center xl:text-left">
-              <h3 className="xl:max-w-[495px] mb-5 md:mb-10 tracking-[-1.5px]">
-                Founded with a vision to empower <span className="text-primary h3">through</span> AI.
+              <h3 className="text-3xl lg:text-[48px] leading-13 xl:max-w-[495px] mb-5 md:mb-10 tracking-[-1.5px]">
+                Founded with a vision to empower <span className="text-primary">through</span> AI.
               </h3>
               <a href="/contact.html" className="btn btn-secondary bg-light ">
                 Contact Us
               </a>
             </div>
             <div className="xl:max-w-[612px] text-center xl:text-left">
-              <p className="text-xl leading-8 mb-8">
+              <p className="text-lg leading-7 mb-7">
                 To lead the future of AI innovation and inspire global progress through intelligent solutions. By pushing the boundaries of AI, we aim to create a world where technology enhances lives.
               </p>
               <p className="text-xl leading-8">
@@ -75,7 +75,7 @@ const AboutUsV2: React.FC = () => {
             description="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
           />
           </header>
-          <div className="mt-10 md:mt-20">
+          <div className="mt-10 md:mt-18">
             {/* <CoreValues /> */}
           </div>
         </div>
@@ -98,26 +98,24 @@ const AboutUsV2: React.FC = () => {
             />
           </figure>
           <div className="flex-1 text-center xl:text-left">
-            <header className="text-center xl:text-left mb-5 xl:mb-15">
-              <h3 className="mb-5 xl:mb-10">
+            <header className="text-center xl:text-left mb-4 xl:mb-13">
+              <h3 className="mb-5 xl:mb-10 text-[48px] leading-13 font-semibold">
                 Our Vision <span className="text-primary h3">and</span> Mission
               </h3>
             </header>
-            <div>
-              <p className="text-xl leading-8 mb-8">
+              <p className="text-lg leading-7 mb-7">
                 To lead the future of AI innovation and inspire global progress through intelligent solutions. By pushing the boundaries of AI, we aim to create a world.
               </p>
-              <p className="text-xl leading-8">
+              <p className="text-lg leading-7">
                 To enable businesses to harness the full potential of AI for innovation, growth, and impact.
               </p>
-            </div>
-            <aside className="flex flex-col gap-5 md:flex-row xl:gap-10 text-center xl:text-right max-w-[385px] mx-auto xl:max-w-full xl:mx-0 mt-5">
+            <aside className="flex flex-col gap-4 md:flex-row xl:gap-8 text-center xl:text-right max-w-[385px] mx-auto xl:max-w-full xl:mx-0 mt-5">
               <div className="w-full xl:max-w-[185px]">
-                <h2 className="font-medium"><AnimatedCounter target={200}/>+</h2>
+                <h2 className="font-medium text-[60px] leading-16"><AnimatedCounter target={200}/>+</h2>
                 <p>Satisfied customers</p>
               </div>
               <div className="w-full xl:max-w-[185px]">
-                <h2 className="font-medium"><AnimatedCounter target={63}/>%</h2>
+                <h2 className="font-medium text-[60px] leading-16"><AnimatedCounter target={63}/>%</h2>
                 <p>Project Success Rate</p>
               </div>
             </aside>
@@ -126,9 +124,9 @@ const AboutUsV2: React.FC = () => {
       </section>
 
       {/* Metrics Section */}
-      <section className="section-sm pt-5 md:pt-10 xl:pt-20">
+      <section className="section-sm pt-4 md:pt-10 xl:pt-18">
         <div
-          className="container flex flex-col xl:flex-row gap-5 md:gap-10 justify-between items-center"
+          className="container flex flex-col xl:flex-row gap-4 md:gap-10 justify-between items-center"
           data-aos="fade-up"
           data-aos-duration="1000"
         >
@@ -139,26 +137,27 @@ const AboutUsV2: React.FC = () => {
             skewtext="Metrics"
             skewBg="bg-quinary"
             alignment="left"
+            textColor="text-text-dark"
             />
-            <a href="/contact.html" className="btn btn-secondary mx-auto md:mx-0 mt-5 xl:mt-15">
+            <a href="/contact.html" className="btn btn-secondary mx-auto md:mx-0 mt-5 xl:mt-13">
               Join Us
             </a>
           </header>
           <div className="xl:max-w-[628px] w-full grid grid-cols-1 md:grid-cols-2 gap-6 text-center xl:text-left">
-            <article className="px-10 py-15 rounded-4xl bg-dark xl:max-w-[302px]">
-              <h1 className="font-medium text-primary"><AnimatedCounter target={12}/>k+</h1>
+            <article className="px-9 py-13 rounded-4xl bg-dark xl:max-w-[302px]">
+              <h1 className="text-[80px] leading-23 font-medium text-primary"><AnimatedCounter target={12}/>k+</h1>
               <p >Successful Projects</p>
             </article>
-            <article className="px-10 py-15 rounded-4xl bg-dark xl:max-w-[302px]">
-              <h1 className="font-medium text-primary"><AnimatedCounter target={30}/>%</h1>
+            <article className="px-9 py-13 rounded-4xl bg-dark xl:max-w-[302px]">
+              <h1 className="text-[80px] leading-23 font-medium text-primary"><AnimatedCounter target={30}/>%</h1>
               <p >Efficiency Gains</p>
             </article>
-            <article className="px-10 py-15 rounded-4xl bg-dark xl:max-w-[302px]">
-              <h1 className="font-medium text-primary"><AnimatedCounter target={24}/>%</h1>
+            <article className="px-9 py-13 rounded-4xl bg-dark xl:max-w-[302px]">
+              <h1 className="text-[80px] leading-23 font-medium text-primary"><AnimatedCounter target={24}/>%</h1>
               <p >Contribution to AI Growth</p>
             </article>
-            <article className="px-10 py-15 rounded-4xl bg-dark xl:max-w-[302px]">
-              <h1 className="font-medium text-primary"><AnimatedCounter target={98}/>%</h1>
+            <article className="px-9 py-13 rounded-4xl bg-dark xl:max-w-[302px]">
+              <h1 className="text-[80px] leading-23 font-medium text-primary"><AnimatedCounter target={98}/>%</h1>
               <p>Client Satisfaction Rate</p>
             </article>
           </div>

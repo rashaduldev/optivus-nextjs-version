@@ -18,10 +18,10 @@ export default function IndustryCards() {
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   const expandedFlexes = [
-    "md:flex-[0_0_400px] lg:flex-[0_0_400px]",
-    "md:flex-[0_0_400px] lg:flex-[0_0_353.4px]",
-    "md:flex-[0_0_400px] lg:flex-[0_0_359.4px]",
-    "md:flex-[0_0_400px] lg:flex-[0_0_353.58px]",
+    "flex-[0_0_300px] sm:flex-[0_0_280px] md:flex-[0_0_400px] lg:flex-[0_0_400px]",
+    "flex-[0_0_300px] sm:flex-[0_0_280px] md:flex-[0_0_400px] lg:flex-[0_0_353.4px]",
+    "flex-[0_0_300px] sm:flex-[0_0_280px] md:flex-[0_0_400px] lg:flex-[0_0_359.4px]",
+    "flex-[0_0_300px] sm:flex-[0_0_280px] md:flex-[0_0_400px] lg:flex-[0_0_353.58px]",
   ];
   
   const defaultFlex = "md:flex-[1_1_285px]";
@@ -37,8 +37,8 @@ export default function IndustryCards() {
           description="Using machine learning to track usage patterns, our platform reduces energy overuse and improves operational sustainability."
         />
 
-        <div className="text-center lg:text-left w-full">
-          <Link href="services" className="btn btn-secondary mt-10 mb-10 md:mb-20">
+        <div className="text-center xl:text-left w-full">
+          <Link href="services" className="btn btn-secondary mt-10 mb-10 md:mb-18">
             View All Products
           </Link>
         </div>
@@ -52,7 +52,7 @@ export default function IndustryCards() {
               <div
                 key={index}
                 ref={(el) => { cardRefs.current[index] = el; }}
-                className={`card group relative rounded-[40px] overflow-hidden flex-shrink transition-all duration-700 ease-in-out bg-text-light w-full h-[180px] sm:h-[280px] md:h-[420px] lg:h-[650px]
+                className={`card group relative rounded-[40px] overflow-hidden flex-shrink transition-all duration-700 ease-in-out bg-text-light w-full h-[300px] sm:h-[280px] md:h-[420px] lg:h-[650px]
                   ${isActive ? expandedFlexes[index] : defaultFlex}`}
                 onMouseEnter={() => {
                   setHoveredIndex(index);
@@ -72,13 +72,13 @@ export default function IndustryCards() {
                     {card.tags.map((tag, i) => (
                       <span
                         key={i}
-                        className="inline-block py-1 px-4 rounded-full bg-text-light text-sm md:text-base flex-shrink-0"
+                        className="inline-block py-[4px] px-[16px] rounded-full bg-text-light text-sm flex-shrink-0"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                    <Link href="/services" className="shrink-0"><ArrowButton padding="p-8" /></Link>
+                    <Link href="/services" className="shrink-0"><ArrowButton padding="p-7" /></Link>
                   </div>
 
                   {/* Gradient Overlay */}
@@ -88,8 +88,8 @@ export default function IndustryCards() {
 
                   {/* Title & Subtitle */}
                   <div className="relative z-10 flex flex-col gap-2">
-                    <h4 className="font-medium text-text-dark tracking-[-1px]">{card.title}</h4>
-                    <p className="text-text-dark/[0.36] text-sm">{card.subtitle}</p>
+                    <h4 className="text-3xl font-medium text-text-dark tracking-[-1px]">{card.title}</h4>
+                    <p className="text-text-dark/[0.36] text-xs">{card.subtitle}</p>
                   </div>
                 </div>
               </div>

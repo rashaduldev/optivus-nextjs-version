@@ -47,27 +47,26 @@ const Industry: React.FC = () => {
           alignment="left"
           title="Industries we worked on"
           description="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
+          rotateY="skew-y-6"
         />
-        <div className="mt-8 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div className="mt-8 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
           {industries.map((industry, index) => (
             <article
               key={index}
-              className="rounded-4xl flex flex-col gap-6 border border-border p-8 shadow-md bg-dark"
+              className="rounded-4xl border border-border p-6 shadow-md bg-dark"
             >
-              <div>
                 <Image
                   width={60}
                   height={60}
                   src={industry.icon}
                   alt={industry.alt}
-                  className="w-[3.125vw] h-[3.125vw]"
+                  className="w-[60px] h-[60px]"
                 />
-              </div>
-              <div className="flex flex-col gap-4">
-                <h6 className="text-2xl leading-[34px] font-medium tracking-[-0.5px]">
+              <div className="mt-5">
+                <h6 className="text-xl leading-[34px] font-medium tracking-[-0.5px] mb-3">
                   {industry.title}
                 </h6>
-                <span className="md:max-w-sm md:mx-auto text-text">
+                <span className=" text-sm leading-6">
                   {industry.description}
                 </span>
               </div>

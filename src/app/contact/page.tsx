@@ -1,6 +1,6 @@
 import config from "@/config/config.json";
 import { getListPage } from "@/lib/contentParser";
-import PageHeader from "@/partials/PageHeader";
+import PageHeader from "@/components/PageHeader";
 import SeoMeta from "@/partials/SeoMeta";
 import { RegularPage } from "@/types";
 

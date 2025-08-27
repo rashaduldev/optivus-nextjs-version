@@ -28,7 +28,7 @@ const Header: React.FC = () => {
         children: [
           { name: "Home", url: "/" },
           { name: "About Us v1", url: "/about-us-v1" },
-          { name: "About Us v2", url: "/about-v2" },
+          { name: "About Us v2", url: "/about-us-v2" },
           { name: "Pricing Plan v1", url: "/pricing-v1" },
           { name: "Pricing Plan v2", url: "/pricing-v2" },
           { name: "Blog", url: "/blog" },
@@ -56,17 +56,16 @@ const Header: React.FC = () => {
         `}
     >
       <nav className="container flex items-center justify-between relative">
-        {/* Left: Logo + Nav Links */}
-        <div className="flex items-center gap-[70px]">
+        <div className="flex items-center gap-16">
           <Logo />
           {/* Desktop Menu */}
-          <ul className="hidden lg:flex lg:space-x-2 items-center">
+          <ul className="hidden lg:flex gap-[8px] items-center">
             {menu.main.map((menuItem, i) => (
               <li key={i} className="nav-item group relative">
                 {menuItem.hasChildren && menuItem.children?.length ? (
                   <>
                     <span
-                      className={`nav-link inline-flex items-center cursor-pointer ${
+                      className={`nav-link inline-flex items-center cursor-pointer text-sm ${
                         menuItem.children
                           .map((child) => child.url)
                           .includes(pathname)
@@ -82,9 +81,9 @@ const Header: React.FC = () => {
                         <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                       </svg>
                     </span>
-                    {/* Desktop Hover Dropdown */}
-                    <div className="hidden md:block absolute top-full left-0 mt-2 w-[740px] h-[232px] z-50 rounded-xl bg-dark p-8 text-text-light shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible cursor-default transition duration-300">
-                      <div className="flex flex-row gap-10">
+                    {/* Hover Dropdown */}
+                    <div className="hidden md:block absolute top-full left-0 mt-2 w-[730px] h-[232px] z-50 rounded-xl bg-dark p-7 text-text-light/[0.9] text-sm leading-6 invisible group-hover:opacity-100 group-hover:visible cursor-default duration-300">
+                      <div className="flex flex-row gap-8">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
                             {menuItem
@@ -93,7 +92,7 @@ const Header: React.FC = () => {
                                 <li key={j}>
                                   <Link
                                     href={child.url}
-                                    className={`hover:text-primary leading-7 transition ${
+                                    className={`hover:text-primary text-sm leading-6 transition ${
                                       pathname === child.url ? "active" : ""
                                     }`}
                                   >
@@ -118,7 +117,7 @@ const Header: React.FC = () => {
                 ) : (
                   <Link
                     href={menuItem.url}
-                    className={`nav-link block ${
+                    className={`nav-link block text-sm ${
                       pathname === menuItem.url ? "active" : ""
                     }`}
                   >
@@ -131,7 +130,7 @@ const Header: React.FC = () => {
         </div>
 
         {/* Right Side */}
-        <div className="flex items-center gap-4 relative z-40">
+        <div className="flex items-center gap-4 relative">
           <Link
             href="/get-template"
             className="btn btn-secondary hidden lg:inline-block"
@@ -139,7 +138,7 @@ const Header: React.FC = () => {
             Get This Template
           </Link>
           <button
-            className="lg:hidden text-2xl"
+            className="lg:hidden text-4xl text-text-light cursor-pointer"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
           >
@@ -149,8 +148,8 @@ const Header: React.FC = () => {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="fixed inset-0 lg:hidden bg-dark text-text-light z-30 flex flex-col p-10 overflow-y-auto">
-            <ul className="flex flex-col gap-6 text-lg">
+          <div className="fixed inset-0 lg:hidden bg-dark text-text-light z-30 flex flex-col top-22 p-9 mx-3 overflow-y-auto rounded-xl text-sm leading-6 h-fit">
+            <ul className="space-y-4">
               {menu.main.map((menuItem, i) =>
                 menuItem.hasChildren && menuItem.children ? (
                   menuItem.children.map((child, j) => (
@@ -177,14 +176,6 @@ const Header: React.FC = () => {
                 ),
               )}
             </ul>
-
-            <Link
-              href="/get-template"
-              className="btn btn-secondary mt-8"
-              onClick={() => setMobileOpen(false)}
-            >
-              Get This Template
-            </Link>
           </div>
         )}
       </nav>
