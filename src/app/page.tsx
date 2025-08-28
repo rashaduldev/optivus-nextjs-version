@@ -14,6 +14,8 @@ import TestimonialsSection from "@/partials/TestimonialsSection";
 
 const Home = () => {
   const homepage = getListPage("homepage/_index.md");
+  const testimonial = getListPage("sections/testimonial.md");
+  const calltoaction = getListPage("sections/call-to-action.md");
   const { frontmatter } = homepage;
   const { banner } = frontmatter;
 
@@ -27,10 +29,10 @@ const Home = () => {
       <Industry />
       <IndustryCards />
       <GettingStarted />
-      <TestimonialsSection />
+      <TestimonialsSection data={testimonial} />
       <BlogSection />
       <FAQSection />
-      <CallToAction />
+      <CallToAction data={calltoaction} />
     </>
   );
 };

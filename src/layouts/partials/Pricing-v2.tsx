@@ -3,12 +3,12 @@
 
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
-import BrandImagesSection from "@/components/BrandImagesSection";
-import MiddleSectionHeader from "@/components/MiddleSectionHeader";
-import PricingPlanV2 from "@/components/PricingPlanV2";
-import CallToAction from "@/components/CallToAction";
-
+import BrandSection from "./BrandSection";
+import SectionHeader from "@/components/SectionHeader";
+import CallToAction from "./Call-to-action";
+import { getListPage } from "@/lib/contentParser";
 export default function PricingPage() {
+  const calltoaction = getListPage("sections/call-to-action.md");
   return (
     <>
       <section className="section-sm pt-25 md:pt-45 relative overflow-hidden">
@@ -26,29 +26,31 @@ export default function PricingPage() {
           {/* Header */}
           <PageHeader
             title="Choose your plan"
-            subtitle="Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration"
-            skewText="Pricing plans"
-            skewRotate="rotate-3"
-            padding="px-10"
-            gap="gap-0"
+            description="Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration"
+            skewtext="Pricing plans"
+            rotateY="rotate-3"
             textColor="text-text-dark"
-            bgColor="bg-quinary"
+            skewBg="bg-quinary"
           />
 
           {/* Toggle Button */}
-          <div className="flex flex-col gap-[48px]" data-aos="fade-up" data-aos-duration="1000">
+          <div
+            className="flex flex-col gap-[48px]"
+            data-aos="fade-up"
+            data-aos-duration="1000"
+          >
             <div className="row justify-center">
               <div className="lg:col-7 md:col-9 text-center">
                 <div className="p-3 bg-dark max-w-[310px] mx-auto flex items-center justify-center gap-3 text-center rounded-xl">
                   <button
                     id="monthlyBtn"
-                    className="toggle-btn bg-primary text-text-dark cursor-pointer font-medium rounded-md transition py-2 px-6"
+                    className=" bg-primary text-text-dark cursor-pointer font-medium rounded-md transition py-2 px-6"
                   >
                     Monthly
                   </button>
                   <button
                     id="annuallyBtn"
-                    className="toggle-btn bg-transparent text-text-light cursor-pointer font-medium rounded-lg transition py-2 px-5"
+                    className=" bg-transparent text-text-light cursor-pointer font-medium rounded-lg transition py-2 px-5"
                   >
                     Annually (-25%)
                   </button>
@@ -68,12 +70,16 @@ export default function PricingPage() {
                   <div className="flex flex-col gap-2">
                     <h5>Starter Plan</h5>
                     <p className="text-default sm">
-                      Perfect for small businesses and startups taking their first steps in AI.
+                      Perfect for small businesses and startups taking their
+                      first steps in AI.
                     </p>
                   </div>
                   <div className="h3 flex items-end gap-1">
                     <div className="pl-2 font-inherit text-inherit">
-                      $<span className="price h3" data-base="249">249</span>
+                      $
+                      <span className="price h3" data-base="249">
+                        249
+                      </span>
                     </div>
                     <p className="text-default font-normal">/ per month</p>
                   </div>
@@ -83,7 +89,12 @@ export default function PricingPage() {
                 </a>
                 <ul className="flex flex-col gap-4">
                   <li className="flex items-center gap-2 span">
-                    <Image src="/images/Plus.svg" width={20} height={20} alt="" />
+                    <Image
+                      src="/images/Plus.svg"
+                      width={20}
+                      height={20}
+                      alt=""
+                    />
                     Access to core AI tools
                   </li>
                   {/* repeat other list items... */}
@@ -97,29 +108,33 @@ export default function PricingPage() {
       </section>
 
       {/* Trusted Clients */}
-      <p className="text-center text-default">Trusted by thousands of clients worldwide</p>
+      <p className="text-center text-default">
+        Trusted by thousands of clients worldwide
+      </p>
 
       {/* Brand Images */}
-      <BrandImagesSection paddingB="pb-[16px]" paddingT="pt-[50px]" />
+      <BrandSection paddingB="pb-[16px]" paddingT="pt-[50px]" />
 
       {/* Compare Plans */}
       <section className="section-sm">
-        <div className="container flex flex-col gap-20" data-aos="fade-up" data-aos-duration="1000">
-          <MiddleSectionHeader
+        <div
+          className="container flex flex-col gap-20"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
+          <SectionHeader
             title="Compare our pricing plans"
-            subtitle="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
-            skewText="Compare"
-            skewRotate="rotate-6"
-            maxW="max-w-[590px]"
-            padding="px-8"
-            bgColor="bg-secondary"
+            description="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
+            skewtext="Compare"
+            rotateY="rotate-6"
+            skewBg="bg-secondary"
           />
-          <PricingPlanV2 />
+          {/* <PricingPlanV2 /> */}
         </div>
       </section>
 
       {/* CTA */}
-      <CallToAction />
+      <CallToAction data={calltoaction} />
     </>
   );
 }

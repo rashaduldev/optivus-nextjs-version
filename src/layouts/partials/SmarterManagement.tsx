@@ -68,9 +68,9 @@ const SmarterManagement: React.FC = () => {
               <Image
                 src="/images/smarter.avif"
                 alt="Green Tree"
-                width={420}
-                height={400}
-                className="w-full h-auto object-cover rounded-3xl"
+                width={418}
+                height={398}
+                className="object-cover rounded-3xl"
                 priority
               />
 
@@ -121,6 +121,7 @@ const SmarterManagement: React.FC = () => {
                 <Image
                   src="/images/icons/world.svg"
                   alt="World icon"
+                  className="w-[25px] h-[25px]"
                   height={24}
                   width={24}
                 />
@@ -142,6 +143,7 @@ const SmarterManagement: React.FC = () => {
                 <Image
                   src="/images/icons/king.svg"
                   alt="Crown icon"
+                  className="w-[25px] h-[25px]"
                   height={24}
                   width={24}
                 />

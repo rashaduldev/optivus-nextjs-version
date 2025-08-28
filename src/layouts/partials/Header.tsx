@@ -7,11 +7,13 @@ import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
+import menu from "@/config/menu.json";
 
 const Header: React.FC = () => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+   const { main }: { main: INavigationLink[] } = menu;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -19,35 +21,6 @@ const Header: React.FC = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const menu: { main: INavigationLink[] } = {
-    main: [
-      {
-        name: "All Pages",
-        url: "",
-        hasChildren: true,
-        children: [
-          { name: "Home", url: "/" },
-          { name: "About Us v1", url: "/about-us-v1" },
-          { name: "About Us v2", url: "/about-us-v2" },
-          { name: "Pricing Plan v1", url: "/pricing-v1" },
-          { name: "Pricing Plan v2", url: "/pricing-v2" },
-          { name: "Blog", url: "/blog" },
-          { name: "Blog Details", url: "/blog-details" },
-          { name: "Services", url: "/services" },
-          { name: "Team", url: "/team" },
-          { name: "How It Works", url: "/how-it-works" },
-          { name: "Contact Us", url: "/contact" },
-          { name: "Reviews", url: "/reviews" },
-          { name: "Terms", url: "/terms-conditions" },
-          { name: "Privacy Policy", url: "/privacy-policy" },
-          { name: "404", url: "/404" },
-        ],
-      },
-      { name: "Pricing", url: "/pricing" },
-      { name: "Services", url: "/services" },
-      { name: "Reviews", url: "/reviews" },
-    ],
-  };
 
   return (
     <header
@@ -60,20 +33,20 @@ const Header: React.FC = () => {
           <Logo />
           {/* Desktop Menu */}
           <ul className="hidden lg:flex gap-[8px] items-center">
-            {menu.main.map((menuItem, i) => (
+            {main.map((menu, i) => (
               <li key={i} className="nav-item group relative">
-                {menuItem.hasChildren && menuItem.children?.length ? (
+                {menu.hasChildren && menu.children?.length ? (
                   <>
                     <span
                       className={`nav-link inline-flex items-center cursor-pointer text-sm ${
-                        menuItem.children
+                        menu.children
                           .map((child) => child.url)
                           .includes(pathname)
                           ? "active"
                           : ""
                       }`}
                     >
-                      {menuItem.name}
+                      {menu.name}
                       <svg
                         className="h-4 w-4 fill-current ml-2 transition-transform duration-300 ease-in-out group-hover:rotate-180"
                         viewBox="0 0 20 20"
@@ -86,7 +59,7 @@ const Header: React.FC = () => {
                       <div className="flex flex-row gap-8">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
-                            {menuItem
+                            {menu
                               .children!.slice(col * 5, col * 5 + 5)
                               .map((child, j) => (
                                 <li key={j}>
@@ -114,16 +87,18 @@ const Header: React.FC = () => {
                       </div>
                     </div>
                   </>
-                ) : (
+                ) :menu.url ?  (
                   <Link
-                    href={menuItem.url}
+                  key={i}
+                  href={menu.url}
                     className={`nav-link block text-sm ${
-                      pathname === menuItem.url ? "active" : ""
+                      pathname === menu.url ? "active" : ""
                     }`}
                   >
-                    {menuItem.name}
+                    {menu.name}
                   </Link>
-                )}
+                ):("")
+                }
               </li>
             ))}
           </ul>
@@ -163,17 +138,17 @@ const Header: React.FC = () => {
                       </Link>
                     </li>
                   ))
-                ) : (
+                ) :menuItem.url ?  (
                   <li key={i}>
                     <Link
-                      href={menuItem.url}
+                      href={menuItem.url} 
                       className="hover:text-primary"
                       onClick={() => setMobileOpen(false)}
                     >
-                      {menuItem.name}
+                       {menuItem.name}
                     </Link>
                   </li>
-                ),
+                ):(""),
               )}
             </ul>
           </div>

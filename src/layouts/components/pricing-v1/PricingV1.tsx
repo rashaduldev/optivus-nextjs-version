@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import PageHeader from "../PageHeader";
 
 const plans = [
   {
@@ -46,47 +47,39 @@ const plans = [
   },
 ];
 
-export default function PricingSection() {
+export default function PricingV1() {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
 
   return (
-    <section className="section-sm pt-25 md:pt-45 relative overflow-hidden">
-      {/* Background */}
-      <div
-        className="absolute top-0 inset-0 w-full h-[70%] bg-cover bg-center animate-horizontal-expand origin-center -z-10"
-        style={{ backgroundImage: "url('/images/banner.svg')" }}
-      />
-
-      {/* Glow Layers */}
-      <div className="glow-layer left-1/2 -top-20"></div>
-      <div className="glow-layer left-[10%] top-0"></div>
-      <div className="glow-layer -right-[20%] top-[30%]"></div>
-
-      <div className="container flex flex-col items-center gap-[40px]">
+    <section className="section-sm pt-25 md:pt-45 pb-0 relative overflow-hidden">
+      <div className="container">
         {/* Section Header */}
-        <header className="text-center">
-          <h2 className="text-3xl font-bold">Choose your plan</h2>
-          <p className="max-w-2xl mx-auto text-default opacity-90">
-            Join hundreds of companies who've doubled their efficiency while cutting costs by 40%
-            through smart AI integration
-          </p>
+        <header className="text-center mb-10">
+          <PageHeader 
+          skewtext="Pricing"
+          skewBg="bg-secondary"
+          alignment="center"
+          textColor="text-text-dark"
+          title="Choose your plan"
+          description="Join hundreds of companies who have doubled their efficiency while cutting costs by 40% through smart AI integration"
+          />
         </header>
 
         {/* Toggle */}
-        <nav className="p-3 bg-dark max-w-[310px] mx-auto flex items-center justify-center gap-3 rounded-xl">
+        <nav className="p-2 bg-dark inline-flex justify-center w-fit mx-auto items-center gap-2 mb-11 rounded-xl">
           <button
             onClick={() => setBilling("monthly")}
-            className={`toggle-btn ${
+            className={`text-sm leading-6 ${
               billing === "monthly"
                 ? "bg-primary text-text-dark"
                 : "bg-transparent text-text-light"
-            } cursor-pointer font-medium rounded-md py-2 px-5`}
+            } cursor-pointer font-medium rounded-md py-2 px-6`}
           >
             Monthly
           </button>
           <button
             onClick={() => setBilling("yearly")}
-            className={`toggle-btn ${
+            className={`text-sm leading-6 ${
               billing === "yearly"
                 ? "bg-primary text-text-dark"
                 : "bg-transparent text-text-light"
@@ -101,42 +94,41 @@ export default function PricingSection() {
           {plans.map((plan) => (
             <article
               key={plan.name}
-              className="bg-dark rounded-4xl p-10 flex flex-col gap-12 relative"
+              className="bg-dark rounded-4xl p-10 relative"
             >
-              <header className="flex flex-col gap-8">
-                <div>
-                  <h5 className="text-lg font-semibold">{plan.name}</h5>
-                  <p className="sm text-default opacity-90">{plan.desc}</p>
-                </div>
-                <h3 className="flex items-end gap-1">
-                  <span className="pl-2 text-3xl font-bold">
+              <header>
+                  <h5 className="text-xl font-semibold mb-2">{plan.name}</h5>
+                  <p className="text-xs/[0.9] leading-5">{plan.desc}</p>
+                <h3 className="flex items-end gap-1 text-base mt-7">
+                  <span className="h3 leading-13">
                     ${billing === "yearly" ? plan.price * 12 * 0.75 : plan.price}
                   </span>
-                  <span className="text-default font-normal">
+                  <span className="leading-7 text-text">
                     / {billing === "yearly" ? "per year" : "per month"}
                   </span>
                 </h3>
               </header>
               {plan.popular && (
-                <span className="absolute right-10 px-3 py-[2px] bg-tertiary rounded-full text-sm font-medium text-text-dark">
+                <span className="absolute top-6 right-10 px-3 py-[2px] bg-tertiary rounded-full text-sm font-medium text-text-dark">
                   Popular
                 </span>
               )}
-              <ul className="flex flex-col gap-4">
+              <ul className="space-y-4 my-11">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2">
+                  <li key={f} className="flex items-center gap-2 text-sm leading-6 text-text-light/[0.9]">
                     <Image src="/images/Plus.svg" alt="plus" width={16} height={16} />
                     {f}
                   </li>
                 ))}
               </ul>
-              <Link href="/contact" className="btn-primary w-full text-center">
+              <Link href="/contact" className="btn btn-primary w-full text-center">
                 Select plan
               </Link>
             </article>
           ))}
         </div>
-      </div>
+     
+        </div>
     </section>
   );
 }

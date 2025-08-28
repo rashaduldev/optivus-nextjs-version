@@ -1,8 +1,70 @@
 "use client";
-
 import AnimatedCounter from "@/components/AnimatedCounter";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+const aboutData = {
+  chartCard: {
+    subtitle: "Real-time analytics",
+    title: "AI market is expected to grow by",
+    counter: 59,
+    unit: "%",
+    year: 2025,
+    image: {
+      src: "/images/30B.svg",
+      alt: "Bar chart showing AI market growth projection",
+      width: 600,
+      height: 400,
+    },
+  },
+  faceScanCard: {
+    image: {
+      src: "/images/ai-face.avif",
+      alt: "AI face detection visualization",
+      width: 400,
+      height: 578,
+    },
+    overlay: {
+      src: "/images/ai-face-dot.svg",
+      alt: "AI scanning dots overlay",
+      width: 260,
+      height: 500,
+    },
+    caption: {
+      counter: 100,
+      unit: "%",
+      text: "Face has been Matched",
+    },
+    bottom: {
+      title: "AI Face Detection",
+      subtitle: "Identity Verification",
+    },
+  },
+  successCard: {
+    title: "With a",
+    counter: 75,
+    unit: "%",
+    description:
+      "project success rate, Optivus redefining the possibilities of AI in every industry.",
+    sections: [
+      {
+        label: "Succeed",
+        value: 63,
+        color: "bg-tertiary",
+      },
+      {
+        label: "In Progress",
+        value: 24,
+        color: "bg-secondary",
+      },
+      {
+        label: "Failed",
+        value: 13,
+        color: "bg-text",
+      },
+    ],
+  },
+};
+
 
 const AboutMe: React.FC = () => {
   const scanLightRef = useRef<HTMLDivElement>(null);
@@ -53,23 +115,22 @@ const AboutMe: React.FC = () => {
         >
           <div className="w-full px-6 md:px-8 pt-3 mx-auto">
             <p className="text-text-light opacity-60 text-xs leading-5">
-              Real-time analytics
+              {aboutData.chartCard.subtitle}
             </p>
             <p className="text-text-light text-xl leading-8 font-medium tracking-[-0.5px]">
-              AI market is expected to grow by{" "}
-              <AnimatedCounter target={59} className="text-primary" />
-              % in 2025
+              {aboutData.chartCard.title}{" "}
+              <AnimatedCounter
+                target={aboutData.chartCard.counter}
+                className="text-primary"
+              />
+              {aboutData.chartCard.unit} in {aboutData.chartCard.year}
             </p>
           </div>
 
           <figure className="w-full">
-            <Image
-              src="/images/30B.svg"
-              alt="Bar chart showing AI market growth projection"
-              width={600}
-              height={400}
-              className="w-full h-auto object-cover object-center"
-            />
+            <Image {...aboutData.chartCard.image}
+            alt="chart-card image"
+            className="w-full h-auto object-cover object-center" />
           </figure>
         </article>
 
@@ -79,54 +140,42 @@ const AboutMe: React.FC = () => {
           aria-label="AI Face Detection"
         >
           <figure className="relative h-full w-full">
-            <Image
-              src="/images/ai-face.avif"
-              alt="AI face detection visualization"
-              width={400}
-              height={578}
-              className="w-full h-full object-cover"
-              priority
-            />
+            <Image {...aboutData.faceScanCard.image} 
+            alt="card-scan image"
+            className="w-full h-full object-cover" priority />
 
-            {/* Face Match Caption */}
             <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-[260px] text-center">
               <div className="flex items-center gap-2">
                 <h4 className="text-[28px] font-extrabold tracking-[-1px] text-text-dark">
-                  <AnimatedCounter target={100} />
-                  <span className="italic">%</span>
+                  <AnimatedCounter target={aboutData.faceScanCard.caption.counter} />
+                  <span className="italic">{aboutData.faceScanCard.caption.unit}</span>
                 </h4>
                 <p className="text-[12px] text-text-dark/[0.6] leading-[14px] text-left">
-                  Face has been Matched
+                  {aboutData.faceScanCard.caption.text}
                 </p>
               </div>
             </figcaption>
           </figure>
 
-          {/* Overlay Dots */}
-          <Image
-            src="/images/ai-face-dot.svg"
-            alt="AI scanning dots overlay"
-            width={260}
-            height={500}
-            className="absolute top-18 left-1/2 -translate-x-1/2 z-10 pointer-events-none h-[60%] sm:h-[70%] md:h-[60%] lg:h-[70%] xl:h-[60%] object-cover"
-          />
+          <Image {...aboutData.faceScanCard.overlay} 
+          alt="scan image"
+          width={500}
+          height={500}
+          className="absolute top-18 left-1/2 -translate-x-1/2 z-10 pointer-events-none h-[60%] sm:h-[70%] md:h-[60%] lg:h-[70%] xl:h-[60%] object-cover" />
 
-          {/* Scanning Light */}
           <div
             ref={scanLightRef}
-            id="scan-light"
             className="absolute bg-primary bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl z-20 pointer-events-none"
             aria-hidden="true"
           ></div>
 
-          {/* Bottom Label */}
           <div className="absolute bottom-3 left-0 w-full flex justify-center items-end pb-4">
             <div className="w-[240px] ml-14 text-left">
               <h5 className="text-text-dark text-2xl leading-[34px] font-medium">
-                AI Face Detection
+                {aboutData.faceScanCard.bottom.title}
               </h5>
               <p className="text-sm text-text-dark opacity-60">
-                Identity Verification
+                {aboutData.faceScanCard.bottom.subtitle}
               </p>
             </div>
           </div>
@@ -139,58 +188,34 @@ const AboutMe: React.FC = () => {
         aria-label="Project Success Rate"
       >
         <h5 className="w-full lg:max-w-[541px] text-xl leading-8">
-          With a{" "}
+          {aboutData.successCard.title}{" "}
           <span className="text-primary">
-            <AnimatedCounter target={75} />
+            <AnimatedCounter target={aboutData.successCard.counter} />
           </span>
-          % project success rate, Optivus redefining the possibilities of AI in
-          every industry.
+          {aboutData.successCard.unit} {aboutData.successCard.description}
         </h5>
 
         <div className="mt-8">
-          <p className="text-lg leading-8 font-medium mb-6 text-text-light">Our Success Rate</p>
+          <p className="text-lg leading-8 font-medium mb-6 text-text-light">
+            Our Success Rate
+          </p>
           <div className="flex w-full gap-1">
-            {/* Succeed */}
-            <div className="px-1 relative border-l border-text/50 border-dashed w-1/2">
-              <div className="mb-6">
-                <span className="text-xs leading-5 font-light">Succeed</span>
-                <h5 className="text-3xl">
-                  <AnimatedCounter target={63} />%
-                </h5>
+            {aboutData.successCard.sections.map((section, i) => (
+              <div key={i} className="px-1 relative border-l border-text/50 border-dashed w-full">
+                <div className="mb-6">
+                  <span className="text-xs leading-5 font-light">
+                    {section.label}
+                  </span>
+                  <h5 className="text-3xl">
+                    <AnimatedCounter target={section.value} />%
+                  </h5>
+                </div>
+                <div className="relative">
+                  <div className={`w-full h-10 ${section.color} rounded-xl`}></div>
+                  <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[8px]"></div>
+                </div>
               </div>
-              <div className="relative">
-                <div className="w-full h-10 bg-tertiary rounded-xl"></div>
-                <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[8px]"></div>
-              </div>
-            </div>
-
-            {/* In Progress */}
-            <div className="px-1 relative border-l border-text/50 border-dashed w-1/3">
-              <div className="mb-6">
-                <span className="text-xs leading-5 font-light">In Progress</span>
-                <h5 className="text-3xl">
-                  <AnimatedCounter target={24} />%
-                </h5>
-              </div>
-              <div className="relative">
-                <div className="w-full h-10 bg-secondary rounded-xl"></div>
-                <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[10px]"></div>
-              </div>
-            </div>
-
-            {/* Failed */}
-            <div className="px-1 relative border-l border-text/50 border-dashed w-1/5">
-              <div className="mb-6">
-                <span className="text-xs leading-5 font-light">Failed</span>
-                <h5 className="text-3xl">
-                  <AnimatedCounter target={13} />%
-                </h5>
-              </div>
-              <div className="relative">
-                <div className="w-full h-10 bg-text rounded-xl "></div>
-                <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[10px]"></div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </article>

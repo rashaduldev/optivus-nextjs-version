@@ -1,16 +1,10 @@
 "use client";
-
 import { useEffect, useState } from "react";
-import AnimatedCounter from "@/components/AnimatedCounter";
 import { markdownify } from "@/lib/utils/textConverter";
-import { Button } from "@/types";
+import { BannerProps } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
 import { IoPlayCircleOutline } from "react-icons/io5";
-
-type BannerProps = {
-  banner: { title: string; image: string; content?: string; button?: Button };
-};
 
 const Banner = ({ banner }: BannerProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -61,15 +55,15 @@ useEffect(() => {
         <aside className="bg-dark/70 border-border border-[1px] rounded-lg py-[12px] px-[16px] inline-flex items-center gap-5">
           <Image
             className="w-[21px] h-[28px]"
-            src="images/medel.svg"
+            src={banner.productImage}
             width={100}
             height={100}
             alt="medel-svg"
             style={{ filter: "drop-shadow(0 0 10px quinary)" }}
           />
           <div className="text-start text-text">
-            <p className="text-[10px] leading-4 font-bold">Product Hunt</p>
-            <p className="font-medium text-sm leading-6">#1 Product of the Day</p>
+            <p className="text-[10px] leading-4 font-bold">{banner.productT}</p>
+            <p className="font-medium text-sm leading-6">{banner.productD}</p>
           </div>
         </aside>
       </div>
@@ -80,10 +74,7 @@ useEffect(() => {
               className="mb-4 text-h2 lg:text-[116px] font-medium lg:leading-[116px] tracking-[-2px]"
               dangerouslySetInnerHTML={markdownify(banner.title)}
             />
-            <p className="mb-8 text-lg leading-7 max-w-[574px] mx-auto tracking-[-0.5]">
-              Join hundreds of companies who have doubled their efficiency while cutting costs by{" "}
-              <AnimatedCounter target={40} />% through smart AI integration.
-            </p>
+            <p className="mb-8 text-lg leading-7 max-w-[574px] mx-auto tracking-[-0.5]" dangerouslySetInnerHTML={markdownify(banner.content ?? "")}/>
 
             {banner.button?.enable && (
               <div className="flex gap-5 justify-center">
@@ -93,14 +84,14 @@ useEffect(() => {
                   target={banner.button!.link.startsWith("http") ? "_blank" : "_self"}
                   rel="noopener"
                 >
-                  {banner.button!.btn1}
+                  {banner.button!.btngetstarted}
                 </Link>
                 <button
                   onClick={() => setIsModalOpen(true)}
                   className="cursor-pointer text-text-light flex items-center gap-2 leading-7"
                 >
                   <IoPlayCircleOutline />
-                  Watch your video
+                  {banner.button!.btnvedio}
                 </button>
               </div>
             )}

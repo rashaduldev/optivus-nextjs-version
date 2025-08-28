@@ -1,50 +1,33 @@
 {
   "main": [
+    {"img":"/images/header.avif"},
     {
       "name": "All Pages",
       "url": "",
-       "hasChildren": true,
+      "hasChildren": true,
       "children": [
-        {
-          "name": "Pricing",
-          "url": "/pricing"
-        },
-        {
-          "name": "Services",
-          "url": "/services"
-        },
-        {
-          "name": "Reviews",
-          "url": "/reviews"
-        },
-        {
-          "name": "Categories",
-          "url": "/categories"
-        },
-        {
-          "name": "Tags",
-          "url": "/tags"
-        },
-        {
-          "name": "404 Page",
-          "url": "/404"
-        }
+        { "name": "Home", "url": "/" },
+        { "name": "About Us v1", "url": "/about-us-v1" },
+        { "name": "About Us v2", "url": "/about-us-v2" },
+        { "name": "Pricing Plan v1", "url": "/pricing-v1" },
+        { "name": "Pricing Plan v2", "url": "/pricing-v2" },
+        { "name": "Blog", "url": "/blog" },
+        { "name": "Blog Details", "url": "/blog-details" },
+        { "name": "Services", "url": "/services" },
+        { "name": "Team", "url": "/team" },
+        { "name": "How It Works", "url": "/how-it-works" },
+        { "name": "Contact Us", "url": "/contact" },
+        { "name": "Reviews", "url": "/reviews" },
+        { "name": "Terms", "url": "/terms-conditions" },
+        { "name": "Privacy Policy", "url": "/privacy-policy" },
+        { "name": "404", "url": "/404" }
       ]
     },
-    {
-      "name": "Pricing",
-      "url": "/pricing"
-    },
-    {
-      "name": "Services",
-      "url": "/services"
-    },
-    {
-      "name": "Reviews",
-      "url": "/reviews"
-    }
+    { "name": "Pricing", "url": "/pricing" },
+    { "name": "Services", "url": "/services" },
+    { "name": "Reviews", "url": "/reviews" }
   ],
-  "footer": [
+  "footer": [ 
     {
       "name": "Elements",
       "url": "/elements"

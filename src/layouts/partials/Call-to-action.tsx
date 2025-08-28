@@ -1,8 +1,13 @@
 import AnimatedCounter from "@/components/AnimatedCounter";
+import { Call_to_action } from "@/types";
 import Link from "next/link";
 import React from "react";
-
-const CallToAction: React.FC = () => {
+interface PageData {
+  frontmatter: Call_to_action;
+}
+const CallToAction = ({ data }: { data: PageData }) => {
+  console.log(data.frontmatter);
+  
   return (
     <section className="section-sm xl:pb-[120px]">
       <style>
@@ -33,18 +38,17 @@ const CallToAction: React.FC = () => {
           {/* Left Content */}
           <div className="max-w-[500px] text-center lg:text-left">
               <h4 className="lg:tracking-[-1.5px] mb-4">
-                Ready to transform your business with AI?
+                {data.frontmatter.title}
               </h4>
               <p className="mb-6">
-                Discover how Optivus can help you drive innovation, streamline
-                operations, and achieve your goals.
+               {data.frontmatter.description}
               </p>
             <Link
               className="btn btn-primary mx-auto lg:mx-0 w-fit"
               rel="noopener noreferrer"
               href="/pricing"
             >
-              Get Started Now
+              {data.frontmatter.button.label}
             </Link>
           </div>
 

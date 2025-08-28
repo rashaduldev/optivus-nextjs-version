@@ -1,12 +1,14 @@
 "use client";
-
 import BrandSection from "./BrandSection";
 import CallToAction from "./Call-to-action";
 import FAQSection from "./FAQSection";
 import PageHeader from "../components/PageHeader";
 import TestimonialsSection from "./TestimonialsSection";
+import { getListPage } from "@/lib/contentParser";
 
 const PricingPage: React.FC = () => {
+  const calltoaction = getListPage("sections/call-to-action.md");
+  const testimonial = getListPage("sections/testimonial.md");
   return (
     <div className="overflow-hidden">
       {/* Pricing Banner */}
@@ -21,16 +23,17 @@ const PricingPage: React.FC = () => {
         <div className="glow-layer left-[10%] top-0"></div>
         <div className="glow-layer -right-[20%] top-[30%]"></div>
 
-        <div className="container flex flex-col items-center gap-[40px]" data-aos="fade-up" data-aos-duration="1000">
+        <div
+          className="container flex flex-col items-center gap-[40px]"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
           {/* Section Header */}
           <header className="text-center">
             <PageHeader
               title="Choose your plan"
               description="Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration"
               skewtext="Pricing plans"
-              // skewRotate="rotate-3"
-              // padding="px-10"
-              // gap="gap-0"
               textColor="text-text-dark"
               skewBg="bg-quinary"
             />
@@ -41,16 +44,13 @@ const PricingPage: React.FC = () => {
             aria-label="Pricing Plan Switch"
             className="p-3 bg-dark max-w-[310px] mx-auto flex items-center justify-center gap-3 rounded-xl"
           >
-            <button className="toggle-btn bg-primary text-text-dark cursor-pointer font-medium rounded-md leading-7 transition py-2 px-5">
+            <button className=" bg-primary text-text-dark cursor-pointer font-medium rounded-md leading-7 transition py-2 px-5">
               Monthly
             </button>
-            <button className="toggle-btn bg-transparent text-text-light cursor-pointer font-medium rounded-lg leading-7 transition py-2 px-6">
+            <button className=" bg-transparent text-text-light cursor-pointer font-medium rounded-lg leading-7 transition py-2 px-6">
               Annually (-25%)
             </button>
           </nav>
-
-          {/* Pricing Plans */}
-          {/* <PricingPlans /> */}
         </div>
       </section>
 
@@ -60,11 +60,16 @@ const PricingPage: React.FC = () => {
       {/* Startup Boost Plan */}
       <section className="px-[30px] pt-16 xl:pt-[90px]">
         <div className="container">
-          <div data-aos="fade-up" data-aos-duration="1000" className="text-center">
+          <div
+            data-aos="fade-up"
+            data-aos-duration="1000"
+            className="text-center"
+          >
             <header className="mb-6">
               <h4 className="mb-4">Startup Boost Plan: Free for first year</h4>
               <p className="max-w-[545px] mx-auto text-default opacity-[0.9]">
-                Designed exclusively for startups less than 1 year old to help them kickstart their AI journey.
+                Designed exclusively for startups less than 1 year old to help
+                them kickstart their AI journey.
               </p>
             </header>
             <a href="pricing.html" className="btn-secondary">
@@ -86,24 +91,18 @@ const PricingPage: React.FC = () => {
             padding="px-8"
             bgColor="bg-secondary"
           /> */}
-          <div className="mt-10 xl:mt-18">
-            {/* <PricingPlans compare /> */}
-          </div>
+          <div className="mt-10 xl:mt-18">{/* <PricingPlans compare /> */}</div>
         </div>
       </section>
 
       {/* Testimonials */}
-      <TestimonialsSection />
+      <TestimonialsSection data={testimonial} />
 
       {/* FAQ */}
-      <FAQSection
-        // textColor="text-text-light"
-        // title="Answers to common queries about Optivus"
-        // gap="gap-5 md:gap-10 xl:gap-20"
-      />
+      <FAQSection />
 
       {/* Call to Action */}
-      <CallToAction />
+      <CallToAction data={calltoaction} />
     </div>
   );
 };

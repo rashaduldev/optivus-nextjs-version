@@ -3,17 +3,43 @@
 banner:
   title: "Work Smarter, Not Harder"
   content: "Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration."
-  image: "/images/banner.png"
+  productImage: "/images/medel.svg"
+  productT: "Product Hunt"
+  productD: "#1 Product of the Day"
   button:
     enable: true
-    btn1: "Get Started Now"
-    btn2: "Watch our video"
+    btngetstarted: "Get Started Now"
+    btnvedio: "Watch our video"
     link: "https://github.com/zeon-studio/nextplate"
 
 # Features
 # ABout Me
 aboutme:
+  firstcard:
+    spantext: "AI market is expected to grow by 59% in 2025"
+    title: "AI market is expected to grow by 59% in 2025"
+    img: "/images/30B.svg"
+
+  secondcard:
+    parsent: "100%"
+    spantext: "Face has been Matched"
+    title: "AI Face Detection"
+    description: "Identity Verification"
     
+  thirdcard:
+    title: "With a 75% project success rate, Optivus redefining the possibilities of AI in every industry"
+    successP: "Our Success Rate"
+    success:
+      text: "Succeed"
+      parsent: "63%"
+    inProgress:
+      text: "In Progress"
+      parsent: "24%"
+    failed:
+      text: "Failed"
+      parsent: "13%"
+#aboutme end
+
 features:
   - title: "What's Included in Nextplate"
     image: "/images/service-1.png"

@@ -1,10 +1,22 @@
+export type BannerProps = {
+  banner: 
+  { title: string; 
+    productImage: string; 
+    content?: string; 
+    button?: Button ;
+    productT?:string;
+    productD?:string;
+  };
+};
+
 export type Testimonial = {
   stars: number;
   title: string;
-  subtitle: string;
-  img: string;
+  description: string;
+  avatar: string;
   name: string;
-  role: string;
+  designation: string;
+  content:string
 };
 export interface BlogCard {
   id: number;
@@ -25,12 +37,22 @@ export interface IChildNavigationLink {
   url: string;
 }
 
-export interface INavigationLink {
-  name: string;
-  url: string;
-  hasChildren?: boolean;
-  children?: IChildNavigationLink[];
-}
+export type INavigationLink =
+  | {
+      img: string;      
+      name?: string;
+      url?: string;
+      hasChildren?: never;
+      children?: never;
+    }
+  | {
+      name: string;  
+      url: string;
+      hasChildren?: boolean;
+      children?: IChildNavigationLink[];
+      img?: string;
+    };
+
 export interface IndustryCard {
   title: string;
   description: string;
@@ -123,7 +145,8 @@ export type Call_to_action = {
 
 export type Button = {
   enable: boolean;
-  btn1: string;
-  btn2: string;
+  label: string;
+  btnvedio: string;
   link: string;
+  btngetstarted:string
 };

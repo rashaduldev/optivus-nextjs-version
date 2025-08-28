@@ -1,7 +1,7 @@
 "use client";
 import { TeamMember } from "@/types";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const teamMembers: TeamMember[] = [
   { name: "Floyd Miles", role: "Web Designer", img: "/images/team/team-1.avif" },
@@ -15,13 +15,28 @@ const teamMembers: TeamMember[] = [
 ];
 
 const Team: React.FC = () => {
+   const [visibleCount, setVisibleCount] = useState(8);
+
+   useEffect(()=>{
+    const handleResize=()=>{
+      const teamid=document.getElementById("teamSection");
+      if (teamid) {
+        visibleCount;
+      }else{
+        setVisibleCount(8); 
+      }
+    };
+    handleResize();
+    window.addEventListener("resize",handleResize);
+    return ()=> window.removeEventListener("resize",handleResize);
+   },[visibleCount])
   return (
-    <div
+    <div id="teamSection"
       className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
       data-aos="fade-up"
       data-aos-duration="1000"
     >
-      {teamMembers.map((member, idx) => (
+      {teamMembers.slice(0,visibleCount).map((member, idx) => (
         <div
           key={idx}
           className="relative flex-1 w-full xl:max-w-[302px] h-[400px] rounded-3xl overflow-hidden team-card group"

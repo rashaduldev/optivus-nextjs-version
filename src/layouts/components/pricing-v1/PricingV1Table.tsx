@@ -1,14 +1,40 @@
-// components/PricingComparisonTable.tsx
 "use client";
-
+import BrandSection from "@/partials/BrandSection";
 import Image from "next/image";
-import React from "react";
+import Link from "next/link";
+import SectionHeader from "../SectionHeader";
 
-const PricingComparisonTable: React.FC = () => {
+const PricingV1Table: React.FC = () => {
   return (
-    <>
+    <section className=""> 
+    <BrandSection/>
+   <div className="">
+        <div>
+        
+        <div className="text-center pt-5 px-6">
+          <h4 className="text-[36px leading-9">Startup Boost Plan: Free for first year</h4>
+          <p className="mt-3 mb-5 max-w-[545px] mx-auto">Designed exclusively for startups less than 1 year old to help them kickstart their AI journey.</p>
+          <button>
+            <Link href="/contact" className="btn btn-secondary w-full text-center">
+              Apply for free plan
+            </Link>
+          </button>
+        </div>
+          <div className="section-sm pb-0">
+          <div className="mb-5 md:mb-10 lg:mb-18">
+            <SectionHeader
+          skewtext="Compare"
+          skewBg="bg-secondary"
+          rotateY="skew-y-6"
+          alignment="center"
+          title="Compare our pricing plans"
+          description="Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
+          />
+          </div>
+        </div>
+      </div>
       {/* Desktop Table */}
-      <div className="overflow-x-auto hidden md:block">
+      <div className="overflow-x-auto hidden md:block container">
         <table className="min-w-full table-auto border border-border text-left">
           <thead className="text-text-light">
             <tr>
@@ -97,8 +123,9 @@ const PricingComparisonTable: React.FC = () => {
           </tbody>
         </table>
       </div>
-    </>
+   </div>
+    </section>
   );
 };
 
-export default PricingComparisonTable;
+export default PricingV1Table;

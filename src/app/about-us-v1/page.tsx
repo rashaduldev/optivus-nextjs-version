@@ -1,4 +1,3 @@
-"use client";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import SectionHeader from "@/components/SectionHeader";
 import TeamSection from "@/partials/TeamSection";
@@ -7,8 +6,10 @@ import BrandSection from "@/partials/BrandSection";
 import CallToAction from "@/partials/Call-to-action";
 import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
+import { getListPage } from "@/lib/contentParser";
 
 const AboutUs: React.FC = () => {
+    const calltoaction = getListPage("sections/call-to-action.md");
   return (
     <div className="overflow-hidden">
       <section className="section-sm pt-25 md:pt-45 pb-6 relative overflow-hidden">
@@ -165,7 +166,7 @@ const AboutUs: React.FC = () => {
         <BlogSection />
       </div>
       {/* Call to Action */}
-      <CallToAction />
+      <CallToAction data={calltoaction} />
     </div>
   );
 };

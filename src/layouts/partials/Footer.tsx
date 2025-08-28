@@ -24,8 +24,8 @@ export default function Footer() {
                 <Image
                   src="/images/h-logo.svg"
                   alt="Themeplate Logo"
-                  width={328}
-                  height={82}
+                  width={326}
+                  height={80}
                   className="md:w-[328px] md:h-[82px] px-4"
                 />
               </div>
