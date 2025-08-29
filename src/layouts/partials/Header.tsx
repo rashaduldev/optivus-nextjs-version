@@ -1,6 +1,5 @@
 "use client";
 import Logo from "@/components/Logo";
-import { INavigationLink } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,12 +7,16 @@ import React, { useEffect, useState } from "react";
 import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 import menu from "@/config/menu.json";
+import { IMenuJSON, INavItem } from "@/types";
 
 const Header: React.FC = () => {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-   const { main }: { main: INavigationLink[] } = menu;
+
+  const { header }: IMenuJSON = menu as IMenuJSON;
+
+  const main: INavItem[] = header.menu;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
@@ -87,18 +90,19 @@ const Header: React.FC = () => {
                       </div>
                     </div>
                   </>
-                ) :menu.url ?  (
+                ) : menu.url ? (
                   <Link
-                  key={i}
-                  href={menu.url}
+                    key={i}
+                    href={menu.url}
                     className={`nav-link block text-sm ${
                       pathname === menu.url ? "active" : ""
                     }`}
                   >
                     {menu.name}
                   </Link>
-                ):("")
-                }
+                ) : (
+                  ""
+                )}
               </li>
             ))}
           </ul>
@@ -125,9 +129,9 @@ const Header: React.FC = () => {
         {mobileOpen && (
           <div className="fixed inset-0 lg:hidden bg-dark text-text-light z-30 flex flex-col top-22 p-9 mx-3 overflow-y-auto rounded-xl text-sm leading-6 h-fit">
             <ul className="space-y-4">
-              {menu.main.map((menuItem, i) =>
+              {main.map((menuItem: INavItem, i: number) =>
                 menuItem.hasChildren && menuItem.children ? (
-                  menuItem.children.map((child, j) => (
+                  menuItem.children.map((child, j: number) => (
                     <li key={j}>
                       <Link
                         href={child.url}
@@ -138,17 +142,17 @@ const Header: React.FC = () => {
                       </Link>
                     </li>
                   ))
-                ) :menuItem.url ?  (
+                ) : menuItem.url ? (
                   <li key={i}>
                     <Link
-                      href={menuItem.url} 
+                      href={menuItem.url}
                       className="hover:text-primary"
                       onClick={() => setMobileOpen(false)}
                     >
-                       {menuItem.name}
+                      {menuItem.name}
                     </Link>
                   </li>
-                ):(""),
+                ) : null,
               )}
             </ul>
           </div>

@@ -5,10 +5,13 @@ import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import BrandSection from "./BrandSection";
 import SectionHeader from "@/components/SectionHeader";
-import CallToAction from "./Call-to-action";
-import { getListPage } from "@/lib/contentParser";
+// import CallToAction from "./Call-to-action";
+// import { getListPage } from "@/lib/contentParser";
+import { BrandData } from "@/types";
+import { getMDData } from "@/helpers/mdHelper";
+const brandData = getMDData<BrandData>("sections/brandimg.md");
 export default function PricingPage() {
-  const calltoaction = getListPage("sections/call-to-action.md");
+  // const calltoaction = getListPage("sections/call-to-action.md");
   return (
     <>
       <section className="section-sm pt-25 md:pt-45 relative overflow-hidden">
@@ -113,7 +116,12 @@ export default function PricingPage() {
       </p>
 
       {/* Brand Images */}
-      <BrandSection paddingB="pb-[16px]" paddingT="pt-[50px]" />
+      <BrandSection
+        data={brandData}
+        paddingT="pt-[50px]"
+        paddingB="pb-[60px]"
+        paddingLR="px-[30px]"
+      />
 
       {/* Compare Plans */}
       <section className="section-sm">
@@ -134,7 +142,7 @@ export default function PricingPage() {
       </section>
 
       {/* CTA */}
-      <CallToAction data={calltoaction} />
+      {/* <CallToAction data={calltoaction} /> */}
     </>
   );
 }

@@ -1,29 +1,23 @@
 "use client";
+
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
-// import AnimatedCounter from "@/components/AnimatedCounter";
-import { Testimonial } from "@/types";
 import SectionHeader from "@/components/SectionHeader";
+import { PageData } from "@/types";
 
-interface PageData {
-  frontmatter: {
-    enable?: boolean;
-    stars?: string;
-    title?: string;
-    description?: string;
-    fact:string
-    factP: string
-    count: number
-    testimonials: Array<Testimonial>;
-  };
+interface TestimonialsSectionProps {
+  data: PageData;
 }
 
-export default function TestimonialsSection({ data }: { data: PageData }) {
-  
+const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
+  // ❌ WRONG: const { frontmatter } = data;
+  // ✅ Use data directly
+  const { enable, stars, testimonials, fact, factP, count } = data;
+
   return (
     <section className="section-sm">
       <div className="container">
@@ -37,6 +31,7 @@ export default function TestimonialsSection({ data }: { data: PageData }) {
         />
 
         <div className="flex flex-col flex-wrap lg:flex-nowrap lg:flex-row gap-10 lg:gap-8 mt-10 lg:mt-18">
+          {/* Testimonials Carousel */}
           <article
             data-aos="fade-up"
             data-aos-duration="1000"
@@ -50,14 +45,14 @@ export default function TestimonialsSection({ data }: { data: PageData }) {
               loop={true}
               className="w-full h-auto"
             >
-              {data.frontmatter.enable &&
-                data.frontmatter.testimonials?.map((item, index) => (
+              {enable &&
+                testimonials?.map((item, index) => (
                   <SwiperSlide key={index}>
                     <article className="swiper-slide px-5 py-5 sm:px-5 sm:py-8 md:px-10 md:py-15 flex flex-col justify-center select-none border border-border bg-dark rounded-3xl cursor-pointer lg:h-[278px]">
                       {/* Stars */}
                       <header className="flex items-center space-x-1">
                         {Array.from({ length: 5 }).map((_, i) =>
-                          i < Number(data.frontmatter?.stars) ? (
+                          i < Number(stars) ? (
                             <svg
                               key={i}
                               className="w-5 h-5"
@@ -77,7 +72,7 @@ export default function TestimonialsSection({ data }: { data: PageData }) {
                             >
                               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.95a1 1 0 00.95.69h4.15c.969 0 1.371 1.24.588 1.81l-3.36 2.44a1 1 0 00-.364 1.118l1.287 3.95c.3.921-.755 1.688-1.538 1.118l-3.36-2.44a1 1 0 00-1.176 0l-3.36 2.44c-.783.57-1.838-.197-1.538-1.118l1.287-3.95a1 1 0 00-.364-1.118L2.034 9.378c-.783-.57-.38-1.81.588-1.81h4.15a1 1 0 00.95-.69l1.286-3.95z" />
                             </svg>
-                          ),
+                          )
                         )}
                       </header>
 
@@ -85,10 +80,7 @@ export default function TestimonialsSection({ data }: { data: PageData }) {
                       <h5 className="text-xl leading-8 font-medium lg:tracking-[-0.5px] mb-4 mt-6">
                         {item.title}
                       </h5>
-
-                      <p className="max-w-[560px] text-sm leading-6">
-                        {item.content}
-                      </p>
+                      <p className="max-w-[560px] text-sm leading-6">{item.content}</p>
 
                       {/* Avatar + Name */}
                       <figure className="flex items-center gap-4 mt-6">
@@ -103,9 +95,7 @@ export default function TestimonialsSection({ data }: { data: PageData }) {
                           <span className="text-sm leading-6 font-semibold text-text-light">
                             {item.name}
                           </span>
-                          <span className="text-xs leading-5">
-                            {item.designation}
-                          </span>
+                          <span className="text-xs leading-5">{item.designation}</span>
                         </figcaption>
                       </figure>
                     </article>
@@ -121,21 +111,18 @@ export default function TestimonialsSection({ data }: { data: PageData }) {
             id="right-facts"
             className="w-full md:min-w-full lg:max-w-[356px] lg:min-w-0 bg-primary px-8 py-10 rounded-3xl flex flex-col justify-between text-center lg:text-left"
           >
-            <h6 className="text-lg font-semibold text-text-dark leading-7">
-              {data.frontmatter.fact}
-            </h6>
+            <h6 className="text-lg font-semibold text-text-dark leading-7">{fact}</h6>
             <div>
               <h1 className="text-7xl leading-20 font-medium tracking-tight text-text-dark">
-                {/* <AnimatedCounter target={7200} /> */}
-                {data.frontmatter.count}+
+                {count}+
               </h1>
-              <p className="font-medium text-text-dark/[0.8] leading-7">
-                {data.frontmatter.factP}
-              </p>
+              <p className="font-medium text-text-dark/[0.8] leading-7">{factP}</p>
             </div>
           </aside>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default TestimonialsSection;

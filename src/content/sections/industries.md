@@ -1,0 +1,27 @@
+---
+header:
+  skewtext: "Key Sectors"
+  skewBg: "bg-secondary"
+  textColor: "text-text-light"
+  alignment: "left"
+  title: "Industries we worked on"
+  description: "Revolutionizing the Tech Landscape with AI-Driven Solutions That Power Innovation and Scale Beyond Limits."
+  rotateY: "skew-y-6"
+industries:
+  - title: "Healthcare Industry"
+    description: "AI diagnostics, patient management, and predictive health analytics."
+    icon: "/images/health-care.svg"
+    alt: "Healthcare Icon"
+  - title: "Retail Business"
+    description: "Smart logistics, supply chain automation, and real-time inventory."
+    icon: "/images/retail.svg"
+    alt: "Retail Icon"
+  - title: "Education Industry"
+    description: "Personalized learning tools, adaptive assessments, and virtual tutoring."
+    icon: "/images/education.svg"
+    alt: "Education Icon"
+  - title: "Finance Management"
+    description: "Renewable energy grids, emission monitoring, and sustainable resources."
+    icon: "/images/finance.svg"
+    alt: "Finance Icon"
+---

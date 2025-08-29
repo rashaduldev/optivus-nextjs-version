@@ -1,38 +1,14 @@
 "use client";
 import SectionHeader from "@/components/SectionHeader";
-import { FAQItem } from "@/types";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
+import { FAQData } from "@/types";
 
-const faqData: FAQItem[] = [
-  {
-    question: "What industries does Optivus serve?",
-    answer:
-      "Yes, SalesFlow seamlessly integrates with a wide range of CRM, email, and marketing automation tools to ensure a smooth workflow and data synchronization across platforms.",
-  },
-  {
-    question: "What is Optivus, and what does the company do?",
-    answer:
-      "Optivus is an AI-powered technology company that develops smart automation and data intelligence tools for businesses.",
-  },
-  {
-    question: "How can I get started with Optivus solutions?",
-    answer:
-      "You can schedule a free demo or consultation through our website to explore the best solutions for your business needs.",
-  },
-  {
-    question: "What makes Optivus' AI solutions unique?",
-    answer:
-      "Our AI is trained on industry-specific data and continually learns from user behavior, providing highly personalized and accurate insights.",
-  },
-  {
-    question: "Do you provide ongoing support after implementation?",
-    answer:
-      "Yes, we offer 24/7 customer support, regular updates, and dedicated account managers to ensure long-term success.",
-  },
-];
+interface Props {
+  data: FAQData;
+}
 
-export default function FAQSection() {
+export default function FAQSection({ data }: Props) {
   const [openIndex, setOpenIndex] = useState<number>(0);
   const [ready, setReady] = useState(false);
   const answerRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -53,11 +29,11 @@ export default function FAQSection() {
           {/* Left Side */}
           <div className="w-full xl:max-w-[594px] mx-auto xl:text-left text-center">
             <SectionHeader
-              skewtext="FAQ"
-              alignment="left"
-              skewBg="bg-tertiary"
-              title="Answers to your common queries"
-              description="For any unanswered questions, reach out to our support team via email. We'll respond as soon as possible to assist you."
+              skewtext={data.header.skewtext}
+              alignment={data.header.alignment}
+              skewBg={data.header.skewBg}
+              title={data.header.title}
+              description={data.header.description}
             />
             <Link
               className="btn btn-secondary mt-8 lg:mx-0 md:mx-auto w-fit"
@@ -70,7 +46,7 @@ export default function FAQSection() {
 
           {/* Right Side: Question & Answer */}
           <div className="w-full xl:w-[600px] ml-auto">
-            {faqData.map((item, idx) => {
+            {data.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div
@@ -102,7 +78,7 @@ export default function FAQSection() {
                       opacity: isOpen ? 1 : 0,
                     }}
                   >
-                    <p className="mt-2 text-sm leading-6">{item.answer}</p> 
+                    <p className="mt-2 text-sm leading-6">{item.answer}</p>
                   </div>
                 </div>
               );

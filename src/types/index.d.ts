@@ -150,3 +150,241 @@ export type Button = {
   link: string;
   btngetstarted:string
 };
+// About me 
+
+export interface AboutMeData {
+  chartCard: {
+    subtitle: string;
+    title: string;
+    counter: number;
+    unit: string;
+    year: number;
+    image: { src: string; alt: string; width: number; height: number };
+  };
+  faceScanCard: {
+    image: { src: string; alt: string; width: number; height: number };
+    overlay: { src: string; alt: string; width: number; height: number };
+    caption: { counter: number; unit: string; text: string };
+    bottom: { title: string; subtitle: string };
+  };
+  successCard: {
+    title: string;
+    counter: number;
+    unit: string;
+    description: string;
+    sections: { label: string; value: number; color: string }[];
+  };
+}
+
+export interface IndustryItem {
+  title: string;
+  description: string;
+  icon: string;
+  alt: string;
+}
+
+export interface IndustryData {
+  header?: {
+    skewtext?: string;
+    skewBg?: string;
+    textColor?: string;
+    alignment?: string;
+    title?: string;
+    description?: string;
+    rotateY?: string;
+  };
+  industries: IndustryItem[];
+}
+export interface TechnologyCard {
+  title: string;
+  subtitle: string;
+  tags: string[];
+  image: string;
+}
+
+export interface TechnologiesData {
+  header: {
+    skewtext: string;
+    skewBg: string;
+    alignment: "left" | "center" | "right";
+    title: string;
+    description: string;
+  };
+  cards: TechnologyCard[];
+}
+
+export interface GettingStartedStep {
+  stepText: string;
+  skewRotate: string;
+  bgColorClass: string;
+  title: string;
+  description: string;
+  heroImage: string;
+  tags: string[];
+  tileImage: string;
+}
+
+export interface GettingStartedData {
+  header: {
+    skewtext: string;
+    skewBg: string;
+    alignment: "left" | "center" | "right";
+    title: string;
+    description: string;
+    rotateY?: string;
+  };
+  steps: GettingStartedStep[];
+}
+// Smart management data
+export interface SmartManagementData {
+  header: {
+    skewtext: string;
+    skewBg: string;
+    title: string;
+    description?: string;
+  };
+  leftCard: {
+    image: string;
+    alt: string;
+    text: string;
+    counter: number;
+    buttonText: string;
+    buttonLink: string;
+  };
+  middleCard: {
+    image: string;
+    alt: string;
+    overlayTitle: string;
+    overlayText: string;
+    buttonLink: string;
+    floatingCardValue: number;
+  };
+  rightCards: Array<{
+    icon: string;
+    title: string;
+    text: string;
+  }>;
+}
+// testimonial
+export interface PageData {
+  enable?: boolean;
+  stars?: string;
+  title?: string;
+  description?: string;
+  fact: string;
+  factP: string;
+  count: number;
+  testimonials: Testimonial[];
+}
+
+
+// call to action 
+export interface CallToActionData {
+  enable: boolean;
+  title: string;
+  description: string;
+  button: {
+    enable: boolean;
+    label: string;
+    link: string;
+  };
+  image: string;
+}
+
+
+// FAQ
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface FAQData {
+  header: {
+    skewtext: string;
+    skewBg: string;
+    alignment: "left" | "center" | "right";
+    title: string;
+    description: string;
+  };
+  items: FAQItem[];
+}
+
+// blog
+export interface BlogCard {
+  id: number;
+  category: string;
+  title: string;
+  desc: string;
+  image: string;
+  alt: string;
+  duration: number;
+  href: string;
+}
+
+export interface BlogData {
+  header: {
+    skewtext: string;
+    skewBg: string;
+    alignment: "left" | "center" | "right";
+    title: string;
+    description: string;
+    rotateY?: string;
+  };
+  items: BlogCard[];
+}
+// brandimg
+export interface Brand {
+  src: string;
+  alt: string;
+}
+
+export interface BrandData {
+  brands: Brand[];
+}
+
+
+// footer
+export interface INavChild {
+  name: string;
+  url: string;
+}
+
+export interface INavItem {
+  name?: string;
+  url?: string;
+  hasChildren?: boolean;
+  children?: INavChild[];
+  img?: string;
+}
+
+export interface IHeader {
+  logo?: string;
+  menu: INavItem[];
+}
+
+export interface ISocial {
+  name: string;
+  icon: string;
+  url: string;
+}
+
+export interface IFooterSection {
+  title: string;
+  links?: INavChild[];
+  address?: string;
+  phone?: string;
+}
+
+export interface IFooter {
+  logo: string;
+  description: string;
+  socials: ISocial[];
+  sections: IFooterSection[];
+  bottomLinks: INavChild[];
+}
+
+export interface IMenuJSON {
+  header: IHeader;
+  footer: IFooter;
+}
+

@@ -1,15 +1,18 @@
 import AnimatedCounter from "@/components/AnimatedCounter";
 import SectionHeader from "@/components/SectionHeader";
 import TeamSection from "@/partials/TeamSection";
-import BlogSection from "@/partials/BlogSection";
+// import BlogSection from "@/partials/BlogSection";
 import BrandSection from "@/partials/BrandSection";
-import CallToAction from "@/partials/Call-to-action";
+// import CallToAction from "@/partials/Call-to-action";
 import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
-import { getListPage } from "@/lib/contentParser";
+// import { getListPage } from "@/lib/contentParser";
+import { BrandData } from "@/types";
+import { getMDData } from "@/helpers/mdHelper";
+const brandData = getMDData<BrandData>("sections/brandimg.md");
 
 const AboutUs: React.FC = () => {
-    const calltoaction = getListPage("sections/call-to-action.md");
+  // const calltoaction = getListPage("sections/call-to-action.md");
   return (
     <div className="overflow-hidden">
       <section className="section-sm pt-25 md:pt-45 pb-6 relative overflow-hidden">
@@ -86,6 +89,7 @@ const AboutUs: React.FC = () => {
 
       {/* Brand Images Section */}
       <BrandSection
+        data={brandData}
         paddingT="pt-[50px]"
         paddingB="pb-[60px]"
         paddingLR="px-[30px]"
@@ -162,11 +166,9 @@ const AboutUs: React.FC = () => {
 
       {/* Team Section */}
       <TeamSection />
-      <div id="bogsection">
-        <BlogSection />
-      </div>
+      <div id="bogsection">{/* <BlogSection /> */}</div>
       {/* Call to Action */}
-      <CallToAction data={calltoaction} />
+      {/* <CallToAction data={calltoaction} /> */}
     </div>
   );
 };

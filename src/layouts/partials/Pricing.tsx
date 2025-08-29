@@ -1,14 +1,17 @@
 "use client";
 import BrandSection from "./BrandSection";
-import CallToAction from "./Call-to-action";
-import FAQSection from "./FAQSection";
+// import CallToAction from "./Call-to-action";
+// import FAQSection from "./FAQSection";
 import PageHeader from "../components/PageHeader";
-import TestimonialsSection from "./TestimonialsSection";
-import { getListPage } from "@/lib/contentParser";
+// import TestimonialsSection from "./TestimonialsSection";
+// import { getListPage } from "@/lib/contentParser";
+import { BrandData } from "@/types";
+import { getMDData } from "@/helpers/mdHelper";
+const brandData = getMDData<BrandData>("sections/brandimg.md");
 
 const PricingPage: React.FC = () => {
-  const calltoaction = getListPage("sections/call-to-action.md");
-  const testimonial = getListPage("sections/testimonial.md");
+  // const calltoaction = getListPage("sections/call-to-action.md");
+  // const testimonial = getListPage("sections/testimonial.md");
   return (
     <div className="overflow-hidden">
       {/* Pricing Banner */}
@@ -55,7 +58,12 @@ const PricingPage: React.FC = () => {
       </section>
 
       {/* Brand Images Section */}
-      <BrandSection paddingT="pt-[0px]" paddingB="pb-[16px]" />
+      <BrandSection
+        data={brandData}
+        paddingT="pt-[50px]"
+        paddingB="pb-[60px]"
+        paddingLR="px-[30px]"
+      />
 
       {/* Startup Boost Plan */}
       <section className="px-[30px] pt-16 xl:pt-[90px]">
@@ -96,13 +104,13 @@ const PricingPage: React.FC = () => {
       </section>
 
       {/* Testimonials */}
-      <TestimonialsSection data={testimonial} />
+      {/* <TestimonialsSection data={testimonial} /> */}
 
       {/* FAQ */}
-      <FAQSection />
+      {/* <FAQSection /> */}
 
       {/* Call to Action */}
-      <CallToAction data={calltoaction} />
+      {/* <CallToAction data={calltoaction} /> */}
     </div>
   );
 };

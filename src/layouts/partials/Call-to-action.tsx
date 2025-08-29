@@ -1,13 +1,17 @@
+"use client";
+
 import AnimatedCounter from "@/components/AnimatedCounter";
 import { Call_to_action } from "@/types";
 import Link from "next/link";
 import React from "react";
-interface PageData {
-  frontmatter: Call_to_action;
+
+interface Props {
+  data: Call_to_action;
 }
-const CallToAction = ({ data }: { data: PageData }) => {
-  console.log(data.frontmatter);
-  
+
+const CallToAction: React.FC<Props> = ({ data }) => {
+  if (!data.enable) return null; // safety check
+
   return (
     <section className="section-sm xl:pb-[120px]">
       <style>
@@ -20,6 +24,7 @@ const CallToAction = ({ data }: { data: PageData }) => {
       </style>
 
       <div className="container rounded-4xl border border-border relative overflow-hidden">
+        {/* Background */}
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -29,73 +34,74 @@ const CallToAction = ({ data }: { data: PageData }) => {
             zIndex: 0,
           }}
         >
-          {/* overlay */}
           <div className="absolute inset-0 bg-light/40 opacity-5"></div>
         </div>
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col lg:flex-row gap-20 lg:gap-0 items-center justify-between md:p-15 p-8">
+        <div className="relative z-10 flex flex-col lg:flex-row gap-20 lg:gap-10 items-center justify-between md:p-15 p-8">
           {/* Left Content */}
           <div className="max-w-[500px] text-center lg:text-left">
-              <h4 className="lg:tracking-[-1.5px] mb-4">
-                {data.frontmatter.title}
-              </h4>
-              <p className="mb-6">
-               {data.frontmatter.description}
-              </p>
-            <Link
-              className="btn btn-primary mx-auto lg:mx-0 w-fit"
-              rel="noopener noreferrer"
-              href="/pricing"
-            >
-              {data.frontmatter.button.label}
-            </Link>
+            <h4 className="lg:tracking-[-1.5px] mb-4">{data.title}</h4>
+            <p className="mb-6">{data.description}</p>
+
+            {data.button?.enable && (
+              <Link
+                href={data.button.link}
+                className="btn btn-primary mx-auto lg:mx-0 w-fit"
+                rel="noopener noreferrer"
+              >
+                {data.button.label}
+              </Link>
+            )}
           </div>
 
-          {/* Right Bar Cards */}
-          <div className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
-            {/* Bar-1 */}
-            <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[114px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-secondary">
-              <div className="px-[5px] pb-4 flex flex-col justify-between">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
-                <div className="flex flex-col items-center">
-                  <h5 className="text-3xl font-medium text-text-dark">
-                    <AnimatedCounter target={30} />%
-                  </h5>
-                  <span className="text-xs text-text-dark opacity-[0.6]">
-                    Cost Saving
-                  </span>
+          {/* Right Image + Bar Cards */}
+          <div className="flex flex-col lg:flex-row items-center gap-10">
+
+            {/* Bar Cards */}
+            <div className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
+              {/* Bar 1 */}
+              <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[114px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-secondary">
+                <div className="px-[5px] pb-4 flex flex-col justify-between">
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
+                  <div className="flex flex-col items-center">
+                    <h5 className="text-3xl font-medium text-text-dark">
+                      <AnimatedCounter target={30} />%
+                    </h5>
+                    <span className="text-xs text-text-dark opacity-[0.6]">
+                      Cost Saving
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Bar-2 */}
-            <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[285px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-tertiary">
-              <div className="px-[5px] pb-4 flex flex-col justify-between">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
-                <div className="flex flex-col items-center">
-                  <h4 className="text-3xl font-medium text-text-dark">
-                    <AnimatedCounter target={75} />%
-                  </h4>
-                  <span className="text-xs text-text-dark opacity-[0.6]">
-                    Success Rate
-                  </span>
+              {/* Bar 2 */}
+              <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[285px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-tertiary">
+                <div className="px-[5px] pb-4 flex flex-col justify-between">
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
+                  <div className="flex flex-col items-center">
+                    <h4 className="text-3xl font-medium text-text-dark">
+                      <AnimatedCounter target={75} />%
+                    </h4>
+                    <span className="text-xs text-text-dark opacity-[0.6]">
+                      Success Rate
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Bar-3 */}
-            <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[380px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-quinary">
-              <div className="px-[5px] pb-4 flex flex-col justify-between">
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
-                <div className="flex flex-col items-center">
-                  <h4 className="text-3xl font-medium text-text-dark">
-                    <AnimatedCounter target={10} />
-                    k+
-                  </h4>
-                  <span className="text-xs text-text-dark opacity-[0.6]">
-                    Deployments
-                  </span>
+              {/* Bar 3 */}
+              <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[380px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-quinary">
+                <div className="px-[5px] pb-4 flex flex-col justify-between">
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
+                  <div className="flex flex-col items-center">
+                    <h4 className="text-3xl font-medium text-text-dark">
+                      <AnimatedCounter target={10} />k+
+                    </h4>
+                    <span className="text-xs text-text-dark opacity-[0.6]">
+                      Deployments
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

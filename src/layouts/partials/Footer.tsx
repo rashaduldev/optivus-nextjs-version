@@ -2,13 +2,17 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import menu from "@/config/menu.json";
+import { IFooter, IMenuJSON } from "@/types";
 
 export default function Footer() {
+ const footerData: IFooter = (menu as IMenuJSON).footer;
+
+
+
   useEffect(() => {
     const yearEl = document.getElementById("currentYear");
-    if (yearEl) {
-      yearEl.textContent = new Date().getFullYear().toString();
-    }
+    if (yearEl) yearEl.textContent = new Date().getFullYear().toString();
   }, []);
 
   return (
@@ -16,160 +20,84 @@ export default function Footer() {
       <div className="flex flex-col gap-10 md:gap-20 lg:gap-[120px] max-w-[1280px] mx-auto">
         {/* Top Section */}
         <div className="flex flex-col xl:flex-row gap-10 xl:gap-0 justify-between">
-          {/* Left */}
+          {/* Left: Logo + Description + Socials */}
           <div className="w-full md:max-w-[520px] flex flex-col gap-15">
-            {/* Logo + Text */}
             <div className="flex flex-col gap-4">
               <div className="flex items-center max-w-[328px] mx-auto md:mx-0">
                 <Image
-                  src="/images/h-logo.svg"
-                  alt="Themeplate Logo"
+                  src={footerData.logo}
+                  alt="Footer Logo"
                   width={326}
                   height={80}
                   className="md:w-[328px] md:h-[82px] px-4"
                 />
               </div>
-              <p className="text-text">
-                AI-driven optimization tools allow teams to conserve energy
-                without sacrificing productivity.
-              </p>
+              <p className="text-text">{footerData.description}</p>
             </div>
 
-            {/* Social icons */}
             <div className="flex gap-8 mx-auto md:mx-0">
-              <Link href="#">
-                <Image
-                  src="/images/footer/twitter.svg"
-                  alt="Twitter"
-                  width={24}
-                  height={24}
-                  className="transition hover:opacity-80"
-                />
-              </Link>
-              <Link href="#">
-                <Image
-                  src="/images/footer/facebook.svg"
-                  alt="Facebook"
-                  width={24}
-                  height={24}
-                  className="transition hover:opacity-80"
-                />
-              </Link>
-              <Link href="#">
-                <Image
-                  src="/images/footer/insta.svg"
-                  alt="Instagram"
-                  width={24}
-                  height={24}
-                  className="transition hover:opacity-80"
-                />
-              </Link>
-              <Link href="#">
-                <Image
-                  src="/images/footer/linkdln.svg"
-                  alt="LinkedIn"
-                  width={24}
-                  height={24}
-                  className="transition hover:opacity-80"
-                />
-              </Link>
+              {footerData.socials.map((social, i) => (
+                <Link key={i} href={social.url}>
+                  <Image
+                    src={social.icon}
+                    alt={social.name}
+                    width={24}
+                    height={24}
+                    className="transition hover:opacity-80"
+                  />
+                </Link>
+              ))}
             </div>
           </div>
 
-          {/* Right */}
+          {/* Right: Footer Sections */}
           <div className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
-            {/* Quick Links */}
-            <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
-              <h6 className="text-lg leading-7">Quick Links</h6>
-              <ul className="flex flex-col gap-4">
-                <li>
-                  <Link href="/" className="p hover:text-primary">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/pricing"
-                    className="p hover:text-primary"
-                  >
-                    Pricing
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/about-us-v1"
-                    className="p hover:text-primary"
-                  >
-                    About
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/404" className="p hover:text-primary">
-                    404 Page
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            {footerData.sections.map((section, i) => (
+              <div
+                key={i}
+                className={`w-full ${
+                  section.title === "Address"
+                    ? "lg:min-w-[150px] lg:max-w-[218px]"
+                    : "lg:max-w-[150px]"
+                } flex flex-col gap-4`}
+              >
+                <h6 className="text-lg leading-7">{section.title}</h6>
 
-            {/* Support */}
-            <div className="w-full lg:max-w-[150px] flex flex-col gap-4">
-              <h6 className="text-lg leading-7">Support</h6>
-              <ul className="flex flex-col gap-4">
-                <li>
-                  <Link
-                    href="/contact"
-                    className="p hover:text-primary"
-                  >
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/reviews"
-                    className="p hover:text-primary"
-                  >
-                    Testimonials
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/team" className="p hover:text-primary">
-                    Team
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/how-it-works"
-                    className="p hover:text-primary"
-                  >
-                    Works
-                  </Link>
-                </li>
-              </ul>
-            </div>
+                {section.links && (
+                  <ul className="flex flex-col gap-4">
+                    {section.links.map((link, j) => (
+                      <li key={j}>
+                        <Link href={link.url} className="p hover:text-primary">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
-            {/* Address */}
-            <div className="w-full lg:min-w-[150px] flex flex-col gap-5 lg:max-w-[218px]">
-              <h6 className="text-lg leading-7">Address</h6>
-              <ul className="flex flex-col gap-[30px]">
-                <li className="max-w-[250px] mx-auto">
-                  <span className="p">
-                    123 Innovation Drive, Tech City, CA 94016, USA
-                  </span>
-                </li>
-                <li>
-                  <Link
-                    href="tel:+180055556"
-                    className="p hover:underline"
-                  >
-                    Phone: +1 (800) 555-56
-                  </Link>
-                </li>
-              </ul>
-            </div>
+                {section.address && (
+                  <ul className="flex flex-col gap-[30px]">
+                    <li className="max-w-[250px] mx-auto">
+                      <span className="p">{section.address}</span>
+                    </li>
+                    {section.phone && (
+                      <li>
+                        <Link
+                          href={`tel:${section.phone.replace(/\s/g, "")}`}
+                          className="p hover:underline"
+                        >
+                          Phone: {section.phone}
+                        </Link>
+                      </li>
+                    )}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom */}
+        {/* Bottom Links */}
         <div className="pt-6 border-t border-border flex flex-col-reverse md:flex-row justify-between">
           <span className="opacity-50 text-sm font-normal">
             Copyright © <span id="currentYear"></span>{" "}
@@ -183,19 +111,19 @@ export default function Footer() {
             . All Rights Reserved.
           </span>
           <div className="flex gap-9 items-center justify-center">
-            <Link
-              href="/privacy-policy"
-              className="p hover:text-primary transition"
-            >
-              Privacy Policy
-            </Link>
-            <span className="w-[1px] h-2 bg-default opacity-50"></span>
-            <Link
-              href="/terms-conditions"
-              className="p hover:text-primary transition"
-            >
-              Terms of Service
-            </Link>
+            {footerData.bottomLinks.map((link, i) => (
+              <React.Fragment key={i}>
+                <Link
+                  href={link.url}
+                  className="p hover:text-primary transition"
+                >
+                  {link.name}
+                </Link>
+                {i < footerData.bottomLinks.length - 1 && (
+                  <span className="w-[1px] h-2 bg-default opacity-50"></span>
+                )}
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </div>

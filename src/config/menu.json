@@ -1,40 +1,72 @@
 {
-  "main": [
-    {"img":"/images/header.avif"},
-    {
-      "name": "All Pages",
-      "url": "",
-      "hasChildren": true,
-      "children": [
-        { "name": "Home", "url": "/" },
-        { "name": "About Us v1", "url": "/about-us-v1" },
-        { "name": "About Us v2", "url": "/about-us-v2" },
-        { "name": "Pricing Plan v1", "url": "/pricing-v1" },
-        { "name": "Pricing Plan v2", "url": "/pricing-v2" },
-        { "name": "Blog", "url": "/blog" },
-        { "name": "Blog Details", "url": "/blog-details" },
-        { "name": "Services", "url": "/services" },
-        { "name": "Team", "url": "/team" },
-        { "name": "How It Works", "url": "/how-it-works" },
-        { "name": "Contact Us", "url": "/contact" },
-        { "name": "Reviews", "url": "/reviews" },
-        { "name": "Terms", "url": "/terms-conditions" },
-        { "name": "Privacy Policy", "url": "/privacy-policy" },
-        { "name": "404", "url": "/404" }
-      ]
-    },
-    { "name": "Pricing", "url": "/pricing" },
-    { "name": "Services", "url": "/services" },
-    { "name": "Reviews", "url": "/reviews" }
-  ],
-  "footer": [ 
-    {
-      "name": "Elements",
-      "url": "/elements"
-    },
-    {
-      "name": "Privacy Policy",
-      "url": "/privacy-policy"
-    }
-  ]
+  "header": {
+    "logo": "/images/h-logo.svg",
+    "menu": [
+      { "img": "/images/header.avif" },
+      {
+        "name": "All Pages",
+        "url": "",
+        "hasChildren": true,
+        "children": [
+          { "name": "Home", "url": "/" },
+          { "name": "About Us v1", "url": "/about-us-v1" },
+          { "name": "About Us v2", "url": "/about-us-v2" },
+          { "name": "Pricing Plan v1", "url": "/pricing-v1" },
+          { "name": "Pricing Plan v2", "url": "/pricing-v2" },
+          { "name": "Blog", "url": "/blog" },
+          { "name": "Blog Details", "url": "/blog-details" },
+          { "name": "Services", "url": "/services" },
+          { "name": "Team", "url": "/team" },
+          { "name": "How It Works", "url": "/how-it-works" },
+          { "name": "Contact Us", "url": "/contact" },
+          { "name": "Reviews", "url": "/reviews" },
+          { "name": "Terms", "url": "/terms-conditions" },
+          { "name": "Privacy Policy", "url": "/privacy-policy" },
+          { "name": "404", "url": "/404" }
+        ]
+      },
+      { "name": "Pricing", "url": "/pricing" },
+      { "name": "Services", "url": "/services" },
+      { "name": "Reviews", "url": "/reviews" }
+    ]
+  },
+  "footer": {
+    "logo": "/images/h-logo.svg",
+    "description": "AI-driven optimization tools allow teams to conserve energy without sacrificing productivity.",
+    "socials": [
+      { "name": "Twitter", "icon": "/images/footer/twitter.svg", "url": "#" },
+      { "name": "Facebook", "icon": "/images/footer/facebook.svg", "url": "#" },
+      { "name": "Instagram", "icon": "/images/footer/insta.svg", "url": "#" },
+      { "name": "LinkedIn", "icon": "/images/footer/linkdln.svg", "url": "#" }
+    ],
+    "sections": [
+      {
+        "title": "Quick Links",
+        "links": [
+          { "name": "Home", "url": "/" },
+          { "name": "Pricing", "url": "/pricing" },
+          { "name": "About", "url": "/about-us-v1" },
+          { "name": "404 Page", "url": "/404" }
+        ]
+      },
+      {
+        "title": "Support",
+        "links": [
+          { "name": "Contact Us", "url": "/contact" },
+          { "name": "Testimonials", "url": "/reviews" },
+          { "name": "Team", "url": "/team" },
+          { "name": "Works", "url": "/how-it-works" }
+        ]
+      },
+      {
+        "title": "Address",
+        "address": "123 Innovation Drive, Tech City, CA 94016, USA",
+        "phone": "+1 (800) 555-56"
+      }
+    ],
+    "bottomLinks": [
+      { "name": "Privacy Policy", "url": "/privacy-policy" },
+      { "name": "Terms of Service", "url": "/terms-conditions" }
+    ]
+  }
 }
