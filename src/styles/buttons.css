@@ -1,5 +1,5 @@
 .btn {
-  @apply inline-block border border-transparent px-[24px] py-[12px] text-sm leading-6 font-medium capitalize rounded-xl transition;
+  @apply inline-block border border-transparent px-3 md:px-[24px] py-2 md:py-[12px] text-xs md:text-sm leading-6 font-medium capitalize rounded-xl transition;
 }
 
 .btn-sm {

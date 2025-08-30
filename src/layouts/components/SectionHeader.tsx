@@ -1,7 +1,10 @@
 import { SectionHeaderProps } from "@/types";
 
 const SectionHeader = ({ title, description,skewtext,skewBg,alignment,textColor, rotateY }: SectionHeaderProps) => (
-  <div className={
+  <div 
+  data-aos="fade-up"
+  data-aos-duration="1000"
+  className={
       alignment === 'center'
         ? 'text-center'
         : alignment === 'left'

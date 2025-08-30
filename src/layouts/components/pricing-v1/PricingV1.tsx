@@ -51,7 +51,10 @@ export default function PricingV1() {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
 
   return (
-    <section className="section-sm pt-25 md:pt-45 pb-0 relative overflow-hidden">
+    <section
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    className="section-sm pt-25 md:pt-45 pb-0 relative overflow-hidden">
       <div className="container">
         {/* Section Header */}
         <header className="text-center mb-10">
@@ -66,7 +69,8 @@ export default function PricingV1() {
         </header>
 
         {/* Toggle */}
-        <nav className="p-2 bg-dark inline-flex justify-center w-fit mx-auto items-center gap-2 mb-11 rounded-xl">
+      <div className="flex justify-center">
+          <nav className="p-2 bg-dark inline-flex justify-center w-fit mx-auto items-center gap-2 mb-11 rounded-xl ">
           <button
             onClick={() => setBilling("monthly")}
             className={`text-sm leading-6 ${
@@ -88,15 +92,22 @@ export default function PricingV1() {
             Annually (-25%)
           </button>
         </nav>
+      </div>
 
         {/* Plans */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+        data-aos="fade-up"
+        data-aos-duration="1000"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {plans.map((plan) => (
             <article
               key={plan.name}
               className="bg-dark rounded-4xl p-10 relative"
             >
-              <header>
+              <header
+                data-aos="fade-up"
+                data-aos-duration="1000"
+              >
                   <h5 className="text-xl font-semibold mb-2">{plan.name}</h5>
                   <p className="text-xs/[0.9] leading-5">{plan.desc}</p>
                 <h3 className="flex items-end gap-1 text-base mt-7">

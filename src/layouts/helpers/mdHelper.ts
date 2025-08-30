@@ -1,4 +1,3 @@
-"use server";
 import { getListPage } from "@/lib/contentParser";
 
 export function getMDData<T>(path: string): T {

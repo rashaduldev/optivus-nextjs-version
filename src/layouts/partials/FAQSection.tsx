@@ -23,7 +23,10 @@ export default function FAQSection({ data }: Props) {
   };
 
   return (
-    <section className="section-sm py-16">
+    <section
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    className="section-sm py-16">
       <div className="container">
         <div className="flex flex-col lg:flex-row items-start gap-15">
           {/* Left Side */}

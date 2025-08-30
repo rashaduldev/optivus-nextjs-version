@@ -1,19 +1,22 @@
 import AnimatedCounter from "@/components/AnimatedCounter";
 import SectionHeader from "@/components/SectionHeader";
 import TeamSection from "@/partials/TeamSection";
-// import BlogSection from "@/partials/BlogSection";
 import BrandSection from "@/partials/BrandSection";
-// import CallToAction from "@/partials/Call-to-action";
 import PageHeader from "@/components/PageHeader";
 import Image from "next/image";
-// import { getListPage } from "@/lib/contentParser";
-import { BrandData } from "@/types";
+import { BlogData, BrandData, Call_to_action } from "@/types";
 import { getMDData } from "@/helpers/mdHelper";
+import CallToAction from "@/partials/Call-to-action";
+import BlogSection from "@/partials/BlogSection";
+import SeoMeta from "@/partials/SeoMeta";
 const brandData = getMDData<BrandData>("sections/brandimg.md");
 
 const AboutUs: React.FC = () => {
-  // const calltoaction = getListPage("sections/call-to-action.md");
+const calltoaction = getMDData<Call_to_action>("sections/call-to-action.md");
+const blogData = getMDData<BlogData>("sections/blog.md");
   return (
+   <>
+   <SeoMeta/>
     <div className="overflow-hidden">
       <section className="section-sm pt-25 md:pt-45 pb-6 relative overflow-hidden">
         {/* Glow layers */}
@@ -32,7 +35,6 @@ const AboutUs: React.FC = () => {
               alignment="center"
             />
           </header>
-          {/* Intro Section */}
           <section
             data-aos="fade-up"
             data-aos-duration="1000"
@@ -94,7 +96,6 @@ const AboutUs: React.FC = () => {
         paddingB="pb-[60px]"
         paddingLR="px-[30px]"
       />
-
       {/* Mission Section */}
       <section
         data-aos="fade-up"
@@ -126,7 +127,6 @@ const AboutUs: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* Rated Cards Section */}
       <section className="section-sm pt-0 md:pt-10">
         <div className="container">
@@ -163,13 +163,15 @@ const AboutUs: React.FC = () => {
           </div>
         </div>
       </section>
-
       {/* Team Section */}
-      <TeamSection />
-      <div id="bogsection">{/* <BlogSection /> */}</div>
+      <TeamSection id="teamSection" />
+      <div id="bogsection">
+        <BlogSection data={blogData} />
+        </div>
       {/* Call to Action */}
-      {/* <CallToAction data={calltoaction} /> */}
+      <CallToAction data={calltoaction} />
     </div>
+   </>
   );
 };
 

@@ -1,8 +1,10 @@
 import React from 'react';
 import PageHeader from '../components/PageHeader';
 import Team from '@/components/Team';
-
-const TeamSection = () => {
+interface TeamSectionProps {
+  id?: string;
+}
+export default function TeamSection({ id }: TeamSectionProps){
    return (
         <section className="section-sm pt-10">
         <div className="container" data-aos="fade-up" data-aos-duration="1000">
@@ -17,11 +19,9 @@ const TeamSection = () => {
             />
           </header>
           <div className="mt-10 md:mt-18" id="home-page">
-            <Team />
+            <Team id={id} />
           </div>
         </div>
       </section>
    );
 };
-
-export default TeamSection;

@@ -57,7 +57,10 @@ export default function GettingStarted({ data }: Props) {
   const { header } = data;
 
   return (
-    <section className="section-sm pb-0">
+    <section
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    className="section-sm pb-0">
       <div className="container">
         <SectionHeader
           skewtext={header.skewtext}

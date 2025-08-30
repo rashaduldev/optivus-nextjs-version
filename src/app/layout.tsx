@@ -8,6 +8,7 @@ import "@/styles/main.css";
 import { GoogleTagManager } from "@next/third-parties/google";
 import LenisProvider from "@/layouts/provider/LenisProvider";
 import StarAnimation from "@/partials/StarAnimation";
+import AOSInit from "@/components/AOSInit";
 
 export default function RootLayout({
   children,
@@ -58,6 +59,7 @@ export default function RootLayout({
         <TwSizeIndicator />
         <Providers>
           <LenisProvider>
+            <AOSInit />
           <Header />
           <div className="relative overflow-hidden">
             <main className="relative overflow-hidden z-10">{children}</main>

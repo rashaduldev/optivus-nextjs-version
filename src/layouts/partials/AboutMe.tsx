@@ -41,7 +41,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
       aria-labelledby="about-me-title"
       data-aos="fade-up"
       data-aos-duration="1000"
-      className="container flex flex-col xl:flex-row gap-5 mx-auto max-w-full mt-10 md:mt-18"
+      className="container flex flex-col xl:flex-row gap-5 mx-auto max-w-full mt-10 md:mt-18 -z-10"
     >
       <h2 id="about-me-title" className="sr-only">
         About Me
@@ -60,7 +60,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
                 target={chartCard.counter}
                 className="text-primary"
               />
-              {chartCard.unit} in {chartCard.year}
+              <span className="text-primary">{chartCard.unit}</span> in {chartCard.year}
             </p>
           </div>
           <figure className="w-full flex-1">
@@ -103,7 +103,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
 
           <div
             ref={scanLightRef}
-            className="absolute bg-primary bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl z-20 pointer-events-none"
+            className="absolute bg-primary bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl pointer-events-none"
           ></div>
 
           <div className="absolute bottom-3 left-0 w-full flex justify-center items-end pb-4">
@@ -126,7 +126,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
           <span className="text-primary">
             <AnimatedCounter target={successCard.counter} />
           </span>
-          {successCard.unit} {successCard.description}
+          <span className="text-primary">{successCard.unit}</span> {successCard.description}
         </h5>
 
         <div className="mt-8">

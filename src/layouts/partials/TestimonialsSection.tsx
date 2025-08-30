@@ -6,7 +6,6 @@ import { Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
-import SectionHeader from "@/components/SectionHeader";
 import { PageData } from "@/types";
 
 interface TestimonialsSectionProps {
@@ -14,22 +13,9 @@ interface TestimonialsSectionProps {
 }
 
 const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
-  // ❌ WRONG: const { frontmatter } = data;
-  // ✅ Use data directly
   const { enable, stars, testimonials, fact, factP, count } = data;
 
   return (
-    <section className="section-sm">
-      <div className="container">
-        <SectionHeader
-          skewtext="Testimonials"
-          skewBg="bg-tertiary"
-          alignment="left"
-          title="Trusted by 5900+ businesses"
-          description="Leveraging data-driven insights, we streamline resource distribution and support your path to a greener footprint."
-          rotateY="skew-y-6"
-        />
-
         <div className="flex flex-col flex-wrap lg:flex-nowrap lg:flex-row gap-10 lg:gap-8 mt-10 lg:mt-18">
           {/* Testimonials Carousel */}
           <article
@@ -120,8 +106,6 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
             </div>
           </aside>
         </div>
-      </div>
-    </section>
   );
 };
 

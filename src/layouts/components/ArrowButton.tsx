@@ -2,6 +2,8 @@ import { FaArrowRight } from "react-icons/fa6";
 
 const ArrowButton = ({padding}:any) => (
   <button
+  data-aos="fade-up"
+    data-aos-duration="1000"
     className={`relative overflow-hidden text-xl text-text-dark bg-light flex items-center justify-center rounded-full cursor-pointer group ${padding}`} 
   >
     <FaArrowRight

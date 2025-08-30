@@ -14,7 +14,6 @@ items:
     desc: "Exploring the intersection of AI and environmental real-world applications."
     image: "/images/blogs/technology.avif"
     alt: "Predictive Analytics"
-    duration: 1000
     href: "/blog-details"
 
   - id: 2
@@ -23,7 +22,6 @@ items:
     desc: "Investigating machine learning applications in climate modeling."
     image: "/images/blogs/machine.avif"
     alt: "Cloud AI Integration"
-    duration: 2000
     href: "/blog-details"
 
   - id: 3
@@ -32,7 +30,6 @@ items:
     desc: "Enhancing urban mobility through smart traffic systems."
     image: "/images/blogs/data.avif"
     alt: "Optivus AI Assistant"
-    duration: 2000
     href: "/blog-details"
 
   - id: 4
@@ -41,7 +38,6 @@ items:
     desc: "Innovations in AI-driven robots enhancing manufacturing."
     image: "/images/blogs/technology.avif"
     alt: "Robotics AI"
-    duration: 3500
     href: "/blog-details"
 
   - id: 5
@@ -50,7 +46,6 @@ items:
     desc: "Using AI to detect threats and secure networks in real-time."
     image: "/images/blogs/machine.avif"
     alt: "AI in Cybersecurity"
-    duration: 4000
     href: "/blog-details"
 
   - id: 6
@@ -59,7 +54,6 @@ items:
     desc: "Improving diagnostics and patient care with AI solutions."
     image: "/images/blogs/data.avif"
     alt: "AI in Healthcare"
-    duration: 4500
     href: "/blog-details"
 
   - id: 7
@@ -68,7 +62,6 @@ items:
     desc: "Leveraging AI to secure financial transactions and predict risks."
     image: "/images/blogs/technology.avif"
     alt: "AI in Finance"
-    duration: 5000
     href: "/blog-details"
 
   - id: 8
@@ -77,7 +70,6 @@ items:
     desc: "Tailoring education through AI-driven adaptive technologies."
     image: "/images/blogs/machine.avif"
     alt: "AI in Education"
-    duration: 5500
     href: "/blog-details"
 
   - id: 9
@@ -86,5 +78,4 @@ items:
     desc: "Exploring AI innovations that support environmental sustainability."
     image: "/images/blogs/data.avif"
     alt: "Sustainable AI"
-    duration: 6000
     href: "/blog-details"

@@ -16,11 +16,13 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="py-5 md:py-10 xl:py-20 px-[30px] text-center md:text-left">
+    <footer
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    className="py-10 xl:py-20 px-[30px] text-center md:text-left">
       <div className="flex flex-col gap-10 md:gap-20 lg:gap-[120px] max-w-[1280px] mx-auto">
         {/* Top Section */}
         <div className="flex flex-col xl:flex-row gap-10 xl:gap-0 justify-between">
-          {/* Left: Logo + Description + Socials */}
           <div className="w-full md:max-w-[520px] flex flex-col gap-15">
             <div className="flex flex-col gap-4">
               <div className="flex items-center max-w-[328px] mx-auto md:mx-0">
@@ -29,10 +31,11 @@ export default function Footer() {
                   alt="Footer Logo"
                   width={326}
                   height={80}
-                  className="md:w-[328px] md:h-[82px] px-4"
+                  className="w-[160px] h-[40px] md:w-[280px] md:h-[70px] lg:w-[328px] lg:h-[82px] px-4"
                 />
               </div>
-              <p className="text-text">{footerData.description}</p>
+              <p data-aos="fade-up"
+    data-aos-duration="1000" className="text-text">{footerData.description}</p>
             </div>
 
             <div className="flex gap-8 mx-auto md:mx-0">
@@ -51,7 +54,10 @@ export default function Footer() {
           </div>
 
           {/* Right: Footer Sections */}
-          <div className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
+          <div
+          data-aos="fade-up"
+          data-aos-duration="1000"
+          className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
             {footerData.sections.map((section, i) => (
               <div
                 key={i}
@@ -110,7 +116,10 @@ export default function Footer() {
             </a>
             . All Rights Reserved.
           </span>
-          <div className="flex gap-9 items-center justify-center">
+          <div
+          data-aos="fade-up"
+          data-aos-duration="1000"
+          className="flex gap-9 items-center justify-center pb-5 md:pb-0">
             {footerData.bottomLinks.map((link, i) => (
               <React.Fragment key={i}>
                 <Link

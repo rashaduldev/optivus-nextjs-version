@@ -65,9 +65,11 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
                 {leftCard.text.split("{{counter}}")[1] || ""}
               </h6>
 
-              <p className="text-sm leading-6">{leftCard.text}</p>
+              <p className="text-sm leading-6">{leftCard.description}</p>
 
               <Link
+              data-aos="fade-up"
+              data-aos-duration="1000"
                 href={leftCard.buttonLink}
                 className="btn btn-primary w-fit mt-10 md:mt-18"
               >

@@ -1,70 +1,21 @@
 export type BannerProps = {
-  banner: 
-  { title: string; 
-    productImage: string; 
-    content?: string; 
-    button?: Button ;
-    productT?:string;
-    productD?:string;
+  banner: {
+    title: string;
+    productImage: string;
+    contentf?: string;
+    contentl?: string;
+    button?: Button;
+    productT?: string;
+    productD?: string;
+    counter?: string;
   };
 };
-
-export type Testimonial = {
-  stars: number;
-  title: string;
-  description: string;
-  avatar: string;
-  name: string;
-  designation: string;
-  content:string
-};
-export interface BlogCard {
-  id: number;
-  category: string;
-  title: string;
-  desc: string;
-  image: string;
-  alt: string;
-  duration: number;
-  href: string;
-}
-export interface FAQItem {
-  question: string;
-  answer: string;
-}
-export interface IChildNavigationLink {
-  name: string;
-  url: string;
-}
-
-export type INavigationLink =
-  | {
-      img: string;      
-      name?: string;
-      url?: string;
-      hasChildren?: never;
-      children?: never;
-    }
-  | {
-      name: string;  
-      url: string;
-      hasChildren?: boolean;
-      children?: IChildNavigationLink[];
-      img?: string;
-    };
-
-export interface IndustryCard {
-  title: string;
-  description: string;
-  icon: string;
-  alt: string;
-}
 export interface SectionHeaderProps {
   title: string;
   description?: string;
   skewtext?: string;
   skewBg?: string;
-  alignment?: 'left' | 'center' | 'right';
+  alignment?: "left" | "center" | "right";
   textColor?: string;
   rotateY?: string;
 }
@@ -72,18 +23,6 @@ export type TeamMember = {
   name: string;
   role: string;
   img: string;
-};
-export type RegularPage = {
-  frontmatter: {
-    title: string;
-    image?: string;
-    description?: string;
-    meta_title?: string;
-    layout?: string;
-    draft?: boolean;
-  };
-  content: string;
-  slug?: string;
 };
 
 export type Post = {
@@ -128,13 +67,7 @@ export type Feature = {
   title: string;
 };
 
-export type Testimonial = {
-  name: string;
-  designation: string;
-  avatar: string;
-  content: string;
-};
-
+// Call_to_action
 export type Call_to_action = {
   enable?: boolean;
   title: string;
@@ -148,10 +81,10 @@ export type Button = {
   label: string;
   btnvedio: string;
   link: string;
-  btngetstarted:string
+  btngetstarted: string;
 };
-// About me 
 
+// About me
 export interface AboutMeData {
   chartCard: {
     subtitle: string;
@@ -176,6 +109,7 @@ export interface AboutMeData {
   };
 }
 
+// Industry
 export interface IndustryItem {
   title: string;
   description: string;
@@ -195,6 +129,8 @@ export interface IndustryData {
   };
   industries: IndustryItem[];
 }
+
+// TechnologiesData
 export interface TechnologyCard {
   title: string;
   subtitle: string;
@@ -213,6 +149,7 @@ export interface TechnologiesData {
   cards: TechnologyCard[];
 }
 
+// GettingStarted
 export interface GettingStartedStep {
   stepText: string;
   skewRotate: string;
@@ -247,6 +184,7 @@ export interface SmartManagementData {
     image: string;
     alt: string;
     text: string;
+    description?: string;
     counter: number;
     buttonText: string;
     buttonLink: string;
@@ -276,9 +214,17 @@ export interface PageData {
   count: number;
   testimonials: Testimonial[];
 }
+export type Testimonial = {
+  stars: number;
+  title: string;
+  description: string;
+  avatar: string;
+  name: string;
+  designation: string;
+  content: string;
+};
 
-
-// call to action 
+// call to action
 export interface CallToActionData {
   enable: boolean;
   title: string;
@@ -290,7 +236,6 @@ export interface CallToActionData {
   };
   image: string;
 }
-
 
 // FAQ
 export interface FAQItem {
@@ -342,7 +287,6 @@ export interface BrandData {
   brands: Brand[];
 }
 
-
 // footer
 export interface INavChild {
   name: string;
@@ -387,4 +331,3 @@ export interface IMenuJSON {
   header: IHeader;
   footer: IFooter;
 }
-

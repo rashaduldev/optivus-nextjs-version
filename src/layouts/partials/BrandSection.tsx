@@ -19,6 +19,8 @@ const BrandSection: React.FC<BrandSectionProps> = ({
 }) => {
   return (
     <section
+    data-aos="fade-right"
+    data-aos-duration="1000"
       className={`${paddingT ?? "py-16 xl:py-20"} ${
         paddingB ?? "py-16 xl:py-20"
       } ${paddingLR ?? "px-4 md:px-5 lg:px-0 xl:px-7"}`}

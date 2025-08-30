@@ -13,7 +13,11 @@ const CallToAction: React.FC<Props> = ({ data }) => {
   if (!data.enable) return null; // safety check
 
   return (
-    <section className="section-sm xl:pb-[120px]">
+    <section
+      data-aos="fade-up"
+      data-aos-duration="1000"
+      className="section-sm xl:pb-[120px]"
+    >
       <style>
         {`
           @keyframes bgzoom {
@@ -39,13 +43,22 @@ const CallToAction: React.FC<Props> = ({ data }) => {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col lg:flex-row gap-20 lg:gap-10 items-center justify-between md:p-15 p-8">
-          {/* Left Content */}
           <div className="max-w-[500px] text-center lg:text-left">
-            <h4 className="lg:tracking-[-1.5px] mb-4">{data.title}</h4>
-            <p className="mb-6">{data.description}</p>
+            <h4
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              className="lg:tracking-[-1.5px] mb-4"
+            >
+              {data.title}
+            </h4>
+            <p data-aos="fade-up" data-aos-duration="1000" className="mb-6">
+              {data.description}
+            </p>
 
             {data.button?.enable && (
               <Link
+                data-aos="fade-up"
+                data-aos-duration="1000"
                 href={data.button.link}
                 className="btn btn-primary mx-auto lg:mx-0 w-fit"
                 rel="noopener noreferrer"
@@ -55,9 +68,8 @@ const CallToAction: React.FC<Props> = ({ data }) => {
             )}
           </div>
 
-          {/* Right Image + Bar Cards */}
+          {/* Right Image & Bar */}
           <div className="flex flex-col lg:flex-row items-center gap-10">
-
             {/* Bar Cards */}
             <div className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
               {/* Bar 1 */}
@@ -96,7 +108,8 @@ const CallToAction: React.FC<Props> = ({ data }) => {
                   <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
                   <div className="flex flex-col items-center">
                     <h4 className="text-3xl font-medium text-text-dark">
-                      <AnimatedCounter target={10} />k+
+                      <AnimatedCounter target={10} />
+                      k+
                     </h4>
                     <span className="text-xs text-text-dark opacity-[0.6]">
                       Deployments

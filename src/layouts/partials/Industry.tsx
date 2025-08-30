@@ -13,7 +13,9 @@ const Industry: React.FC<Props> = ({ data }) => {
   const { header, industries } = data;
 
   return (
-    <section className="section-sm">
+    <section 
+      data-aos="fade-up"
+      data-aos-duration="1000" className="section-sm">
       <div className="container">
         {header && (
           <SectionHeader
@@ -27,7 +29,10 @@ const Industry: React.FC<Props> = ({ data }) => {
           />
         )}
 
-        <div className="mt-8 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+        <div
+        data-aos="fade-up"
+        data-aos-duration="1000"
+        className="mt-8 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
           {industries.map((industry, index) => (
             <article
               key={index}

@@ -1,3 +1,4 @@
+import SectionHeader from "@/components/SectionHeader";
 import { getMDData } from "@/helpers/mdHelper";
 import AboutMe from "@/partials/AboutMe";
 import Banner from "@/partials/Banner";
@@ -25,16 +26,9 @@ import {
 } from "@/types";
 
 const Home = () => {
-  // ✅ homepage markdown holds banner + aboutme
   const homepage = getMDData<{ banner: any; aboutme: any }>("homepage/_index.md");
-
-  // ✅ testimonial section
   const testimonial = getMDData<PageData>("sections/testimonial.md");
-
-  // ✅ call to action section
 const calltoaction = getMDData<Call_to_action>("sections/call-to-action.md");
-
-  // ✅ other sections
   const smartData = getMDData<SmartManagementData>("sections/smartmanage.md");
   const industryData = getMDData<IndustryData>("sections/industries.md");
   const techData = getMDData<TechnologiesData>("sections/technologies.md");
@@ -53,11 +47,22 @@ const calltoaction = getMDData<Call_to_action>("sections/call-to-action.md");
       <Industry data={industryData} />
       <Technologies data={techData} />
       <GettingStarted data={gsData} />
-      <TestimonialsSection data={testimonial} /> 
+      <section className="section-sm">
+        <div className="container">
+        <SectionHeader
+          skewtext="Testimonials"
+          skewBg="bg-tertiary"
+          alignment="left"
+          title="Trusted by 5900+ businesses"
+          description="Leveraging data-driven insights, we streamline resource distribution and support your path to a greener footprint."
+          rotateY="skew-y-6"
+        />
+        <TestimonialsSection data={testimonial} />
+        </div>
+      </section>
       <BlogSection data={blogData} />
       <FAQSection data={faqData} />
       <CallToAction data={calltoaction} />
-      {/* ✅ pass only frontmatter */}
     </>
   );
 };

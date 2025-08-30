@@ -2,7 +2,9 @@
 # Banner
 banner:
   title: "Work Smarter, Not Harder"
-  content: "Join hundreds of companies who've doubled their efficiency while cutting costs by 40% through smart AI integration."
+  contentf: "Join hundreds of companies who've doubled their efficiency while cutting costs by "
+  counter: 40
+  contentl: "% through smart AI integration."
   productImage: "/images/medel.svg"
   productT: "Product Hunt"
   productD: "#1 Product of the Day"

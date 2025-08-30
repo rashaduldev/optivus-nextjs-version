@@ -8,6 +8,7 @@ import { IoMdMenu } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 import menu from "@/config/menu.json";
 import { IMenuJSON, INavItem } from "@/types";
+import { MdKeyboardArrowDown } from "react-icons/md";
 
 const Header: React.FC = () => {
   const pathname = usePathname();
@@ -27,15 +28,13 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className={`header fixed w-full top-0 transition-all duration-300 
-        ${scrolled ? "bg-body z-30" : "bg-transparent"}
-        `}
+      className={`header fixed z-30 w-full top-0 transition-all duration-300 ${scrolled ? "bg-body" : "bg-transparent"}`}
     >
-      <nav className="container flex items-center justify-between relative">
-        <div className="flex items-center gap-16">
+      <nav className="container mx-0 max-w-full lg:max-w-[1280px] lg:mx-auto flex items-center justify-between relative">
+        <div className="flex items-center lg:gap-16">
           <Logo />
           {/* Desktop Menu */}
-          <ul className="hidden lg:flex gap-[8px] items-center">
+          <ul className="hidden md:flex gap-[8px] items-center">
             {main.map((menu, i) => (
               <li key={i} className="nav-item group relative">
                 {menu.hasChildren && menu.children?.length ? (
@@ -50,12 +49,7 @@ const Header: React.FC = () => {
                       }`}
                     >
                       {menu.name}
-                      <svg
-                        className="h-4 w-4 fill-current ml-2 transition-transform duration-300 ease-in-out group-hover:rotate-180"
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                      </svg>
+                      <MdKeyboardArrowDown className="ml-2 group-hover:rotate-180 transition-transform duration-300" />
                     </span>
                     {/* Hover Dropdown */}
                     <div className="hidden md:block absolute top-full left-0 mt-2 w-[730px] h-[232px] z-50 rounded-xl bg-dark p-7 text-text-light/[0.9] text-sm leading-6 invisible group-hover:opacity-100 group-hover:visible cursor-default duration-300">
@@ -112,12 +106,12 @@ const Header: React.FC = () => {
         <div className="flex items-center gap-4 relative">
           <Link
             href="/get-template"
-            className="btn btn-secondary hidden lg:inline-block"
+            className="btn btn-secondary hidden md:inline-block"
           >
             Get This Template
           </Link>
           <button
-            className="lg:hidden text-4xl text-text-light cursor-pointer"
+            className="md:hidden text-4xl text-text-light cursor-pointer"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
           >

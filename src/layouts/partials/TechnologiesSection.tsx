@@ -26,7 +26,10 @@ const Technologies: React.FC<Props> = ({ data }) => {
   const defaultFlex = "md:flex-[1_1_285px]";
 
   return (
-    <section className="section-sm">
+    <section
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    className="section-sm">
       <div className="container">
         <SectionHeader
           skewtext={header.skewtext ?? ""}
@@ -42,7 +45,10 @@ const Technologies: React.FC<Props> = ({ data }) => {
           </Link>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6 overflow-hidden">
+        <div 
+        data-aos="fade-up"
+        data-aos-duration="1000"
+        className="flex flex-col lg:flex-row gap-6 overflow-hidden">
           {cards.map((card, index) => {
             const isActive = activeIndex === index;
             const showTags = hoveredIndex === index;

@@ -27,7 +27,10 @@ export default function BlogSection({ data }: Props) {
   }, [visibleCount]);
 
   return (
-    <section className="section-sm" id="blogSection">
+    <section
+    data-aos="fade-up"
+    data-aos-duration="1000"
+    className="section-sm" id="blogSection">
       <div className="container">
         <div className="mb-8 md:mb-16">
           <SectionHeader
@@ -48,7 +51,7 @@ export default function BlogSection({ data }: Props) {
               key={card.id}
               href={card.href}
               data-aos="fade-up"
-              data-aos-duration={card.duration}
+              data-aos-duration="1000"
               className="blog-card group relative h-[350px] md:h-[550px] rounded-3xl"
             >
               <Image
@@ -64,7 +67,10 @@ export default function BlogSection({ data }: Props) {
                     <ArrowButton padding={"p-7"} />
                   </div>
                 </div>
-                <div className="mt-auto flex flex-col gap-2 text-text-dark">
+                <div
+                data-aos="fade-up"
+                data-aos-duration="1000"
+                className="mt-auto flex flex-col gap-2 text-text-dark">
                   <span className="text-sm leading-6 py-1 px-4 rounded-full bg-text-light text-text-dark w-fit">
                     {card.category}
                   </span>

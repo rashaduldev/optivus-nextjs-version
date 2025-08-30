@@ -1,9 +1,9 @@
 {
-  "name": "nextplate",
-  "version": "4.2.2",
-  "description": "Nextjs and Tailwindcss boilerplate",
-  "author": "zeon.studio",
-  "license": "MIT",
+  "name": "themefisher",
+  "version": "1.0.0",
+  "description": "Optivus Nextjs and Tailwindcss version",
+  "author": "themefisher",
+  "license": "UNLICENSED",
   "packageManager": "yarn@1.22.22",
   "scripts": {
     "dev": "yarn generate-json && next dev --turbopack",
