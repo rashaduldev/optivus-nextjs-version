@@ -9,6 +9,7 @@ interface BrandSectionProps {
   paddingT?: string;
   paddingB?: string;
   paddingLR?: string;
+  text?:string;
 }
 
 const BrandSection: React.FC<BrandSectionProps> = ({
@@ -16,6 +17,7 @@ const BrandSection: React.FC<BrandSectionProps> = ({
   paddingT,
   paddingB,
   paddingLR,
+  text
 }) => {
   return (
     <section
@@ -25,6 +27,7 @@ const BrandSection: React.FC<BrandSectionProps> = ({
         paddingB ?? "py-16 xl:py-20"
       } ${paddingLR ?? "px-4 md:px-5 lg:px-0 xl:px-7"}`}
     >
+      <p className="text-center mb-11 leading-7">{text}</p>
       <div className="container mx-auto">
         <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-[27px]">
           {data.brands.map((brand, index) => (

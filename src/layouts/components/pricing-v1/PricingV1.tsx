@@ -54,7 +54,7 @@ export default function PricingV1() {
     <section
     data-aos="fade-up"
     data-aos-duration="1000"
-    className="section-sm pt-25 md:pt-45 pb-0 relative overflow-hidden">
+    className="section-sm pt-25 md:pt-45 pb-0">
       <div className="container">
         {/* Section Header */}
         <header className="text-center mb-10">

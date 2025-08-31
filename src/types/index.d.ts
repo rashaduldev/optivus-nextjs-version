@@ -108,6 +108,36 @@ export interface AboutMeData {
     sections: { label: string; value: number; color: string }[];
   };
 }
+// About us v2
+type AboutData = {
+  pageHeader: {
+    title: string;
+    description: string;
+    skewtext: string;
+    skewBg: string;
+    textColor: string;
+    alignment: string;
+  };
+  visionMission: {
+    title: string;
+    description1: string;
+    description2: string;
+    img1: string;
+    img2: string;
+  }[];
+  cardsLeft: { counter: number; unit: string; text: string }[];
+  ratedCards: { counter: number; unit: string; text: string }[];
+};
+// Pricing v2
+export interface FeatureRow {
+  title: string;
+  desc: string;
+  starter: string;
+  professional: string;
+  enterprise: string;
+  corporate: string;
+  isIcon?: boolean;
+}
 
 // Industry
 export interface IndustryItem {
@@ -331,3 +361,10 @@ export interface IMenuJSON {
   header: IHeader;
   footer: IFooter;
 }
+// 
+export type ValueCard = {
+title: string;
+icon: string;
+alt: string;
+description: string;
+};

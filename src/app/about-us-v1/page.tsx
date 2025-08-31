@@ -11,19 +11,14 @@ import BlogSection from "@/partials/BlogSection";
 import SeoMeta from "@/partials/SeoMeta";
 const brandData = getMDData<BrandData>("sections/brandimg.md");
 
-const AboutUs: React.FC = () => {
+const AboutUsV1: React.FC = () => {
 const calltoaction = getMDData<Call_to_action>("sections/call-to-action.md");
 const blogData = getMDData<BlogData>("sections/blog.md");
   return (
    <>
    <SeoMeta/>
     <div className="overflow-hidden">
-      <section className="section-sm pt-25 md:pt-45 pb-6 relative overflow-hidden">
-        {/* Glow layers */}
-        <div className="glow-layer left-1/2 -top-20"></div>
-        <div className="glow-layer left-[10%] top-0"></div>
-        <div className="glow-layer -right-[20%] top-[10%]"></div>
-
+      <section className="section-sm pt-25 md:pt-45 pb-6">
         <div className="container">
           <header>
             <PageHeader
@@ -175,4 +170,4 @@ const blogData = getMDData<BlogData>("sections/blog.md");
   );
 };
 
-export default AboutUs;
+export default AboutUsV1;

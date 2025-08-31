@@ -15,17 +15,7 @@ const PricingPage: React.FC = () => {
   return (
     <div className="overflow-hidden">
       {/* Pricing Banner */}
-      <section className="section-sm pt-25 md:pt-45 relative overflow-hidden">
-        <div
-          className="absolute top-0 inset-0 w-full h-[70%] bg-cover bg-center animate-horizontal-expand origin-center -z-10"
-          style={{ backgroundImage: "url('images/banner.svg')" }}
-        />
-
-        {/* Glow Layers */}
-        <div className="glow-layer left-1/2 -top-20"></div>
-        <div className="glow-layer left-[10%] top-0"></div>
-        <div className="glow-layer -right-[20%] top-[30%]"></div>
-
+      <section className="section-sm pt-25 md:pt-45">
         <div
           className="container flex flex-col items-center gap-[40px]"
           data-aos="fade-up"

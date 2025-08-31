@@ -71,7 +71,10 @@ const CallToAction: React.FC<Props> = ({ data }) => {
           {/* Right Image & Bar */}
           <div className="flex flex-col lg:flex-row items-center gap-10">
             {/* Bar Cards */}
-            <div className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
+            <div
+            data-aos="fade-up"
+              data-aos-duration="1000"
+            className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
               {/* Bar 1 */}
               <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[114px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-secondary">
                 <div className="px-[5px] pb-4 flex flex-col justify-between">

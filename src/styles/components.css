@@ -29,3 +29,12 @@
 .glow-layer {
   @apply pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rotate-[19deg] w-[600px] h-[200px] bg-white/10 blur-3xl rounded-full z-[-1];
 }
+/*  */
+@keyframes float-updown {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

@@ -60,24 +60,27 @@ export default function RootLayout({
         <Providers>
           <LenisProvider>
             <AOSInit />
-          <Header />
-          <div className="relative overflow-hidden">
-            <main className="relative overflow-hidden z-10">{children}</main>
-            <StarAnimation /> 
-            <>
-              <div
-                className="absolute top-0 left-0 w-full h-screen bg-cover bg-center"
-                style={{
-                  backgroundImage: "url('/images/banner.svg')",
-                  animation: "bgzoom 20s ease-in-out infinite",
-                  transformOrigin: "center",
-                  zIndex: 0,
-                }}
-              >
-                </div>
-            </>
-          </div>
-          <Footer />
+            <Header />
+            <div className="relative overflow-hidden">
+              <main className="relative overflow-hidden z-10">{children}</main>
+              <StarAnimation />
+              <>
+                <div
+                  className="absolute top-0 left-0 w-full h-screen bg-cover bg-center"
+                  style={{
+                    backgroundImage: "url('/images/banner.svg')",
+                    animation: "bgzoom 20s ease-in-out infinite",
+                    transformOrigin: "center",
+                    zIndex: 0,
+                  }}
+                ></div>
+                {/* Glow layers */}
+                <div className="glow-layer left-1/2 -top-20"></div>
+                <div className="glow-layer left-[10%] top-0"></div>
+                <div className="glow-layer -right-[20%] top-[10%]"></div>
+              </>
+            </div>
+            <Footer />
           </LenisProvider>
         </Providers>
       </body>

@@ -68,8 +68,8 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
               <p className="text-sm leading-6">{leftCard.description}</p>
 
               <Link
-              data-aos="fade-up"
-              data-aos-duration="1000"
+                data-aos="fade-up"
+                data-aos-duration="1000"
                 href={leftCard.buttonLink}
                 className="btn btn-primary w-fit mt-10 md:mt-18"
               >
@@ -108,7 +108,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
               </div>
 
               {/* Floating Card */}
-              <div className="absolute bottom-6 left-6 bg-light text-text-dark p-4 rounded-2xl shadow-lg max-w-[180px] animate-[float-diagonal_10s_ease-in-out_infinite]">
+              <div className="absolute bottom-6 left-6 bg-light text-text-dark p-4 rounded-2xl shadow-lg max-w-[180px] animate-[float-updown_6s_ease-in-out_infinite]">
                 <div className="flex flex-col gap-4">
                   <div>
                     <h6 className="text-lg font-semibold text-text-dark leading-7">
@@ -125,25 +125,29 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
               </div>
             </div>
           </article>
-
           {/* Right Cards */}
           <aside className="flex flex-col sm:flex-row md:flex-row lg:flex-row xl:flex-col gap-10 xl:gap-0 xl:max-w-[312px] w-full">
             {rightCards.map((card, idx) => (
-              <div key={idx} className="flex-1 p-0 md:p-8">
-                <div className="w-14 h-14 p-3 bg-dark rounded-full flex items-center justify-center">
-                  <Image
-                    src={card.icon}
-                    alt={card.title + " icon"}
-                    className="w-[25px] h-[25px]"
-                    height={24}
-                    width={24}
-                  />
+              <React.Fragment key={idx}>
+                <div className="flex-1 p-0 md:p-8">
+                  <div className="w-14 h-14 p-3 bg-dark rounded-full flex items-center justify-center">
+                    <Image
+                      src={card.icon}
+                      alt={card.title + " icon"}
+                      className="w-[25px] h-[25px]"
+                      height={24}
+                      width={24}
+                    />
+                  </div>
+                  <h6 className="text-xl leading-7 font-medium tracking-[-0.5px] mt-5 mb-3">
+                    {card.title}
+                  </h6>
+                  <p className="text-sm leading-6">{card.text}</p>
                 </div>
-                <h6 className="text-xl leading-7 font-medium tracking-[-0.5px] mt-5 mb-3">
-                  {card.title}
-                </h6>
-                <p className="text-sm leading-6">{card.text}</p>
-              </div>
+                {idx !== rightCards.length - 1 && (
+                  <hr className="hidden xl:block border-t border-border my-14" />
+                )}
+              </React.Fragment>
             ))}
           </aside>
         </div>

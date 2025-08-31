@@ -5,7 +5,10 @@ const NotFound = async () => {
   return (
     <>
       <SeoMeta title={"Page Not Found"} />
-      <section className="section-sm text-center">
+      <section
+      data-aos="fade-up"
+      data-aos-duration="1000"
+      className="section-sm text-center">
         <div className="container">
           <div className="row justify-center">
             <div className="sm:col-10 md:col-8 lg:col-6">
