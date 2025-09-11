@@ -368,3 +368,27 @@ icon: string;
 alt: string;
 description: string;
 };
+// pricing v1
+export interface PricingPlan {
+  name: string;
+  highlights?: string;
+}
+
+export interface PricingFeature {
+  title: string;
+  description: string;
+  values: string[];
+}
+
+export interface StartupPlan {
+  title: string;
+  description: string;
+  link: string;
+  buttonText: string;
+}
+
+export interface PricingV1 {
+  plans: PricingPlan[];
+  features: PricingFeature[];
+  startupPlan: StartupPlan;
+}
