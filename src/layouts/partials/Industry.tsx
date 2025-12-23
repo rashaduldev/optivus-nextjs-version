@@ -43,10 +43,10 @@ const Industry: React.FC<Props> = ({ data }) => {
                 height={60}
                 src={industry.icon}
                 alt={industry.alt}
-                className="w-[60px] h-[60px]"
+                className="w-15 h-15"
               />
               <div className="mt-5">
-                <h6 className="text-xl leading-[34px] font-medium tracking-[-0.5px] mb-3">
+                <h6 className="text-xl leading-8.5 font-medium tracking-[-0.5px] mb-3">
                   {industry.title}
                 </h6>
                 <span className="text-sm leading-6">{industry.description}</span>

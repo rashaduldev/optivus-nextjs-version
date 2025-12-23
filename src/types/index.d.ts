@@ -254,6 +254,20 @@ export type Testimonial = {
   content: string;
 };
 
+// testomonial cards
+export interface ReviewItem {
+  rating: number; // 1–5
+  title: string;
+  description: string;
+  avatar: string;
+  name: string;
+  role: string;
+}
+
+export interface ReviewData {
+  items: ReviewItem[];
+}
+
 // call to action
 export interface CallToActionData {
   enable: boolean;

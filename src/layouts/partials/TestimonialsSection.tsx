@@ -34,7 +34,7 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
               {enable &&
                 testimonials?.map((item, index) => (
                   <SwiperSlide key={index}>
-                    <article className="swiper-slide px-5 py-5 sm:px-5 sm:py-8 md:px-10 md:py-15 flex flex-col justify-center select-none border border-border bg-dark rounded-3xl cursor-pointer lg:h-[278px]">
+                    <article className="swiper-slide px-5 py-5 sm:px-5 sm:py-8 md:px-10 md:py-15 flex flex-col justify-center select-none border border-border bg-dark rounded-3xl cursor-pointer lg:h-69.5">
                       {/* Stars */}
                       <header className="flex items-center space-x-1">
                         {Array.from({ length: 5 }).map((_, i) =>
@@ -66,7 +66,7 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
                       <h5 className="text-xl leading-8 font-medium lg:tracking-[-0.5px] mb-4 mt-6">
                         {item.title}
                       </h5>
-                      <p className="max-w-[560px] text-sm leading-6">{item.content}</p>
+                      <p className="max-w-140 text-sm leading-6">{item.content}</p>
 
                       {/* Avatar + Name */}
                       <figure className="flex items-center gap-4 mt-6">
@@ -75,7 +75,7 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
                           alt={item.name}
                           width={56}
                           height={56}
-                          className="rounded-full w-[56px] h-[56px] border-2 border-text-light"
+                          className="rounded-full w-14 h-14 border-2 border-text-light"
                         />
                         <figcaption className="flex flex-col">
                           <span className="text-sm leading-6 font-semibold text-text-light">
@@ -95,14 +95,14 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ data }) => {
             data-aos="fade-up"
             data-aos-duration="1000"
             id="right-facts"
-            className="w-full md:min-w-full lg:max-w-[356px] lg:min-w-0 bg-primary px-8 py-10 rounded-3xl flex flex-col justify-between text-center lg:text-left"
+            className="w-full md:min-w-full lg:max-w-89 lg:min-w-0 bg-primary px-8 py-10 rounded-3xl flex flex-col justify-between text-center lg:text-left"
           >
             <h6 className="text-lg font-semibold text-text-dark leading-7">{fact}</h6>
             <div>
               <h1 className="text-7xl leading-20 font-medium tracking-tight text-text-dark">
                 {count}+
               </h1>
-              <p className="font-medium text-text-dark/[0.8] leading-7">{factP}</p>
+              <p className="font-medium text-text-dark/80 leading-7">{factP}</p>
             </div>
           </aside>
         </div>

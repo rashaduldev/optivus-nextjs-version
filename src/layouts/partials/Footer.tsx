@@ -19,19 +19,19 @@ export default function Footer() {
     <footer
     data-aos="fade-up"
     data-aos-duration="1000"
-    className="py-10 xl:py-20 px-[30px] text-center md:text-left">
-      <div className="flex flex-col gap-10 md:gap-20 lg:gap-[120px] max-w-[1280px] mx-auto">
+    className="py-10 xl:py-20 px-7.5 text-center md:text-left">
+      <div className="flex flex-col gap-10 md:gap-20 lg:gap-30 max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="flex flex-col xl:flex-row gap-10 xl:gap-0 justify-between">
-          <div className="w-full md:max-w-[520px] flex flex-col gap-15">
+          <div className="w-full md:max-w-130 flex flex-col gap-15">
             <div className="flex flex-col gap-4">
-              <div className="flex items-center max-w-[328px] mx-auto md:mx-0">
+              <div className="flex items-center max-w-82 mx-auto md:mx-0">
                 <Image
                   src={footerData.logo}
                   alt="Footer Logo"
                   width={326}
                   height={80}
-                  className="w-[160px] h-[40px] md:w-[280px] md:h-[70px] lg:w-[328px] lg:h-[82px] px-4"
+                  className="w-40 h-10 md:w-70 md:h-17.5 lg:w-82 lg:h-20.5 px-4"
                 />
               </div>
               <p data-aos="fade-up"
@@ -57,14 +57,14 @@ export default function Footer() {
           <div
           data-aos="fade-up"
           data-aos-duration="1000"
-          className="flex flex-col md:flex-row justify-between w-full xl:max-w-[560px] gap-10 lg:gap-0">
+          className="flex flex-col md:flex-row justify-between w-full xl:max-w-140 gap-10 lg:gap-0">
             {footerData.sections.map((section, i) => (
               <div
                 key={i}
                 className={`w-full ${
                   section.title === "Address"
-                    ? "lg:min-w-[150px] lg:max-w-[218px]"
-                    : "lg:max-w-[150px]"
+                    ? "lg:min-w-37.5 lg:max-w-54.5"
+                    : "lg:max-w-37.5"
                 } flex flex-col gap-4`}
               >
                 <h6 className="text-lg leading-7">{section.title}</h6>
@@ -82,8 +82,8 @@ export default function Footer() {
                 )}
 
                 {section.address && (
-                  <ul className="flex flex-col gap-[30px]">
-                    <li className="max-w-[250px] mx-auto">
+                  <ul className="flex flex-col gap-7.5">
+                    <li className="max-w-62.5 mx-auto">
                       <span className="p">{section.address}</span>
                     </li>
                     {section.phone && (
@@ -108,11 +108,12 @@ export default function Footer() {
           <span className="opacity-50 text-sm font-normal">
             Copyright © <span id="currentYear"></span>{" "}
             <a
-              href="https://themefisher.com"
+              href="https://rashaduldev01.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
+              className="font-bold"
             >
-              Themefisher
+              rashaduldev
             </a>
             . All Rights Reserved.
           </span>
@@ -129,7 +130,7 @@ export default function Footer() {
                   {link.name}
                 </Link>
                 {i < footerData.bottomLinks.length - 1 && (
-                  <span className="w-[1px] h-2 bg-default opacity-50"></span>
+                  <span className="w-px h-2 bg-default opacity-50"></span>
                 )}
               </React.Fragment>
             ))}

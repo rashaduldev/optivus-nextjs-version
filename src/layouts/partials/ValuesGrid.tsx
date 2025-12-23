@@ -9,7 +9,7 @@ export default function ValuesGrid({ cards }: Props) {
       {cards.map((card) => (
         <div key={card.title} className="rounded-4xl flex flex-col gap-6 border border-border p-9 shadow-md bg-dark">
           <div>
-            <Image height={500} width={400} className="min-w-[60px] min-h-[60px] max-w-[60px]" src={card.icon} alt={card.alt} />
+            <Image height={500} width={400} className="min-w-15 min-h-15 max-w-15" src={card.icon} alt={card.alt} />
           </div>
           <div className="flex flex-col gap-4">
             <h5 className="h6 leading-7">{card.title}</h5>

@@ -63,11 +63,6 @@ Or leave it empty and use the [link text itself].
 
 example.com (but not on Github, for example).
 
-Some text to show that the reference links can follow later.
-
-[arbitrary case-insensitive reference text]: https://www.themefisher.com
-[1]: https://gethugothemes.com
-[link text itself]: https://www.getjekyllthemes.com
 
 ---
 

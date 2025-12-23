@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Optivus",
-    "base_url": "https://Optivus.netlify.app",
+    "base_url": "https://optivus-nextplate.vercel.app",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/images/fav-icon.svg",
@@ -23,7 +23,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "Designed And Developed by [Zeon Studio](https://zeon.studio)"
+    "copyright": "Designed And Developed by [rashaduldev](https://rashaduldev01.vercel.app)"
   },
 
   "navigation_button": {
@@ -39,12 +39,12 @@
 
   "disqus": {
     "enable": true,
-    "shortname": "themefisher-nextplate",
+    "shortname": "optivus-nextjs",
     "settings": {}
   },
 
   "metadata": {
-    "meta_author": "Themefisher",
+    "meta_author": "rashaduldev",
     "meta_image": "/images/og-image.png",
     "meta_description": "Next Boilerplate"
   }

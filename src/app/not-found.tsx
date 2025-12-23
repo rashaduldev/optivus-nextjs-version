@@ -1,5 +1,7 @@
 import SeoMeta from "@/partials/SeoMeta";
 import Link from "next/link";
+import iamge from '../../public/images/404.svg'
+import Image from "next/image";
 
 const NotFound = async () => {
   return (
@@ -12,9 +14,10 @@ const NotFound = async () => {
         <div className="container">
           <div className="row justify-center">
             <div className="sm:col-10 md:col-8 lg:col-6">
-              <span className="text-[8rem] block font-bold text-text-dark ">
+              {/* <span className="text-[8rem] block font-bold text-white ">
                 404
-              </span>
+              </span> */}
+              <Image className="mx-auto" src={iamge} alt="404 page" height={300} width={300}/>
               <h1 className="h2 mb-4">Page not found</h1>
               <div className="content">
                 <p>
@@ -22,7 +25,7 @@ const NotFound = async () => {
                   name changed, or is temporarily unavailable.
                 </p>
               </div>
-              <Link href="/" className="btn btn-primary mt-8">
+              <Link href="/" className="btn btn-primary mt-8 z-50">
                 Back to home
               </Link>
             </div>

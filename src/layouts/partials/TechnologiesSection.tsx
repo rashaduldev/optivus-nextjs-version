@@ -57,7 +57,7 @@ const Technologies: React.FC<Props> = ({ data }) => {
               <div
                 key={index}
                 ref={(el) => { cardRefs.current[index] = el; }}
-                className={`card group relative rounded-[40px] overflow-hidden flex-shrink transition-all duration-700 ease-in-out bg-text-light w-full h-[300px] sm:h-[280px] md:h-[420px] lg:h-[650px]
+                className={`card group relative rounded-[40px] overflow-hidden shrink transition-all duration-700 ease-in-out bg-text-light w-full h-75 sm:h-70 md:h-105 lg:h-162.5
                   ${isActive ? expandedFlexes[index] : defaultFlex}`}
                 onMouseEnter={() => {
                   setHoveredIndex(index);
@@ -73,7 +73,7 @@ const Technologies: React.FC<Props> = ({ data }) => {
                   className="w-full h-full object-cover"
                 />
 
-                <div className="absolute inset-x-0 top-0 h-full md:min-h-[420px] lg:h-[650px] px-6 py-8 text-text-dark transition-colors duration-900 flex flex-col justify-between">
+                <div className="absolute inset-x-0 top-0 h-full md:min-h-105 lg:h-162.5 px-6 py-8 text-text-dark transition-colors duration-900 flex flex-col justify-between">
                   <div className="flex justify-between items-center w-full">
                     <div
                       id="tagButtons"
@@ -83,7 +83,7 @@ const Technologies: React.FC<Props> = ({ data }) => {
                       {card.tags.map((tag, i) => (
                         <span
                           key={i}
-                          className="inline-block py-[4px] px-[16px] rounded-full bg-text-light text-sm flex-shrink-0"
+                          className="inline-block py-1 px-4 rounded-full bg-text-light text-sm shrink-0"
                         >
                           {tag}
                         </span>
@@ -95,14 +95,14 @@ const Technologies: React.FC<Props> = ({ data }) => {
                   </div>
 
                   {/* Gradient Overlay */}
-                  <div className="absolute left-0 h-full md:bottom-0 w-full md:h-32 lg:h-[250px] pointer-events-none z-0">
-                    <div className="absolute inset-0 bg-gradient-to-t from-light via-light/70 to-transparent"></div>
+                  <div className="absolute left-0 h-full md:bottom-0 w-full md:h-32 lg:h-62.5 pointer-events-none z-0">
+                    <div className="absolute inset-0 bg-linear-to-t from-light via-light/70 to-transparent"></div>
                   </div>
 
                   {/* Title & Subtitle */}
                   <div className="relative z-10 flex flex-col gap-2">
                     <h4 className="text-3xl font-medium text-text-dark tracking-[-1px]">{card.title}</h4>
-                    <p className="text-text-dark/[0.36] text-xs">{card.subtitle}</p>
+                    <p className="text-text-dark/36 text-xs">{card.subtitle}</p>
                   </div>
                 </div>
               </div>

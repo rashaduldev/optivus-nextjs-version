@@ -9,7 +9,7 @@
 
 /* container */
 .container {
-  @apply mx-auto xl:!max-w-[1280px] px-4 md:px-5 xl:px-0;
+  @apply mx-auto xl:max-w-7xl! px-4 md:px-5 xl:px-0;
 }
 /* Banner */
 @keyframes zoomInOut {
@@ -27,7 +27,7 @@
 
 /* glow layer */
 .glow-layer {
-  @apply pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rotate-[19deg] w-[600px] h-[200px] bg-white/10 blur-3xl rounded-full z-[-1];
+  @apply pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rotate-19 w-150 h-50 bg-white/10 blur-3xl rounded-full z-[-1];
 }
 /*  */
 @keyframes float-updown {

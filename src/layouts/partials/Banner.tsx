@@ -56,9 +56,9 @@ const Banner = ({ banner }: BannerProps) => {
       <div className="container px-10 relative">
         {/* Product Hunt Badge */}
         <div className="flex justify-center mb-5">
-          <aside className="bg-dark/70 border-border border-[1px] rounded-lg py-[12px] px-[16px] inline-flex items-center gap-5">
+          <aside className="bg-dark/70 border-border border rounded-lg py-3 px-4 inline-flex items-center gap-5">
             <Image
-              className="w-[21px] h-[28px]"
+              className="w-5.25 h-7"
               src={banner.productImage}
               width={100}
               height={100}
@@ -75,15 +75,15 @@ const Banner = ({ banner }: BannerProps) => {
         </div>
         {/* Hero Section */}
         <div className="row justify-center">
-          <div className="text-center max-w-[845px]">
+          <div className="text-center max-w-211.25">
             <h1
-              className="mb-4 text-[45px] md:text-h2 lg:text-[116px] font-medium leading-16 lg:leading-[116px] tracking-[-2px]"
+              className="mb-4 text-[45px] md:text-h2 lg:text-[116px] font-medium leading-16 lg:leading-29 tracking-[-2px]"
               dangerouslySetInnerHTML={markdownify(banner.title)}
             />
             <p
               data-aos="fade-up"
               data-aos-duration="600"
-              className="mb-8 text-lg leading-7 max-w-[574px] mx-auto tracking-[-0.5]"
+              className="mb-8 text-lg leading-7 max-w-143.5 mx-auto tracking-[-0.5]"
             >
               <span
                 dangerouslySetInnerHTML={markdownify(banner.contentf ?? "")}
@@ -126,10 +126,10 @@ const Banner = ({ banner }: BannerProps) => {
       {/* Video Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-dark/70 h-screen"
+          className="fixed inset-0 z-99999 flex items-center justify-center bg-dark/70 h-screen"
           onClick={handleOverlayClick}
         >
-          <div className="relative w-full max-w-[893px] h-[80vh] md:h-auto aspect-video shadow-xl overflow-auto rounded-lg bg-dark pointer-events-auto">
+          <div className="relative w-full max-w-223.25 h-[80vh] md:h-auto aspect-video shadow-xl overflow-auto rounded-lg bg-dark pointer-events-auto">
             <button
               onClick={closeModal}
               className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-5xl font-normal text-light cursor-pointer z-10"

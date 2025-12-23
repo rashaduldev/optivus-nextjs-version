@@ -12,7 +12,7 @@ banner:
     enable: true
     btngetstarted: "Get Started Now"
     btnvedio: "Watch our video"
-    link: "https://github.com/zeon-studio/nextplate"
+    link: "https://github.com/rashaduldev/nextplate"
 
 # Features
 # ABout Me

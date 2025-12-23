@@ -16,7 +16,7 @@ const CallToAction: React.FC<Props> = ({ data }) => {
     <section
       data-aos="fade-up"
       data-aos-duration="1000"
-      className="section-sm xl:pb-[120px]"
+      className="section-sm xl:pb-30"
     >
       <style>
         {`
@@ -43,7 +43,7 @@ const CallToAction: React.FC<Props> = ({ data }) => {
 
         {/* Content */}
         <div className="relative z-10 flex flex-col lg:flex-row gap-20 lg:gap-10 items-center justify-between md:p-15 p-8">
-          <div className="max-w-[500px] text-center lg:text-left">
+          <div className="max-w-125 text-center lg:text-left">
             <h4
               data-aos="fade-up"
               data-aos-duration="1000"
@@ -76,9 +76,9 @@ const CallToAction: React.FC<Props> = ({ data }) => {
               data-aos-duration="1000"
             className="flex flex-row gap-2 sm:gap-4 md:gap-6 items-end">
               {/* Bar 1 */}
-              <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[114px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-secondary">
-                <div className="px-[5px] pb-4 flex flex-col justify-between">
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
+              <div className="relative w-25 sm:w-27.5 lg:w-35.5 h-28.5 rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-secondary">
+                <div className="px-1.25 pb-4 flex flex-col justify-between">
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-24 h-3 bg-dark rounded-3xl"></div>
                   <div className="flex flex-col items-center">
                     <h5 className="text-3xl font-medium text-text-dark">
                       <AnimatedCounter target={30} />%
@@ -91,9 +91,9 @@ const CallToAction: React.FC<Props> = ({ data }) => {
               </div>
 
               {/* Bar 2 */}
-              <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[285px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-tertiary">
-                <div className="px-[5px] pb-4 flex flex-col justify-between">
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
+              <div className="relative w-25 sm:w-27.5 lg:w-35.5 h-71.25 rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-tertiary">
+                <div className="px-1.25 pb-4 flex flex-col justify-between">
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-24 h-3 bg-dark rounded-3xl"></div>
                   <div className="flex flex-col items-center">
                     <h4 className="text-3xl font-medium text-text-dark">
                       <AnimatedCounter target={75} />%
@@ -106,9 +106,9 @@ const CallToAction: React.FC<Props> = ({ data }) => {
               </div>
 
               {/* Bar 3 */}
-              <div className="relative w-[100px] sm:w-[110px] lg:w-[142px] h-[380px] rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-quinary">
-                <div className="px-[5px] pb-4 flex flex-col justify-between">
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-[96px] h-3 bg-dark rounded-3xl"></div>
+              <div className="relative w-25 sm:w-27.5 lg:w-35.5 h-95 rounded-3xl flex flex-col justify-end shadow-lg overflow-hidden bg-quinary">
+                <div className="px-1.25 pb-4 flex flex-col justify-between">
+                  <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[80%] max-w-24 h-3 bg-dark rounded-3xl"></div>
                   <div className="flex flex-col items-center">
                     <h4 className="text-3xl font-medium text-text-dark">
                       <AnimatedCounter target={10} />

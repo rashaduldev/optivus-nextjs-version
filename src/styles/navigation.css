@@ -19,7 +19,7 @@
 }
 
 .nav-link {
-  @apply bg-dark border border-border/70 antialiased rounded-[8px] relative cursor-pointer block text-text-light text-center px-[12px] py-[4px] hover:text-primary;
+  @apply bg-dark border border-border/70 antialiased rounded-lg relative cursor-pointer block text-text-light text-center px-3 py-1 hover:text-primary;
 }
 
 .nav-dropdown {
@@ -35,11 +35,11 @@
 }
 
 .nav-dropdown-list {
-  @apply bg-body z-10 min-w-[180px] rounded p-4 shadow-sm hidden lg:invisible lg:absolute lg:block lg:opacity-0;
+  @apply bg-body z-10 min-w-45 rounded p-4 shadow-sm hidden lg:invisible lg:absolute lg:block lg:opacity-0;
 }
 
 .nav-dropdown-item {
-  @apply [&:not(:last-child)]:mb-2;
+  @apply not-last:mb-2;
 }
 
 .nav-dropdown-link {

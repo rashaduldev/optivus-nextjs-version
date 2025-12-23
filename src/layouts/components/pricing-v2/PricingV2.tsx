@@ -137,13 +137,13 @@ export default function PricingV2() {
               </Link>
               </button>
               {plan.popular && (
-                <span className="absolute top-4 right-6 px-3 py-[2px] bg-tertiary rounded-full text-sm font-medium text-text-dark">
+                <span className="absolute top-4 right-6 px-3 py-0.5 bg-tertiary rounded-full text-sm font-medium text-text-dark">
                   Popular
                 </span>
               )}
               <ul className="space-y-4">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm leading-6 text-text-light/[0.9]">
+                  <li key={f} className="flex items-center gap-2 text-sm leading-6 text-text-light/90">
                     <Image src="/images/Plus.svg" alt="plus" width={16} height={16} />
                     {f}
                   </li>

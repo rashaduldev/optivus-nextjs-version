@@ -30,11 +30,11 @@ const Header: React.FC = () => {
     <header
       className={`header fixed z-30 w-full top-0 transition-all duration-300 ${scrolled ? "bg-body" : "bg-transparent"}`}
     >
-      <nav className="container mx-0 max-w-full lg:max-w-[1280px] lg:mx-auto flex items-center justify-between relative">
+      <nav className="container mx-0 max-w-full lg:max-w-7xl lg:mx-auto flex items-center justify-between relative">
         <div className="flex items-center lg:gap-16">
           <Logo />
           {/* Desktop Menu */}
-          <ul className="hidden md:flex gap-[8px] items-center">
+          <ul className="hidden md:flex gap-2 items-center">
             {main.map((menu, i) => (
               <li key={i} className="nav-item group relative">
                 {menu.hasChildren && menu.children?.length ? (
@@ -52,7 +52,7 @@ const Header: React.FC = () => {
                       <MdKeyboardArrowDown className="ml-2 group-hover:rotate-180 transition-transform duration-300" />
                     </span>
                     {/* Hover Dropdown */}
-                    <div className="hidden md:block absolute top-full left-0 mt-2 w-[730px] h-[232px] z-50 rounded-xl bg-dark p-7 text-text-light/[0.9] text-sm leading-6 invisible group-hover:opacity-100 group-hover:visible cursor-default duration-300">
+                    <div className="hidden md:block absolute top-full left-0 mt-2 w-182.5 h-58 z-50 rounded-xl bg-dark p-7 text-text-light/90 text-sm leading-6 invisible group-hover:opacity-100 group-hover:visible cursor-default duration-300">
                       <div className="flex flex-row gap-8">
                         {[0, 1, 2].map((col) => (
                           <ul key={col} className="flex flex-col gap-2">
@@ -72,7 +72,7 @@ const Header: React.FC = () => {
                               ))}
                           </ul>
                         ))}
-                        <div className="flex items-center justify-center w-[250px]">
+                        <div className="flex items-center justify-center w-62.5">
                           <Image
                             width={250}
                             height={150}
@@ -105,7 +105,7 @@ const Header: React.FC = () => {
         {/* Right Side */}
         <div className="flex items-center gap-4 relative">
           <Link
-            href="/get-template"
+            href="/contact"
             className="btn btn-secondary hidden md:inline-block"
           >
             Get This Template

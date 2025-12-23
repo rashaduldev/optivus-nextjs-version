@@ -24,7 +24,7 @@ const PricingV1Table: React.FC = () => {
             <h4 className="text-[36px leading-9">
               Startup Boost Plan: Free for first year
             </h4>
-            <p className="mt-3 mb-5 max-w-[545px] mx-auto">
+            <p className="mt-3 mb-5 max-w-136.25 mx-auto">
               Designed exclusively for startups less than 1 year old to help
               them kickstart their AI journey.
             </p>
@@ -79,9 +79,9 @@ const PricingV1Table: React.FC = () => {
               {/* Row 1 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">User Accounts</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       The number of users allowed to access the plan.
                     </span>
                   </div>
@@ -99,9 +99,9 @@ const PricingV1Table: React.FC = () => {
               {/* Row 2 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Core AI Tools</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       Access to essential AI features and modules.
                     </span>
                   </div>
@@ -124,9 +124,9 @@ const PricingV1Table: React.FC = () => {
                 {/* Row 3 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Core AI Tools</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       Access to essential AI features and modules.
                     </span>
                   </div>
@@ -149,9 +149,9 @@ const PricingV1Table: React.FC = () => {
                 {/* Row 4 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Core AI Tools</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       Access to essential AI features and modules.
                     </span>
                   </div>
@@ -174,9 +174,9 @@ const PricingV1Table: React.FC = () => {
                 {/* Row 5 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Core AI Tools</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       Access to essential AI features and modules.
                     </span>
                   </div>
@@ -199,9 +199,9 @@ const PricingV1Table: React.FC = () => {
                {/* Row 6 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Industry-Specific AI Models</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       The number of users allowed to access the plan.
                     </span>
                   </div>
@@ -219,9 +219,9 @@ const PricingV1Table: React.FC = () => {
                {/* Row 7 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Dedicated Account Manager</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       The number of users allowed to access the plan.
                     </span>
                   </div>
@@ -239,9 +239,9 @@ const PricingV1Table: React.FC = () => {
                {/* Row 8 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Integration Support</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       The number of users allowed to access the plan.
                     </span>
                   </div>
@@ -259,9 +259,9 @@ const PricingV1Table: React.FC = () => {
                {/* Row 9 */}
               <tr>
                 <td colSpan={2} className="p-6 border border-border">
-                  <div className="flex flex-col gap-[5px] my-5">
+                  <div className="flex flex-col gap-1.25 my-5">
                     <h6 className="text-lg leading-7">Scalability</h6>
-                    <span className="text-xs leading-5 max-w-[230px]">
+                    <span className="text-xs leading-5 max-w-57.5">
                       The number of users allowed to access the plan.
                     </span>
                   </div>

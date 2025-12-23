@@ -1,8 +1,8 @@
 {
-  "name": "themefisher",
+  "name": "optivus",
   "version": "1.0.0",
   "description": "Optivus Nextjs and Tailwindcss version",
-  "author": "themefisher",
+  "author": "rashaduldev",
   "license": "UNLICENSED",
   "packageManager": "yarn@1.22.22",
   "scripts": {
@@ -19,6 +19,7 @@
     "@justinribeiro/lite-youtube": "^1.8.1",
     "@next/third-parties": "^15.3.2",
     "aos": "^2.3.4",
+    "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "disqus-react": "^1.1.6",
     "github-slugger": "^2.0.0",

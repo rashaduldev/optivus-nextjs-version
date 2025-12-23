@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "../PageHeader";
 import { getMDData } from "@/helpers/mdHelper";
-import BillingToggle from "./BillingToggle";
+// import BillingToggle from "./BillingToggle";
 
 export default function PricingV1() {
 
@@ -21,7 +21,7 @@ export default function PricingV1() {
           <PageHeader {...data.pageHeader} />
         </header>
 
-    <BillingToggle />
+    {/* <BillingToggle /> */}
 
         {/* Plans */}
         <div
@@ -36,15 +36,15 @@ export default function PricingV1() {
                 <p className="text-xs/[0.9] leading-5">{plan.desc}</p>
                 <h3 className="flex items-end gap-1 text-base mt-7">
                   <span className="h3 leading-13">
-                    ${billing === "yearly" ? plan.price * 12 * 0.75 : plan.price}
+                    {/* ${billing === "yearly" ? plan.price * 12 * 0.75 : plan.price} */}
                   </span>
                   <span className="leading-7 text-text">
-                    / {billing === "yearly" ? "per year" : "per month"}
+                    {/* / {billing === "yearly" ? "per year" : "per month"} */}
                   </span>
                 </h3>
               </header>
               {plan.popular && (
-                <span className="absolute top-6 right-10 px-3 py-[2px] bg-tertiary rounded-full text-sm font-medium text-text-dark">
+                <span className="absolute top-6 right-10 px-3 py-0.5 bg-tertiary rounded-full text-sm font-medium text-text-dark">
                   Popular
                 </span>
               )}
@@ -52,7 +52,7 @@ export default function PricingV1() {
                 {plan.features.map((f: string) => (
                   <li
                     key={f}
-                    className="flex items-center gap-2 text-sm leading-6 text-text-light/[0.9]"
+                    className="flex items-center gap-2 text-sm leading-6 text-text-light/90"
                   >
                     <Image src="/images/Plus.svg" alt="plus" width={16} height={16} />
                     {f}

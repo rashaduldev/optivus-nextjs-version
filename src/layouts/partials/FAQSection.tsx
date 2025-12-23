@@ -30,7 +30,7 @@ export default function FAQSection({ data }: Props) {
       <div className="container">
         <div className="flex flex-col lg:flex-row items-start gap-15">
           {/* Left Side */}
-          <div className="w-full xl:max-w-[594px] mx-auto xl:text-left text-center">
+          <div className="w-full xl:max-w-148.5 mx-auto xl:text-left text-center">
             <SectionHeader
               skewtext={data.header.skewtext}
               alignment={data.header.alignment}
@@ -41,14 +41,14 @@ export default function FAQSection({ data }: Props) {
             <Link
               className="btn btn-secondary mt-8 lg:mx-0 md:mx-auto w-fit"
               rel="noopener noreferrer"
-              href="contact.html"
+              href="/contact"
             >
               Contact us
             </Link>
           </div>
 
           {/* Right Side: Question & Answer */}
-          <div className="w-full xl:w-[600px] ml-auto">
+          <div className="w-full xl:w-150 ml-auto">
             {data.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (

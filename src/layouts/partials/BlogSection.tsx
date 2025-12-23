@@ -52,7 +52,7 @@ export default function BlogSection({ data }: Props) {
               href={card.href}
               data-aos="fade-up"
               data-aos-duration="1000"
-              className="blog-card group relative h-[350px] md:h-[550px] rounded-3xl"
+              className="blog-card group relative h-87.5 md:h-137.5 rounded-3xl"
             >
               <Image
                 src={card.image}
@@ -60,7 +60,7 @@ export default function BlogSection({ data }: Props) {
                 fill
                 className="object-cover rounded-3xl"
               />
-              <div className="absolute inset-x-0 bottom-0 h-[227px] bg-gradient-to-t from-light via-light/90 to-gradient rounded-b-3xl"></div>
+              <div className="absolute inset-x-0 bottom-0 h-56.75 bg-linear-to-t from-light via-light/90 to-gradient rounded-b-3xl"></div>
               <div className="absolute inset-0 flex flex-col justify-between p-8">
                 <div className="hidden md:block">
                   <div className="flex justify-end">
@@ -77,7 +77,7 @@ export default function BlogSection({ data }: Props) {
                   <h6 className="text-xl leading-7 font-medium text-text-dark tracking-[-0.5px]">
                     {card.title}
                   </h6>
-                  <span className="text-xs leading-5 text-text-dark/[0.64]">
+                  <span className="text-xs leading-5 text-text-dark/64">
                     {card.desc}
                   </span>
                 </div>

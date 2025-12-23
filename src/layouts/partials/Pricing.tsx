@@ -17,7 +17,7 @@ const PricingPage: React.FC = () => {
       {/* Pricing Banner */}
       <section className="section-sm pt-25 md:pt-45">
         <div
-          className="container flex flex-col items-center gap-[40px]"
+          className="container flex flex-col items-center gap-10"
           data-aos="fade-up"
           data-aos-duration="1000"
         >
@@ -35,7 +35,7 @@ const PricingPage: React.FC = () => {
           {/* Pricing Toggle */}
           <nav
             aria-label="Pricing Plan Switch"
-            className="p-3 bg-dark max-w-[310px] mx-auto flex items-center justify-center gap-3 rounded-xl"
+            className="p-3 bg-dark max-w-77.5 mx-auto flex items-center justify-center gap-3 rounded-xl"
           >
             <button className=" bg-primary text-text-dark cursor-pointer font-medium rounded-md leading-7 transition py-2 px-5">
               Monthly
@@ -56,7 +56,7 @@ const PricingPage: React.FC = () => {
       />
 
       {/* Startup Boost Plan */}
-      <section className="px-[30px] pt-16 xl:pt-[90px]">
+      <section className="px-7.5 pt-16 xl:pt-22.5">
         <div className="container">
           <div
             data-aos="fade-up"
@@ -65,7 +65,7 @@ const PricingPage: React.FC = () => {
           >
             <header className="mb-6">
               <h4 className="mb-4">Startup Boost Plan: Free for first year</h4>
-              <p className="max-w-[545px] mx-auto text-default opacity-[0.9]">
+              <p className="max-w-136.25 mx-auto text-default opacity-[0.9]">
                 Designed exclusively for startups less than 1 year old to help
                 them kickstart their AI journey.
               </p>

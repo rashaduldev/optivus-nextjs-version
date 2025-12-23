@@ -5,5 +5,5 @@ description: "Discover how Optivus can help you drive innovation, streamline ope
 button:
   enable: true
   label: "Get Started Now"
-  link: "https://github.com/zeon-studio/nextplate"
+  link: "https://github.com/rashaduldev/nextplate"
 image: "/images/call-to-action.png"

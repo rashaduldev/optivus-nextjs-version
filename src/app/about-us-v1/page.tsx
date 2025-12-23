@@ -29,8 +29,8 @@ const AboutUsV1: React.FC = () => {
 
         {/* Hero / Stats */}
         <section data-aos="fade-up" data-aos-duration="1000" className="mt-10 lg:mt-18 container">
-          <div className="container flex flex-col lg:flex-row gap-5 md:gap-10 justify-center lg:max-w-[1140px]">
-            <h3 className="text-center text-3xl lg:text-[48px] leading-10 lg:leading-14 font-medium lg:text-left lg:tracking-[-1.5px] max-w-full md:max-w-3xl lg:max-w-[880px] mx-auto opacity-[0.9]">
+          <div className="container flex flex-col lg:flex-row gap-5 md:gap-10 justify-center lg:max-w-285">
+            <h3 className="text-center text-3xl lg:text-[48px] leading-10 lg:leading-14 font-medium lg:text-left lg:tracking-[-1.5px] max-w-full md:max-w-3xl lg:max-w-220 mx-auto opacity-[0.9]">
               {aboutUsData.hero.text.split(" ").map((word: string, i: number) => (
                 <span
                   key={i}
@@ -41,7 +41,7 @@ const AboutUsV1: React.FC = () => {
               ))}
             </h3>
 
-            <aside className="text-center lg:text-end w-full lg:max-w-[180px] flex gap-4 md:gap-10 flex-col md:flex-row lg:flex-col mx-auto justify-center">
+            <aside className="text-center lg:text-end w-full lg:max-w-45 flex gap-4 md:gap-10 flex-col md:flex-row lg:flex-col mx-auto justify-center">
               {aboutUsData.hero.stats.map((stat: any, idx: number) => (
                 <div key={idx} className="mb-3 md:mb-10">
                   <h2 className="text-primary font-medium text-5xl md:text-[60px] leading-16">
@@ -59,7 +59,7 @@ const AboutUsV1: React.FC = () => {
             {aboutUsData.images.map((img: any, idx: number) => (
               <figure key={idx} className="flex-1">
                 <Image
-                  className="rounded-4xl h-[395px] md:h-[550px] w-full object-cover"
+                  className="rounded-4xl h-98.75 md:h-137.5 w-full object-cover"
                   src={img.src}
                   alt={img.alt}
                   width={550}
@@ -76,7 +76,7 @@ const AboutUsV1: React.FC = () => {
         {/* Mission Section */}
         <section data-aos="fade-up" data-aos-duration="1000" className="section-sm">
           <div className="container flex flex-col lg:flex-row gap-8 lg:gap-16">
-            <header className="min-w-[355px] items-center md:items-start text-center lg:text-left">
+            <header className="min-w-88.75 items-center md:items-start text-center lg:text-left">
               <SectionHeader
                 title={aboutUsData.mission.title}
                 skewtext={aboutUsData.mission.skewtext}
@@ -84,7 +84,7 @@ const AboutUsV1: React.FC = () => {
               />
             </header>
 
-            <div className="max-w-[730px] mx-auto lg:mx-0 text-center lg:text-left text-xl">
+            <div className="max-w-182.5 mx-auto lg:mx-0 text-center lg:text-left text-xl">
               {aboutUsData.mission.paragraphs.map((p: string, idx: number) => (
                 <p key={idx} className="text-lg mt-8">
                   {p}
@@ -99,7 +99,7 @@ const AboutUsV1: React.FC = () => {
           <div className="container">
             <div data-aos="fade-up" data-aos-duration="1000" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 text-center xl:text-left">
               {aboutUsData.ratedCards.map((card: any, idx: number) => (
-                <article key={idx} className="rounded-4xl border border-border bg-dark flex flex-col justify-center px-[25px] py-[60px]">
+                <article key={idx} className="rounded-4xl border border-border bg-dark flex flex-col justify-center px-6.25 py-15">
                   <h1 className="text-primary text-7xl leading-20 font-medium">
                     <AnimatedCounter target={card.value} />
                     {card.suffix}

@@ -75,7 +75,7 @@ const Team: React.FC<TeamProps> = ({ id }) => {
       {teamMembers.slice(0, visibleCount).map((member, idx) => (
         <div
           key={idx}
-          className="relative flex-1 w-full xl:max-w-[302px] h-[400px] rounded-3xl overflow-hidden team-card group"
+          className="relative flex-1 w-full xl:max-w-75.5 h-100 rounded-3xl overflow-hidden team-card group"
         >
           <Image
             src={member.img}

@@ -130,32 +130,32 @@ export default function PricingV2Table() {
               {features.map((row, idx) => (
                 <tr key={idx}>
                   <td colSpan={2} className="p-5 border-none">
-                    <div className="flex flex-col gap-[5px] my-5">
+                    <div className="flex flex-col gap-1.25 my-5">
                       <h6 className="text-lg leading-7">{row.title}</h6>
-                      <span className="text-xs leading-5 max-w-[230px]">
+                      <span className="text-xs leading-5 max-w-57.5">
                         {row.desc}
                       </span>
                     </div>
                   </td>
                   <td className="p-5 border-none text-center">
-                    <div className="max-w-[140px] h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
+                    <div className="max-w-35 h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
                       {row.isIcon ? getIcon(row.starter) : row.starter}
                     </div>
                   </td>
                   <td className="p-5 bg-dark text-center">
-                    <div className="max-w-[140px] h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
+                    <div className="max-w-57.5 h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
                       {row.isIcon
                         ? getIcon(row.professional)
                         : row.professional}
                     </div>
                   </td>
                   <td className="p-5 border-none text-center">
-                    <div className="max-w-[140px] h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
+                    <div className="max-w-57.5 h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
                       {row.isIcon ? getIcon(row.enterprise) : row.enterprise}
                     </div>
                   </td>
                   <td className="p-5 border-none text-center">
-                    <div className="max-w-[140px] h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
+                    <div className="max-w-57.5 h-[3.125vw] flex items-center justify-center mx-auto text-xs leading-5 text-default">
                       {row.isIcon ? getIcon(row.corporate) : row.corporate}
                     </div>
                   </td>
@@ -179,7 +179,7 @@ export default function PricingV2Table() {
                       Features
                     </th>
                     <th
-                      className={`text-[20px] w-[10%] leading-[34px] font-semibold p-5 text-center ${
+                      className={`text-[20px] w-[10%] leading-8.5 font-semibold p-5 text-center ${
                         planKey === "professional"
                           ? "bg-dark rounded-t-3xl"
                           : ""
@@ -193,15 +193,15 @@ export default function PricingV2Table() {
                   {features.map((row) => (
                     <tr key={row.title}>
                       <td colSpan={2} className="p-5 border-none">
-                        <div className="flex flex-col gap-[5px] my-5">
+                        <div className="flex flex-col gap-1.25 my-5">
                           <h6 className="text-lg leading-7">{row.title}</h6>
-                          <span className="text-xs leading-5 max-w-[230px]">
+                          <span className="text-xs leading-5 max-w-57.5">
                             {row.desc}
                           </span>
                         </div>
                       </td>
                       <td className="p-5 border-none text-center">
-                        <div className="max-w-[140px] h-[3.125vw] flex items-center justify-center mx-auto text-sm leading-5 text-default">
+                        <div className="max-w-57.5 h-[3.125vw] flex items-center justify-center mx-auto text-sm leading-5 text-default">
                           {getIcon(row[planKey as keyof FeatureRow] as string)}
                         </div>
                       </td>

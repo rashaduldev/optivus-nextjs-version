@@ -28,7 +28,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
 
   return (
     <section
-      className="px-2 pt-15 lg:pt-[100px] pb-10 lg:pb-[60px]"
+      className="px-2 pt-15 lg:pt-25 pb-10 lg:pb-15"
       data-aos="fade-up"
       data-aos-duration="1000"
       aria-labelledby="smarter-management-title"
@@ -46,8 +46,8 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
         <div className="flex flex-col xl:flex-row justify-between mt-10 lg:mt-22 items-center gap-10 xl:gap-0">
           {/* Left Card */}
           <article className="flex flex-col md:flex-row gap-6 items-center w-full">
-            <div className="xl:w-[370px] w-full text-center md:text-left lg:mr-16">
-              <div className="mx-auto md:mx-0 mb-10 md:mb-[60px]">
+            <div className="xl:w-92.5 w-full text-center md:text-left lg:mr-16">
+              <div className="mx-auto md:mx-0 mb-10 md:mb-15">
                 <Image
                   src={leftCard.image}
                   alt={leftCard.alt}
@@ -78,7 +78,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
             </div>
 
             {/* Middle Card */}
-            <div className="relative max-w-[420px] w-full rounded-[40px] overflow-hidden group">
+            <div className="relative max-w-105 w-full rounded-[40px] overflow-hidden group">
               <Image
                 src={middleCard.image}
                 alt={middleCard.alt}
@@ -90,7 +90,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
 
               <div className="absolute top-0 left-0 flex justify-between items-start gap-6 p-8 w-full">
                 <div>
-                  <h6 className="max-w-[220px] text-xl leading-8 font-medium">
+                  <h6 className="max-w-55 text-xl leading-8 font-medium">
                     {middleCard.overlayTitle}
                   </h6>
                   <p className="text-xs leading-5 opacity-60 text-text-light mt-2">
@@ -108,17 +108,17 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
               </div>
 
               {/* Floating Card */}
-              <div className="absolute bottom-6 left-6 bg-light text-text-dark p-4 rounded-2xl shadow-lg max-w-[180px] animate-[float-updown_6s_ease-in-out_infinite]">
+              <div className="absolute bottom-6 left-6 bg-light text-text-dark p-4 rounded-2xl shadow-lg max-w-45 animate-[float-updown_6s_ease-in-out_infinite]">
                 <div className="flex flex-col gap-4">
                   <div>
                     <h6 className="text-lg font-semibold text-text-dark leading-7">
                       Results:
                     </h6>
-                    <p className="text-xs leading-[21px] text-text-dark opacity-60">
+                    <p className="text-xs leading-5.25 text-text-dark opacity-60">
                       Improvement saw in recycling rates
                     </p>
                   </div>
-                  <p className="bg-tertiary text-3xl rounded-xl text-center p-[8px] text-text-light font-medium">
+                  <p className="bg-tertiary text-3xl rounded-xl text-center p-2 text-text-light font-medium">
                     +<AnimatedCounter target={middleCard.floatingCardValue} />%
                   </p>
                 </div>
@@ -126,7 +126,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
             </div>
           </article>
           {/* Right Cards */}
-          <aside className="flex flex-col sm:flex-row md:flex-row lg:flex-row xl:flex-col gap-10 xl:gap-0 xl:max-w-[312px] w-full">
+          <aside className="flex flex-col sm:flex-row md:flex-row lg:flex-row xl:flex-col gap-10 xl:gap-0 xl:max-w-78 w-full">
             {rightCards.map((card, idx) => (
               <React.Fragment key={idx}>
                 <div className="flex-1 p-0 md:p-8">
@@ -134,7 +134,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
                     <Image
                       src={card.icon}
                       alt={card.title + " icon"}
-                      className="w-[25px] h-[25px]"
+                      className="w-6.25 h-6.25"
                       height={24}
                       width={24}
                     />

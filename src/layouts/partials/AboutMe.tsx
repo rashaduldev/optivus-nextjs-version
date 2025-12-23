@@ -49,7 +49,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
 
       <div className="flex flex-col md:flex-row gap-5 flex-1">
         {/* Chart Card */}
-        <article className="border border-border/75 bg-dark rounded-3xl flex flex-col justify-between gap-2.5 pt-4 lg:min-w-[320px] h-[478px] sm:h-[578px] md:h-[478px] lg:h-[578px] xl:h-[478px] md:flex-1 overflow-hidden">
+        <article className="border border-border/75 bg-dark rounded-3xl flex flex-col justify-between gap-2.5 pt-4 lg:min-w-[320px] h-119.5 sm:h-144.5 md:h-119.5 lg:h-144.5 xl:h-119.5 md:flex-1 overflow-hidden">
           <div className="w-full px-6 md:px-8 pt-3 mx-auto">
             <p className="text-text-light opacity-60 text-xs leading-5">
               {chartCard.subtitle}
@@ -74,7 +74,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
         </article>
 
         {/* Face Scan Card */}
-        <article className="relative overflow-hidden rounded-3xl border border-border shadow h-[478px] sm:h-[578px] md:h-[478px] lg:h-[578px] xl:h-[478px] lg:min-w-[320px] md:flex-1 -z-10">
+        <article className="relative overflow-hidden rounded-3xl border border-border shadow h-119.5 sm:h-144.5 md:h-119.5 lg:h-144.5 xl:h-119.5 lg:min-w-[320px] md:flex-1 -z-10">
           <figure className="relative h-full w-full">
             <Image
               {...faceScanCard.image}
@@ -82,13 +82,13 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
               className="w-full h-full object-cover"
               priority
             />
-            <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-[260px] text-center">
+            <figcaption className="absolute top-5 left-1/2 -translate-x-1/2 max-w-65 text-center">
               <div className="flex items-center gap-2">
                 <h4 className="text-[28px] font-extrabold tracking-[-1px] text-text-dark">
                   <AnimatedCounter target={faceScanCard.caption.counter} />
                   <span className="italic">{faceScanCard.caption.unit}</span>
                 </h4>
-                <p className="text-[12px] text-text-dark/[0.6] leading-[14px] text-left">
+                <p className="text-[12px] text-text-dark/60 leading-3.5 text-left">
                   {faceScanCard.caption.text}
                 </p>
               </div>
@@ -103,12 +103,12 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
 
           <div
             ref={scanLightRef}
-            className="absolute bg-primary bottom-28 left-1/2 -translate-x-1/2 w-[260px] blur-xl pointer-events-none"
+            className="absolute bg-primary bottom-28 left-1/2 -translate-x-1/2 w-65 blur-xl pointer-events-none"
           ></div>
 
           <div className="absolute bottom-3 left-0 w-full flex justify-center items-end pb-4">
-            <div className="w-[240px] ml-14 text-left">
-              <h5 className="text-text-dark text-2xl leading-[34px] font-medium">
+            <div className="w-60 ml-14 text-left">
+              <h5 className="text-text-dark text-2xl leading-8.5 font-medium">
                 {faceScanCard.bottom.title}
               </h5>
               <p className="text-sm text-text-dark opacity-60">
@@ -120,8 +120,8 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
       </div>
 
       {/* Success Rate Card */}
-      <article className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-10 pb-10 lg:min-w-[330px] w-full lg:w-auto flex-shrink">
-        <h5 className="w-full lg:max-w-[541px] text-xl leading-8">
+      <article className="flex flex-col justify-between border border-border bg-dark rounded-3xl pt-8 px-8 pr-10 pb-10 lg:min-w-82.5 w-full lg:w-auto shrink">
+        <h5 className="w-full lg:max-w-135.25 text-xl leading-8">
           {successCard.title}{" "}
           <span className="text-primary">
             <AnimatedCounter target={successCard.counter} />
@@ -151,7 +151,7 @@ export default function AboutMe({ data }: { data: AboutMeData }) {
                   <div
                     className={`w-full h-10 ${section.color} rounded-xl`}
                   ></div>
-                  <div className="absolute h-6 w-[11px] bg-text-light rounded-sm right-2 bottom-[8px]"></div>
+                  <div className="absolute h-6 w-2.75 bg-text-light rounded-sm right-2 bottom-2"></div>
                 </div>
               </div>
             ))}

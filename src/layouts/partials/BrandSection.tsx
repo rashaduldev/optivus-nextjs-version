@@ -29,18 +29,18 @@ const BrandSection: React.FC<BrandSectionProps> = ({
     >
       <p className="text-center mb-11 leading-7">{text}</p>
       <div className="container mx-auto">
-        <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-[27px]">
+        <div className="flex flex-wrap justify-center items-center gap-y-8 gap-x-6.75">
           {data.brands.map((brand, index) => (
             <div key={index} className="flex items-center relative px-7">
               {index !== 0 && (
-                <div className="hidden md:block absolute h-[20px] w-px bg-default/30 -left-[13px] border-r-1 border-border"></div>
+                <div className="hidden md:block absolute h-5 w-px bg-default/30 -left-3.25 border-r border-border"></div>
               )}
               <Image
                 src={brand.src}
                 alt={brand.alt}
                 height={32}
                 width={165}
-                className="block w-[165px] h-[32px] object-contain object-center text-[12px] opacity-40 antialiased aspect-auto"
+                className="block w-41.25 h-8 object-contain object-center text-[12px] opacity-40 antialiased aspect-auto"
               />
             </div>
           ))}
