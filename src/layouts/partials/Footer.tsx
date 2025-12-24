@@ -40,7 +40,7 @@ export default function Footer() {
 
             <div className="flex gap-8 mx-auto md:mx-0">
               {footerData.socials.map((social, i) => (
-                <Link key={i} href={social.url}>
+                <Link key={i} target="_blank" href={`/${social.url}`}>
                   <Image
                     src={social.icon}
                     alt={social.name}

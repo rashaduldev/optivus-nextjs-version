@@ -34,10 +34,10 @@
     "logo": "/images/h-logo.svg",
     "description": "AI-driven optimization tools allow teams to conserve energy without sacrificing productivity.",
     "socials": [
-      { "name": "Twitter", "icon": "/images/footer/twitter.svg", "url": "#" },
-      { "name": "Facebook", "icon": "/images/footer/facebook.svg", "url": "#" },
-      { "name": "Instagram", "icon": "/images/footer/insta.svg", "url": "#" },
-      { "name": "LinkedIn", "icon": "/images/footer/linkdln.svg", "url": "#" }
+      { "name": "Twitter", "icon": "/images/footer/twitter.svg", "url": "/x.com" },
+      { "name": "Facebook", "icon": "/images/footer/facebook.svg", "url": "/facebook.com" },
+      { "name": "Instagram", "icon": "/images/footer/insta.svg", "url": "/instagram.com" },
+      { "name": "LinkedIn", "icon": "/images/footer/linkdln.svg", "url": "/linkdln.com" }
     ],
     "sections": [
       {

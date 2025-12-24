@@ -82,7 +82,7 @@ const SmarterManagement: React.FC<Props> = ({ data }) => {
               <Image
                 src={middleCard.image}
                 alt={middleCard.alt}
-                width={418}
+                width={618}
                 height={398}
                 className="object-cover rounded-3xl"
                 priority
