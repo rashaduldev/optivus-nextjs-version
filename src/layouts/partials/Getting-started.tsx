@@ -8,6 +8,7 @@ import { GettingStartedData } from "@/types";
 
 interface Props {
   data: GettingStartedData;
+  showHeader?: boolean;
 }
 
 function SkewShape({
@@ -45,7 +46,7 @@ function ResultButton() {
   );
 }
 
-export default function GettingStarted({ data }: Props) {
+export default function GettingStarted({ data, showHeader }: Props) {
   const [openIndex, setOpenIndex] = useState<number>(0);
 
   useEffect(() => {
@@ -62,15 +63,17 @@ export default function GettingStarted({ data }: Props) {
     data-aos-duration="1000"
     className="section-sm pb-0">
       <div className="container">
-        <SectionHeader
-          skewtext={header.skewtext}
-          skewBg={header.skewBg}
-          alignment={header.alignment}
-          title={header.title}
-          description={header.description}
-          rotateY={header.rotateY}
-        />
-        <div className="mt-10 lg:mt-18">
+        {showHeader !== false && (
+          <SectionHeader
+            skewtext={header.skewtext}
+            skewBg={header.skewBg}
+            alignment={header.alignment}
+            title={header.title}
+            description={header.description}
+            rotateY={header.rotateY}
+          />
+        )}
+        <div className={showHeader !== false ? "mt-10 lg:mt-18" : "mt-0"}>
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
