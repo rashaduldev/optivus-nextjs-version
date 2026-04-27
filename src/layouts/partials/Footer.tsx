@@ -19,7 +19,7 @@ export default function Footer() {
     <footer
     data-aos="fade-up"
     data-aos-duration="1000"
-    className="py-10 xl:py-20 px-7.5 text-center md:text-left">
+    className="py-10 xl:pt-20 xl:pb-10 px-7.5 text-center md:text-left">
       <div className="flex flex-col gap-10 md:gap-20 lg:gap-30 max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="flex flex-col xl:flex-row gap-10 xl:gap-0 justify-between">
@@ -57,7 +57,7 @@ export default function Footer() {
           <div
           data-aos="fade-up"
           data-aos-duration="1000"
-          className="flex flex-col md:flex-row justify-between w-full xl:max-w-140 gap-10 lg:gap-0">
+          className="flex flex-col md:flex-row justify-between w-full xl:max-w-xl gap-10 lg:gap-0">
             {footerData.sections.map((section, i) => (
               <div
                 key={i}
@@ -86,16 +86,28 @@ export default function Footer() {
                     <li className="max-w-62.5 mx-auto">
                       <span className="p">{section.address}</span>
                     </li>
-                    {section.phone && (
+                   <li>
+                     {section.phone && (
                       <li>
                         <Link
                           href={`tel:${section.phone.replace(/\s/g, "")}`}
                           className="p hover:underline"
                         >
-                          Phone: {section.phone}
+                          Contact: {section.phone}
                         </Link>
                       </li>
                     )}
+                    {section.email && (
+                      <li>
+                        <Link
+                          href={`mailto:${section.email}`}
+                          className="p hover:underline"
+                        >
+                         {section.email}
+                        </Link>
+                      </li>
+                    )}
+                   </li>
                   </ul>
                 )}
               </div>
@@ -107,14 +119,14 @@ export default function Footer() {
         <div className="pt-6 border-t border-border flex flex-col-reverse md:flex-row justify-between">
           <span className="opacity-50 text-sm font-normal">
             Copyright © <span id="currentYear"></span>{" "}
-            <a
-              href="https://rashaduldev01.vercel.app"
+            <Link
+              href="https://rashaduldev.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold"
+              className="text-primary hover:underline text-base font-normal"
             >
               rashaduldev
-            </a>
+            </Link>
             . All Rights Reserved.
           </span>
           <div

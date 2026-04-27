@@ -4,7 +4,7 @@
     "base_url": "https://optivus-nextplate.vercel.app",
     "base_path": "/",
     "trailing_slash": false,
-    "favicon": "/images/fav-icon.svg",
+    "favicon": "https://framerusercontent.com/images/9ZXf6QrqB9hmrJqimbrHnhwpAn8.svg",
     "logo": "/images/h-logo.svg",
     "logo_width": "131",
     "logo_height": "36",
@@ -23,7 +23,7 @@
 
   "params": {
     "contact_form_action": "#",
-    "copyright": "Designed And Developed by [rashaduldev](https://rashaduldev01.vercel.app)"
+    "copyright": "Designed And Developed by [rashaduldev](https://rashaduldev.vercel.app)"
   },
 
   "navigation_button": {
@@ -46,6 +46,6 @@
   "metadata": {
     "meta_author": "rashaduldev",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Next Boilerplate"
+    "meta_description": "Optivus is a modern and responsive Next.js template designed for startups, SaaS, and tech companies. It features a clean design, powerful features, and easy customization to help you create a stunning online presence for your business."
   }
 }

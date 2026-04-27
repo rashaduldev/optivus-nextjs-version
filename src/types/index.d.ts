@@ -361,6 +361,7 @@ export interface IFooterSection {
   links?: INavChild[];
   address?: string;
   phone?: string;
+  email?: string;
 }
 
 export interface IFooter {
