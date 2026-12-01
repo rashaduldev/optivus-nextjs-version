@@ -83,7 +83,7 @@ const Technologies: React.FC<Props> = ({ data }) => {
                       {card.tags.map((tag, i) => (
                         <span
                           key={i}
-                          className="inline-block py-1 px-4 rounded-full bg-text-light text-sm shrink-0"
+                          className="inline-block py-1 px-3 rounded-full bg-text-light text-sm shrink-0"
                         >
                           {tag}
                         </span>
