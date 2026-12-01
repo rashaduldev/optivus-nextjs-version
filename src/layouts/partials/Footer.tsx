@@ -88,24 +88,20 @@ export default function Footer() {
                     </li>
                    <li>
                      {section.phone && (
-                      <li>
                         <Link
                           href={`tel:${section.phone.replace(/\s/g, "")}`}
                           className="p hover:underline"
                         >
                           Contact: {section.phone}
                         </Link>
-                      </li>
                     )}
                     {section.email && (
-                      <li>
                         <Link
                           href={`mailto:${section.email}`}
                           className="p hover:underline"
                         >
                          {section.email}
                         </Link>
-                      </li>
                     )}
                    </li>
                   </ul>
